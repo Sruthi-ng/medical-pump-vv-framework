@@ -118,12 +118,12 @@ def test_soft_limit_boundary(dut: BenchAdapter, rate: float, needs_confirm: bool
 
 @pytest.mark.req("SRS-103")
 @pytest.mark.tc("TC-103-02")
-@pytest.mark.parametrize(("bubble_ul", "alarm"), [(49.0, False), (50.0, True)])
+@pytest.mark.parametrize(("bubble_ul", "alarm"), [(39.0, False), (40.0, True)])
 def test_air_bubble_threshold(dut: BenchAdapter, bubble_ul: float, alarm: bool) -> None:
-    """A 49 µL bubble is tolerated; a 50 µL bubble raises AIR_IN_LINE.
+    """A 39 µL bubble is tolerated; a 40 µL bubble raises AIR_IN_LINE.
 
     Description:
-    Boundary of the air-in-line alarm threshold (50 µL).
+    Boundary of the air-in-line alarm threshold (40 µL).
 
     Preconditions:
     - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
@@ -131,7 +131,7 @@ def test_air_bubble_threshold(dut: BenchAdapter, bubble_ul: float, alarm: bool) 
     - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
 
     Test data:
-    - Bubble size = 49 / 50 µL
+    - Bubble size = 39 / 40 µL
     - Run once per value in the test data (parametrised)
 
     Steps:
@@ -140,7 +140,7 @@ def test_air_bubble_threshold(dut: BenchAdapter, bubble_ul: float, alarm: bool) 
     3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
     4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h
     5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h ±5 %; PUMP_STATUS.Pressure ≈ 30 mmHg; no PUMP_ALARM
-    6. FIU: inject an air bubble of <size> µL; observe PUMP_ALARM for 1 s | 49 µL: no PUMP_ALARM, State = 2 (INFUSING). 50 µL: AlarmId = 2 (AIR_IN_LINE) Active = 1
+    6. FIU: inject an air bubble of <size> µL; observe PUMP_ALARM for 1 s | 39 µL: no PUMP_ALARM, State = 2 (INFUSING). 40 µL: AlarmId = 2 (AIR_IN_LINE) Active = 1
     """
     start_infusion(dut)
     dut.inject("air_bubble", volume_ul=bubble_ul)

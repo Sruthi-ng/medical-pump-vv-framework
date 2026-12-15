@@ -185,7 +185,7 @@ The validator enforces two-way links, a risk control for every hazard, and an AL
 | Level | Cases | Examples |
 |---|---:|---|
 | 🟦 Functional | 10 | flow accuracy ±5 % at 10/100/300 mL/h, VTBI stop, reservoir alarms |
-| 🟨 Boundary (BVA) | 17 | rate 1.0 / 500.0 / 500.1 mL/h, 49 vs 50 µL bubble, soft limit 300.0 vs 300.1 |
+| 🟨 Boundary (BVA) | 17 | rate 1.0 / 500.0 / 500.1 mL/h, 39 vs 40 µL bubble, soft limit 300.0 vs 300.1 |
 | 🟥 Negative | 19 | out-of-range programming, invalid commands per state, no false sensor fault |
 | ⚡ Fault injection | 8 | occlusion, air, stuck sensor, motor drift, controller hang, corrupted command |
 | ⏱️ Timing | 5 | occlusion latency, silence re-escalation at 120 s, pause reminder |
