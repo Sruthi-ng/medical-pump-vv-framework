@@ -1,0 +1,1755 @@
+{
+  "version": "v1.2.0",
+  "ref": "main",
+  "commit": "a7263d6",
+  "trigger": "push",
+  "run_id": "49522979599-1",
+  "run_url": "https://github.com/Sruthi-ng/medical-pump-vv-framework/actions/runs/49522979599",
+  "timestamp": "2026-12-15T10:52:23Z",
+  "results": [
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[1.0]",
+      "tc": "TC-001-01[1.0]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 1.0 / 1.1 / 250.0 / 499.9 / 500.0 mL/h\nSteps:\n1. Send PROGRAM with the rate under test, VTBI 100 mL, confirmed | Accepted (LastError NONE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=1 mL/h vtbi=100 mL confirm=1 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L13",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[1.1]",
+      "tc": "TC-001-01[1.1]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 1.0 / 1.1 / 250.0 / 499.9 / 500.0 mL/h\nSteps:\n1. Send PROGRAM with the rate under test, VTBI 100 mL, confirmed | Accepted (LastError NONE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=1.1 mL/h vtbi=100 mL confirm=1 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L13",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[250.0]",
+      "tc": "TC-001-01[250.0]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 1.0 / 1.1 / 250.0 / 499.9 / 500.0 mL/h\nSteps:\n1. Send PROGRAM with the rate under test, VTBI 100 mL, confirmed | Accepted (LastError NONE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=250 mL/h vtbi=100 mL confirm=1 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L13",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[499.9]",
+      "tc": "TC-001-01[499.9]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 1.0 / 1.1 / 250.0 / 499.9 / 500.0 mL/h\nSteps:\n1. Send PROGRAM with the rate under test, VTBI 100 mL, confirmed | Accepted (LastError NONE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=499.9 mL/h vtbi=100 mL confirm=1 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L13",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[500.0]",
+      "tc": "TC-001-01[500.0]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 1.0 / 1.1 / 250.0 / 499.9 / 500.0 mL/h\nSteps:\n1. Send PROGRAM with the rate under test, VTBI 100 mL, confirmed | Accepted (LastError NONE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=500 mL/h vtbi=100 mL confirm=1 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L13",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_resolution[123.4-0]",
+      "tc": "TC-001-02[123.4-0]",
+      "title": "Rate resolution is 0.1 mL/h: finer values are rejected.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rate resolution is 0.1 mL/h: finer values are rejected.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 123.4 (valid) / 123.45 (finer than 0.1) mL/h\nSteps:\n1. Program the rate under test via the user interface | 123.4 accepted; 123.45 rejected with RATE_OUT_OF_RANGE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.10s  UI program rate=123.4 mL/h vtbi=100 mL -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L28",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_resolution[123.45-1]",
+      "tc": "TC-001-02[123.45-1]",
+      "title": "Rate resolution is 0.1 mL/h: finer values are rejected.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rate resolution is 0.1 mL/h: finer values are rejected.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 123.4 (valid) / 123.45 (finer than 0.1) mL/h\nSteps:\n1. Program the rate under test via the user interface | 123.4 accepted; 123.45 rejected with RATE_OUT_OF_RANGE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.10s  UI program rate=123.45 mL/h vtbi=100 mL -> RATE_OUT_OF_RANGE"
+      ],
+      "source": "tests/boundary/test_limits.py#L28",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_vtbi_valid_boundaries[1.0]",
+      "tc": "TC-002-01[1.0]",
+      "title": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.",
+      "requirements": [
+        "SRS-002"
+      ],
+      "level": "boundary",
+      "spec": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: VTBI 1 / 2 / 999 / 1000 mL\nSteps:\n1. Send PROGRAM 100 mL/h with the VTBI under test | Accepted (LastError NONE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=1 mL confirm=0 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L43",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_vtbi_valid_boundaries[2.0]",
+      "tc": "TC-002-01[2.0]",
+      "title": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.",
+      "requirements": [
+        "SRS-002"
+      ],
+      "level": "boundary",
+      "spec": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: VTBI 1 / 2 / 999 / 1000 mL\nSteps:\n1. Send PROGRAM 100 mL/h with the VTBI under test | Accepted (LastError NONE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=2 mL confirm=0 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L43",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_vtbi_valid_boundaries[999.0]",
+      "tc": "TC-002-01[999.0]",
+      "title": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.",
+      "requirements": [
+        "SRS-002"
+      ],
+      "level": "boundary",
+      "spec": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: VTBI 1 / 2 / 999 / 1000 mL\nSteps:\n1. Send PROGRAM 100 mL/h with the VTBI under test | Accepted (LastError NONE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=999 mL confirm=0 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L43",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_vtbi_valid_boundaries[1000.0]",
+      "tc": "TC-002-01[1000.0]",
+      "title": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.",
+      "requirements": [
+        "SRS-002"
+      ],
+      "level": "boundary",
+      "spec": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: VTBI 1 / 2 / 999 / 1000 mL\nSteps:\n1. Send PROGRAM 100 mL/h with the VTBI under test | Accepted (LastError NONE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=1000 mL confirm=0 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L43",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_soft_limit_boundary[300.0-False]",
+      "tc": "TC-004-02[300.0-False]",
+      "title": "300.0 mL/h starts without confirmation; 300.1 mL/h requires it.",
+      "requirements": [
+        "SRS-004"
+      ],
+      "level": "boundary",
+      "spec": "300.0 mL/h starts without confirmation; 300.1 mL/h requires it.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 300.0 / 300.1 mL/h, no confirmation\nSteps:\n1. Program the rate under test without confirmation; prime | Pump in IDLE, primed\n2. Send START | 300.0: accepted. 300.1: rejected with CONFIRMATION_REQUIRED",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=300 mL/h vtbi=100 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING"
+      ],
+      "source": "tests/boundary/test_limits.py#L58",
+      "outcome": "passed",
+      "duration_s": 0.0381,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_soft_limit_boundary[300.1-True]",
+      "tc": "TC-004-02[300.1-True]",
+      "title": "300.0 mL/h starts without confirmation; 300.1 mL/h requires it.",
+      "requirements": [
+        "SRS-004"
+      ],
+      "level": "boundary",
+      "spec": "300.0 mL/h starts without confirmation; 300.1 mL/h requires it.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 300.0 / 300.1 mL/h, no confirmation\nSteps:\n1. Program the rate under test without confirmation; prime | Pump in IDLE, primed\n2. Send START | 300.0: accepted. 300.1: rejected with CONFIRMATION_REQUIRED",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=300.1 mL/h vtbi=100 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> CONFIRMATION_REQUIRED, state IDLE"
+      ],
+      "source": "tests/boundary/test_limits.py#L58",
+      "outcome": "passed",
+      "duration_s": 0.0378,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_air_bubble_threshold[49.0-False]",
+      "tc": "TC-103-02[49.0-False]",
+      "title": "A 49 \u00b5L bubble is tolerated; a 50 \u00b5L bubble raises AIR_IN_LINE.",
+      "requirements": [
+        "SRS-103"
+      ],
+      "level": "boundary",
+      "spec": "A 49 \u00b5L bubble is tolerated; a 50 \u00b5L bubble raises AIR_IN_LINE.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\n- Parameter: bubble 49 \u00b5L / 50 \u00b5L\nSteps:\n1. Inject the air bubble under test; wait 1 s | 49 \u00b5L: no AIR_IN_LINE. 50 \u00b5L: AIR_IN_LINE raised",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  FAULT injected: air_bubble (volume_ul=49.0)",
+        "t=   4.40s  ran 1 s"
+      ],
+      "source": "tests/boundary/test_limits.py#L78",
+      "outcome": "passed",
+      "duration_s": 0.0481,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_air_bubble_threshold[50.0-True]",
+      "tc": "TC-103-02[50.0-True]",
+      "title": "A 49 \u00b5L bubble is tolerated; a 50 \u00b5L bubble raises AIR_IN_LINE.",
+      "requirements": [
+        "SRS-103"
+      ],
+      "level": "boundary",
+      "spec": "A 49 \u00b5L bubble is tolerated; a 50 \u00b5L bubble raises AIR_IN_LINE.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\n- Parameter: bubble 49 \u00b5L / 50 \u00b5L\nSteps:\n1. Inject the air bubble under test; wait 1 s | 49 \u00b5L: no AIR_IN_LINE. 50 \u00b5L: AIR_IN_LINE raised",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  FAULT injected: air_bubble (volume_ul=50.0)",
+        "t=   3.41s  ALARM AIR_IN_LINE (HIGH) raised",
+        "t=   4.40s  ran 1 s"
+      ],
+      "source": "tests/boundary/test_limits.py#L78",
+      "outcome": "passed",
+      "duration_s": 0.0472,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_motor_deviation_within_tolerance",
+      "tc": "TC-105-02",
+      "title": "An 8 % motor deviation (inside the 10 % tolerance) does not raise MOTOR_FAULT.",
+      "requirements": [
+        "SRS-105"
+      ],
+      "level": "boundary",
+      "spec": "An 8 % motor deviation (inside the 10 % tolerance) does not raise MOTOR_FAULT.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Inject motor drift \u00d71.08 (inside the 10 % tolerance) | \u2014\n2. Run 30 s | No MOTOR_FAULT; pump stays INFUSING",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: motor_drift (factor=1.08)",
+        "t=  43.40s  ran 30 s"
+      ],
+      "source": "tests/boundary/test_limits.py#L96",
+      "outcome": "passed",
+      "duration_s": 0.8848,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_short_controller_stall_tolerated",
+      "tc": "TC-108-02",
+      "title": "A 0.4 s controller stall (below the 0.5 s watchdog) does not stop the pump.",
+      "requirements": [
+        "SRS-108"
+      ],
+      "level": "boundary",
+      "spec": "A 0.4 s controller stall (below the 0.5 s watchdog) does not stop the pump.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Inject a 0.4 s controller hang (below the 0.5 s watchdog) | \u2014\n2. Run 2 s | No WATCHDOG alarm; pump stays INFUSING",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: controller_hang (duration_s=0.4)",
+        "t=  15.40s  ran 2 s"
+      ],
+      "source": "tests/boundary/test_limits.py#L113",
+      "outcome": "passed",
+      "duration_s": 0.0458,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_occlusion_detected_and_motor_stopped",
+      "tc": "TC-101-01",
+      "title": "HAZ-02: a downstream occlusion raises OCCLUSION (high) and stops forward pumping.",
+      "requirements": [
+        "SRS-101"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-02: a downstream occlusion raises OCCLUSION (high) and stops forward pumping.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Inject a downstream occlusion | Line pressure starts to rise\n2. Wait for OCCLUSION (max 30 s) | OCCLUSION (high) raised\n3. Read state and motor output | State ALARM; motor output \u2264 0 (stopped or relieving pressure)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  19.76s  ALARM OCCLUSION (HIGH) raised",
+        "t=  19.76s  waited for condition: met after 6.36 s",
+        "t=  19.80s  measured motor output = -100.0 mL/h"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L15",
+      "outcome": "passed",
+      "duration_s": 0.2008,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_pressure_relief_limits_bolus",
+      "tc": "TC-102-01",
+      "title": "HAZ-04: back-off relieves line pressure below 100 mmHg; bolus on release \u2264 0.05 mL.",
+      "requirements": [
+        "SRS-102"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-04: back-off relieves line pressure below 100 mmHg; bolus on release \u2264 0.05 mL.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Inject an occlusion; wait for the alarm | OCCLUSION (high) raised; motor reverses\n2. Wait until the motor stops | Line pressure below 100 mmHg\n3. Release the occlusion; measure delivered volume over 3 s | Bolus \u2264 0.05 mL",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  19.76s  ALARM OCCLUSION (HIGH) raised",
+        "t=  19.76s  waited for condition: met after 6.36 s",
+        "t=  25.94s  waited for condition: met after 6.18 s",
+        "t=  25.94s  measured line pressure = 72.2 mmHg",
+        "t=  25.94s  measured delivered volume = 0.517 mL",
+        "t=  25.94s  FAULT injected: occlusion (active=False)",
+        "t=  28.94s  ran 3 s",
+        "t=  28.94s  measured delivered volume = 0.535 mL"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L34",
+      "outcome": "passed",
+      "duration_s": 0.2838,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_recovery_after_occlusion",
+      "tc": "TC-101-03",
+      "title": "After the occlusion is cleared and acknowledged, the infusion can be resumed.",
+      "requirements": [
+        "SRS-101",
+        "SRS-203"
+      ],
+      "level": "fault_injection",
+      "spec": "After the occlusion is cleared and acknowledged, the infusion can be resumed.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Inject an occlusion; wait for the alarm and pressure relief | OCCLUSION raised; motor stopped\n2. Release the occlusion; wait 2 s; send ACKNOWLEDGE | Alarm cleared\n3. Send RESUME; run 5 s | State INFUSING",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  19.76s  ALARM OCCLUSION (HIGH) raised",
+        "t=  19.76s  waited for condition: met after 6.36 s",
+        "t=  25.94s  waited for condition: met after 6.18 s",
+        "t=  25.94s  FAULT injected: occlusion (active=False)",
+        "t=  27.94s  ran 2 s",
+        "t=  27.95s  ALARM OCCLUSION (HIGH) cleared",
+        "t=  28.00s  CAN PUMP_CMD ACKNOWLEDGE -> NONE, state PAUSED",
+        "t=  28.10s  CAN PUMP_CMD RESUME -> NONE, state INFUSING",
+        "t=  33.10s  ran 5 s"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L56",
+      "outcome": "passed",
+      "duration_s": 0.3461,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_air_in_line_stops_motor",
+      "tc": "TC-103-01",
+      "title": "HAZ-03: a 100 \u00b5L air bubble raises AIR_IN_LINE and stops the motor within 1.0 s.",
+      "requirements": [
+        "SRS-103"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-03: a 100 \u00b5L air bubble raises AIR_IN_LINE and stops the motor within 1.0 s.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Inject a 100 \u00b5L air bubble | \u2014\n2. Wait for AIR_IN_LINE and motor stop | Both within 1.0 s",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: air_bubble (volume_ul=100.0)",
+        "t=  13.41s  ALARM AIR_IN_LINE (HIGH) raised",
+        "t=  13.41s  waited for condition: met after 0.01 s"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L80",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_stuck_pressure_sensor_detected",
+      "tc": "TC-104-01",
+      "title": "HAZ-06: a pressure sensor stuck at a constant value raises PRESSURE_SENSOR_FAULT.",
+      "requirements": [
+        "SRS-104"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-06: a pressure sensor stuck at a constant value raises PRESSURE_SENSOR_FAULT.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Freeze the pressure sensor at its current reading | \u2014\n2. Wait for PRESSURE_SENSOR_FAULT (max 15 s) | Raised within 10.5 s\n3. Read motor output | Motor stopped (0)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: pressure_sensor_stuck",
+        "t=  23.41s  ALARM PRESSURE_SENSOR_FAULT (HIGH) raised",
+        "t=  23.41s  waited for condition: met after 10.01 s",
+        "t=  23.41s  measured motor output = 0.0 mL/h"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L98",
+      "outcome": "passed",
+      "duration_s": 0.3139,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_motor_drift_detected",
+      "tc": "TC-105-01",
+      "title": "HAZ-01: a motor running 25 % fast raises MOTOR_FAULT after 5 s of deviation.",
+      "requirements": [
+        "SRS-105"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-01: a motor running 25 % fast raises MOTOR_FAULT after 5 s of deviation.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Inject motor drift \u00d71.25 | Measured rate deviates by 25 %\n2. Wait for MOTOR_FAULT (max 10 s) | Raised after more than 5.0 s and within 5.6 s\n3. Read motor output | Motor stopped (0)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: motor_drift (factor=1.25)",
+        "t=  18.57s  ALARM MOTOR_FAULT (HIGH) raised",
+        "t=  18.57s  waited for condition: met after 5.17 s",
+        "t=  18.57s  measured motor output = 0.0 mL/h"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L117",
+      "outcome": "passed",
+      "duration_s": 0.1621,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_driver_refuses_corrupt_rate",
+      "tc": "TC-106-01",
+      "title": "HAZ-01/05: a 900 mL/h command sent straight to the driver is refused and the motor stops.",
+      "requirements": [
+        "SRS-106"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-01/05: a 900 mL/h command sent straight to the driver is refused and the motor stops.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Send 900 mL/h directly to the motor driver (bypassing the controller) | Driver refuses the command\n2. Run 0.2 s; read motor, alarms and state | Motor 0; MOTOR_FAULT (high); state ALARM",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  ALARM MOTOR_FAULT (HIGH) raised",
+        "t=  13.40s  FAULT injected: corrupt_rate_command (rate_mlh=900.0)",
+        "t=  13.60s  ran 0.2 s",
+        "t=  13.60s  measured motor output = 0.0 mL/h"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L136",
+      "outcome": "passed",
+      "duration_s": 0.0025,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_watchdog_stops_motor_on_controller_hang",
+      "tc": "TC-108-01",
+      "title": "HAZ-01: if the controller hangs, the driver stops the motor within 0.5 s (+1 tick).",
+      "requirements": [
+        "SRS-108"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-01: if the controller hangs, the driver stops the motor within 0.5 s (+1 tick).\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Hang the controller for 2 s | Controller stops servicing the watchdog\n2. Wait for motor stop | Motor stopped within 0.51 s\n3. Run 2 s | WATCHDOG (high) active\n4. Send ACKNOWLEDGE | State PAUSED\n5. Send RESUME; run 2 s | Motor running again",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: controller_hang (duration_s=2.0)",
+        "t=  13.90s  ALARM WATCHDOG (HIGH) raised",
+        "t=  13.90s  waited for condition: met after 0.50 s",
+        "t=  15.90s  ran 2 s",
+        "t=  15.91s  ALARM WATCHDOG (HIGH) cleared",
+        "t=  16.00s  CAN PUMP_CMD ACKNOWLEDGE -> NONE, state PAUSED",
+        "t=  16.10s  CAN PUMP_CMD RESUME -> NONE, state INFUSING",
+        "t=  18.10s  ran 2 s",
+        "t=  18.10s  measured motor output = 100.0 mL/h"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L154",
+      "outcome": "passed",
+      "duration_s": 0.0316,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_flow_rate_accuracy[10.0]",
+      "tc": "TC-005-01[10.0]",
+      "title": "Delivered flow is within \u00b15 % of the programmed rate in steady state.",
+      "requirements": [
+        "SRS-005"
+      ],
+      "level": "functional",
+      "spec": "Delivered flow is within \u00b15 % of the programmed rate in steady state.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: programmed rate 10 / 100 / 300 mL/h\nSteps:\n1. Program the rate under test and VTBI 1000 mL, prime, start | Pump in INFUSING\n2. Wait 10 s for steady state; read the scale | Reference volume recorded\n3. Infuse for 60 s; read the scale again | Delivered volume \u00d7 60 within \u00b15 % of the programmed rate (mL/h)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=10 mL/h vtbi=1000 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  measured delivered volume = 0.277 mL",
+        "t=  73.40s  ran 60 s",
+        "t=  73.40s  measured delivered volume = 0.443 mL"
+      ],
+      "source": "tests/functional/test_infusion.py#L13",
+      "outcome": "passed",
+      "duration_s": 1.9916,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_flow_rate_accuracy[100.0]",
+      "tc": "TC-005-01[100.0]",
+      "title": "Delivered flow is within \u00b15 % of the programmed rate in steady state.",
+      "requirements": [
+        "SRS-005"
+      ],
+      "level": "functional",
+      "spec": "Delivered flow is within \u00b15 % of the programmed rate in steady state.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: programmed rate 10 / 100 / 300 mL/h\nSteps:\n1. Program the rate under test and VTBI 1000 mL, prime, start | Pump in INFUSING\n2. Wait 10 s for steady state; read the scale | Reference volume recorded\n3. Infuse for 60 s; read the scale again | Delivered volume \u00d7 60 within \u00b15 % of the programmed rate (mL/h)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=1000 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  measured delivered volume = 0.517 mL",
+        "t=  73.40s  ran 60 s",
+        "t=  73.40s  measured delivered volume = 2.184 mL"
+      ],
+      "source": "tests/functional/test_infusion.py#L13",
+      "outcome": "passed",
+      "duration_s": 1.9988,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_flow_rate_accuracy[300.0]",
+      "tc": "TC-005-01[300.0]",
+      "title": "Delivered flow is within \u00b15 % of the programmed rate in steady state.",
+      "requirements": [
+        "SRS-005"
+      ],
+      "level": "functional",
+      "spec": "Delivered flow is within \u00b15 % of the programmed rate in steady state.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: programmed rate 10 / 100 / 300 mL/h\nSteps:\n1. Program the rate under test and VTBI 1000 mL, prime, start | Pump in INFUSING\n2. Wait 10 s for steady state; read the scale | Reference volume recorded\n3. Infuse for 60 s; read the scale again | Delivered volume \u00d7 60 within \u00b15 % of the programmed rate (mL/h)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=300 mL/h vtbi=1000 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  measured delivered volume = 1.052 mL",
+        "t=  73.40s  ran 60 s",
+        "t=  73.40s  measured delivered volume = 6.052 mL"
+      ],
+      "source": "tests/functional/test_infusion.py#L13",
+      "outcome": "passed",
+      "duration_s": 1.9991,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_volume_infused_tracking",
+      "tc": "TC-006-01",
+      "title": "Reported volume infused matches the volume measured at the patient end.",
+      "requirements": [
+        "SRS-006"
+      ],
+      "level": "functional",
+      "spec": "Reported volume infused matches the volume measured at the patient end.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\nSteps:\n1. Program 250 mL/h, prime, start | Pump in INFUSING\n2. Record scale volume and the VolumeInfused signal | Start values recorded\n3. Infuse for 120 s; read both again | Reported volume within \u00b12 % (min \u00b10.1 mL) of the scale volume",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=250 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  measured delivered volume = 0.225 mL",
+        "t= 123.40s  ran 120 s",
+        "t= 123.40s  measured delivered volume = 8.557 mL"
+      ],
+      "source": "tests/functional/test_infusion.py#L35",
+      "outcome": "passed",
+      "duration_s": 3.4831,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_nominal_state_machine",
+      "tc": "TC-007-01",
+      "title": "IDLE \u2192 PRIMING \u2192 IDLE \u2192 INFUSING \u2192 PAUSED \u2192 INFUSING \u2192 IDLE, all via CAN commands.",
+      "requirements": [
+        "SRS-007",
+        "SRS-011"
+      ],
+      "level": "functional",
+      "spec": "IDLE \u2192 PRIMING \u2192 IDLE \u2192 INFUSING \u2192 PAUSED \u2192 INFUSING \u2192 IDLE, all via CAN commands.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\nSteps:\n1. Send PROGRAM 100 mL/h, 100 mL | Accepted (LastError NONE), state IDLE\n2. Send PRIME | State PRIMING, then IDLE when priming ends\n3. Send START | State INFUSING\n4. Send PAUSE | State PAUSED, motor output 0\n5. Send RESUME | State INFUSING\n6. Send STOP | State IDLE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=100 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.50s  CAN PUMP_CMD PAUSE -> NONE, state PAUSED",
+        "t=   3.50s  measured motor output = 0.0 mL/h",
+        "t=   3.60s  CAN PUMP_CMD RESUME -> NONE, state INFUSING",
+        "t=   3.70s  CAN PUMP_CMD STOP -> NONE, state IDLE"
+      ],
+      "source": "tests/functional/test_infusion.py#L56",
+      "outcome": "passed",
+      "duration_s": 0.0425,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_stop_at_vtbi",
+      "tc": "TC-009-01",
+      "title": "At VTBI the motor stops, state is COMPLETE and INFUSION_COMPLETE (low) is raised.",
+      "requirements": [
+        "SRS-009"
+      ],
+      "level": "functional",
+      "spec": "At VTBI the motor stops, state is COMPLETE and INFUSION_COMPLETE (low) is raised.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\nSteps:\n1. Program 300 mL/h, VTBI 2 mL; prime; start | Pump in INFUSING\n2. Wait until state COMPLETE (max 60 s) | State COMPLETE reached\n3. Read motor output and alarms | Motor 0; INFUSION_COMPLETE (low) active\n4. Read the scale | Delivered volume 2.0 mL \u00b10.1 mL",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=300 mL/h vtbi=2 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  measured delivered volume = 0.225 mL",
+        "t=  27.39s  ALARM INFUSION_COMPLETE (LOW) raised",
+        "t=  27.40s  waited for condition: met after 24.00 s",
+        "t=  29.40s  ran 2 s",
+        "t=  29.40s  measured motor output = 0.0 mL/h",
+        "t=  29.40s  measured delivered volume = 2.257 mL"
+      ],
+      "source": "tests/functional/test_infusion.py#L87",
+      "outcome": "passed",
+      "duration_s": 0.6834,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_reprogram_after_complete",
+      "tc": "TC-009-02",
+      "title": "After COMPLETE, a new program returns the pump to IDLE and clears the completion alarm.",
+      "requirements": [
+        "SRS-009",
+        "SRS-001"
+      ],
+      "level": "functional",
+      "spec": "After COMPLETE, a new program returns the pump to IDLE and clears the completion alarm.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\nSteps:\n1. Program 300 mL/h, VTBI 1 mL; prime; start; wait for COMPLETE | State COMPLETE\n2. Send PROGRAM 50 mL/h, 10 mL | Accepted; state IDLE; INFUSION_COMPLETE cleared",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=300 mL/h vtbi=1 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  15.39s  ALARM INFUSION_COMPLETE (LOW) raised",
+        "t=  15.40s  waited for condition: met after 12.00 s",
+        "t=  15.41s  ALARM INFUSION_COMPLETE (LOW) cleared",
+        "t=  15.50s  CAN PUMP_CMD PROGRAM rate=50 mL/h vtbi=10 mL confirm=0 -> NONE"
+      ],
+      "source": "tests/functional/test_infusion.py#L109",
+      "outcome": "passed",
+      "duration_s": 0.2861,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_reservoir_low_then_empty",
+      "tc": "TC-107-01",
+      "title": "RESERVOIR_LOW (medium) below 10 mL; RESERVOIR_EMPTY (high) + motor stop below 1 mL.",
+      "requirements": [
+        "SRS-107"
+      ],
+      "level": "functional",
+      "spec": "RESERVOIR_LOW (medium) below 10 mL; RESERVOIR_EMPTY (high) + motor stop below 1 mL.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\nSteps:\n1. Program 500 mL/h with confirmation; prime; start | Pump in INFUSING\n2. Set reservoir to 11 mL | \u2014\n3. Wait for RESERVOIR_LOW | RESERVOIR_LOW (medium) raised; pump keeps INFUSING\n4. Wait for RESERVOIR_EMPTY | RESERVOIR_EMPTY (high) raised; state ALARM; motor 0",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=500 mL/h vtbi=1000 mL confirm=1 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  reservoir set to 11 mL",
+        "t=  10.73s  ALARM RESERVOIR_LOW (MEDIUM) raised",
+        "t=  10.73s  waited for condition: met after 7.33 s",
+        "t=  75.53s  ALARM RESERVOIR_EMPTY (HIGH) raised",
+        "t=  75.53s  waited for condition: met after 64.80 s",
+        "t=  75.60s  measured motor output = 0.0 mL/h"
+      ],
+      "source": "tests/functional/test_infusion.py#L127",
+      "outcome": "passed",
+      "duration_s": 2.4109,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_highest_priority_indicated",
+      "tc": "TC-201-01",
+      "title": "With a medium and a high alarm active, the high-priority alarm is indicated.",
+      "requirements": [
+        "SRS-201"
+      ],
+      "level": "functional",
+      "spec": "With a medium and a high alarm active, the high-priority alarm is indicated.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\nSteps:\n1. Program 500 mL/h with confirmation; prime; start | Pump in INFUSING\n2. Set reservoir to 9 mL | Display shows RESERVOIR_LOW (medium)\n3. Inject a 100 \u00b5L air bubble | Display shows AIR_IN_LINE (high) as the top alarm",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=500 mL/h vtbi=1000 mL confirm=1 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  reservoir set to 9 mL",
+        "t=   3.41s  ALARM RESERVOIR_LOW (MEDIUM) raised",
+        "t=   3.60s  ran 0.2 s",
+        "t=   3.60s  FAULT injected: air_bubble (volume_ul=100.0)",
+        "t=   3.61s  ALARM AIR_IN_LINE (HIGH) raised",
+        "t=   3.80s  ran 0.2 s"
+      ],
+      "source": "tests/functional/test_infusion.py#L150",
+      "outcome": "passed",
+      "duration_s": 0.042,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_high_alarm_latches_until_acknowledged",
+      "tc": "TC-203-01",
+      "title": "A high-priority alarm stays active after its condition clears, until acknowledged.",
+      "requirements": [
+        "SRS-203"
+      ],
+      "level": "functional",
+      "spec": "A high-priority alarm stays active after its condition clears, until acknowledged.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Inject a 100 \u00b5L air bubble; wait 2 s | AIR_IN_LINE active; state ALARM (latched after the bubble passed)\n2. Send ACKNOWLEDGE | Alarm cleared; state PAUSED\n3. Send RESUME | State INFUSING",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  FAULT injected: air_bubble (volume_ul=100.0)",
+        "t=   3.41s  ALARM AIR_IN_LINE (HIGH) raised",
+        "t=   5.40s  ran 2 s",
+        "t=   5.41s  ALARM AIR_IN_LINE (HIGH) cleared",
+        "t=   5.50s  CAN PUMP_CMD ACKNOWLEDGE -> NONE, state PAUSED",
+        "t=   5.60s  CAN PUMP_CMD RESUME -> NONE, state INFUSING"
+      ],
+      "source": "tests/functional/test_infusion.py#L171",
+      "outcome": "passed",
+      "duration_s": 0.059,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_status_frame_period",
+      "tc": "TC-010-01",
+      "title": "PUMP_STATUS is broadcast every 100 ms \u00b110 ms with all signals present.",
+      "requirements": [
+        "SRS-010"
+      ],
+      "level": "interface",
+      "spec": "PUMP_STATUS is broadcast every 100 ms \u00b110 ms with all signals present.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\n- CAN tester node recording PUMP_STATUS\nSteps:\n1. Record PUMP_STATUS frames for 5 s | At least 49 frames\n2. Check the time between frames | Every gap 100 ms \u00b110 ms\n3. Check the signals of the latest frame | State, Rate, VolumeInfused, Pressure, Counter present; Rate 100 mL/h \u00b12 %",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  18.40s  ran 5 s"
+      ],
+      "source": "tests/interface/test_can_and_cloud.py#L20",
+      "outcome": "passed",
+      "duration_s": 0.1458,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_status_counter_increments",
+      "tc": "TC-010-02",
+      "title": "The rolling counter increments by one per frame (detects lost frames).",
+      "requirements": [
+        "SRS-010"
+      ],
+      "level": "interface",
+      "spec": "The rolling counter increments by one per frame (detects lost frames).\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\n- CAN tester node recording PUMP_STATUS\nSteps:\n1. Read the Counter signal of the last 30 frames | Increments by exactly 1 per frame (mod 256): no lost frames",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s"
+      ],
+      "source": "tests/interface/test_can_and_cloud.py#L44",
+      "outcome": "passed",
+      "duration_s": 0.0004,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_alarm_frame_on_raise_and_clear",
+      "tc": "TC-204-01",
+      "title": "PUMP_ALARM is sent within 100 ms of an alarm being raised and of it being cleared.",
+      "requirements": [
+        "SRS-204"
+      ],
+      "level": "interface",
+      "spec": "PUMP_ALARM is sent within 100 ms of an alarm being raised and of it being cleared.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\n- CAN tester node recording PUMP_ALARM\nSteps:\n1. Inject a 100 \u00b5L air bubble | PUMP_ALARM Active=1, AlarmId=AIR_IN_LINE, Priority=HIGH within 100 ms\n2. Send ACKNOWLEDGE | PUMP_ALARM Active=0 within 100 ms",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: air_bubble (volume_ul=100.0)",
+        "t=  13.41s  ALARM AIR_IN_LINE (HIGH) raised",
+        "t=  13.90s  ran 0.5 s",
+        "t=  13.91s  ALARM AIR_IN_LINE (HIGH) cleared",
+        "t=  14.00s  CAN PUMP_CMD ACKNOWLEDGE -> NONE, state PAUSED"
+      ],
+      "source": "tests/interface/test_can_and_cloud.py#L59",
+      "outcome": "passed",
+      "duration_s": 0.007,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_high_alarm_published_to_sns",
+      "tc": "TC-205-01",
+      "title": "A high-priority alarm reaches the nurse-station queue via SNS with all fields.",
+      "requirements": [
+        "SRS-205"
+      ],
+      "level": "interface",
+      "spec": "A high-priority alarm reaches the nurse-station queue via SNS with all fields.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- SNS topic subscribed by an SQS queue in the moto AWS emulator\nSteps:\n1. Program, prime, start; inject a 100 \u00b5L air bubble | AIR_IN_LINE (high) raised\n2. Read the nurse-station queue | Exactly one message: alarm AIR_IN_LINE, priority HIGH, device ID, timestamp",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  FAULT injected: air_bubble (volume_ul=100.0)",
+        "t=   3.41s  ALARM AIR_IN_LINE (HIGH) raised",
+        "t=   3.90s  ran 0.5 s"
+      ],
+      "source": "tests/interface/test_can_and_cloud.py#L104",
+      "outcome": "passed",
+      "duration_s": 0.1201,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_medium_alarm_not_published",
+      "tc": "TC-205-02",
+      "title": "Medium-priority alarms are not sent to the remote service.",
+      "requirements": [
+        "SRS-205"
+      ],
+      "level": "interface",
+      "spec": "Medium-priority alarms are not sent to the remote service.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- SNS topic subscribed by an SQS queue in the moto AWS emulator\nSteps:\n1. Program, prime, start; send PAUSE; wait 125 s | PAUSE_REMINDER (medium) raised\n2. Read the nurse-station queue | Empty: medium alarms are not forwarded",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.50s  CAN PUMP_CMD PAUSE -> NONE, state PAUSED",
+        "t= 123.42s  ALARM PAUSE_REMINDER (MEDIUM) raised",
+        "t= 128.50s  ran 125 s"
+      ],
+      "source": "tests/interface/test_can_and_cloud.py#L132",
+      "outcome": "passed",
+      "duration_s": 1.1599,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_rate_out_of_range_rejected[0.0]",
+      "tc": "TC-003-01[0.0]",
+      "title": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "spec": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 0.0 / 0.9 / 500.1 / 900.0 mL/h\nSteps:\n1. Send PROGRAM with the rate under test, confirmed | Rejected with RATE_OUT_OF_RANGE\n2. Read state | Unchanged: IDLE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=0 mL/h vtbi=100 mL confirm=1 -> RATE_OUT_OF_RANGE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L12",
+      "outcome": "passed",
+      "duration_s": 0.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_rate_out_of_range_rejected[0.9]",
+      "tc": "TC-003-01[0.9]",
+      "title": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "spec": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 0.0 / 0.9 / 500.1 / 900.0 mL/h\nSteps:\n1. Send PROGRAM with the rate under test, confirmed | Rejected with RATE_OUT_OF_RANGE\n2. Read state | Unchanged: IDLE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=0.9 mL/h vtbi=100 mL confirm=1 -> RATE_OUT_OF_RANGE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L12",
+      "outcome": "passed",
+      "duration_s": 0.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_rate_out_of_range_rejected[500.1]",
+      "tc": "TC-003-01[500.1]",
+      "title": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "spec": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 0.0 / 0.9 / 500.1 / 900.0 mL/h\nSteps:\n1. Send PROGRAM with the rate under test, confirmed | Rejected with RATE_OUT_OF_RANGE\n2. Read state | Unchanged: IDLE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=500.1 mL/h vtbi=100 mL confirm=1 -> RATE_OUT_OF_RANGE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L12",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_rate_out_of_range_rejected[900.0]",
+      "tc": "TC-003-01[900.0]",
+      "title": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "spec": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 0.0 / 0.9 / 500.1 / 900.0 mL/h\nSteps:\n1. Send PROGRAM with the rate under test, confirmed | Rejected with RATE_OUT_OF_RANGE\n2. Read state | Unchanged: IDLE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=900 mL/h vtbi=100 mL confirm=1 -> RATE_OUT_OF_RANGE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L12",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_vtbi_out_of_range_rejected[0.0]",
+      "tc": "TC-003-02[0.0]",
+      "title": "Out-of-range VTBI is rejected with VTBI_OUT_OF_RANGE.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "spec": "Out-of-range VTBI is rejected with VTBI_OUT_OF_RANGE.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: VTBI 0 / 1001 mL\nSteps:\n1. Send PROGRAM 100 mL/h with the VTBI under test | Rejected with VTBI_OUT_OF_RANGE; state IDLE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=0 mL confirm=0 -> VTBI_OUT_OF_RANGE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L29",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_vtbi_out_of_range_rejected[1001.0]",
+      "tc": "TC-003-02[1001.0]",
+      "title": "Out-of-range VTBI is rejected with VTBI_OUT_OF_RANGE.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "spec": "Out-of-range VTBI is rejected with VTBI_OUT_OF_RANGE.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: VTBI 0 / 1001 mL\nSteps:\n1. Send PROGRAM 100 mL/h with the VTBI under test | Rejected with VTBI_OUT_OF_RANGE; state IDLE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=1001 mL confirm=0 -> VTBI_OUT_OF_RANGE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L29",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_program_rejected_while_infusing",
+      "tc": "TC-003-03",
+      "title": "Re-programming during an infusion is rejected; the infusion continues unchanged.",
+      "requirements": [
+        "SRS-003",
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "Re-programming during an infusion is rejected; the infusion continues unchanged.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Send PROGRAM 200 mL/h | Rejected with INVALID_IN_STATE\n2. Read state and rate | Still INFUSING at 100 mL/h \u00b12 %",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.50s  CAN PUMP_CMD PROGRAM rate=200 mL/h vtbi=100 mL confirm=0 -> INVALID_IN_STATE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L45",
+      "outcome": "passed",
+      "duration_s": 0.0039,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_high_rate_needs_confirmation",
+      "tc": "TC-004-01",
+      "title": "A rate above 300 mL/h cannot start without confirmation.",
+      "requirements": [
+        "SRS-004"
+      ],
+      "level": "negative",
+      "spec": "A rate above 300 mL/h cannot start without confirmation.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\nSteps:\n1. Program 450 mL/h without confirmation; prime | Accepted; pump primed in IDLE\n2. Send START | Rejected with CONFIRMATION_REQUIRED; state IDLE; motor 0",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=450 mL/h vtbi=100 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> CONFIRMATION_REQUIRED, state IDLE",
+        "t=   3.40s  measured motor output = 0.0 mL/h"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L61",
+      "outcome": "passed",
+      "duration_s": 0.0378,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_in_idle[pause-0]",
+      "tc": "TC-007-02[pause-0]",
+      "title": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: PAUSE / RESUME / STOP\nSteps:\n1. Send the command under test | Rejected with INVALID_IN_STATE; state IDLE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PAUSE -> INVALID_IN_STATE, state IDLE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L80",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_in_idle[resume-0]",
+      "tc": "TC-007-02[resume-0]",
+      "title": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: PAUSE / RESUME / STOP\nSteps:\n1. Send the command under test | Rejected with INVALID_IN_STATE; state IDLE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD RESUME -> INVALID_IN_STATE, state IDLE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L80",
+      "outcome": "passed",
+      "duration_s": 0.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_in_idle[stop-0]",
+      "tc": "TC-007-02[stop-0]",
+      "title": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: PAUSE / RESUME / STOP\nSteps:\n1. Send the command under test | Rejected with INVALID_IN_STATE; state IDLE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD STOP -> INVALID_IN_STATE, state IDLE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L80",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_while_infusing[prime]",
+      "tc": "TC-007-03[prime]",
+      "title": "PRIME, RESUME and START are rejected while infusing.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "PRIME, RESUME and START are rejected while infusing.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\n- Parameter: PRIME / RESUME / START\nSteps:\n1. Send the command under test | Rejected with INVALID_IN_STATE; still INFUSING",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.50s  CAN PUMP_CMD PRIME -> INVALID_IN_STATE, state INFUSING"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L99",
+      "outcome": "passed",
+      "duration_s": 0.0037,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_while_infusing[resume]",
+      "tc": "TC-007-03[resume]",
+      "title": "PRIME, RESUME and START are rejected while infusing.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "PRIME, RESUME and START are rejected while infusing.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\n- Parameter: PRIME / RESUME / START\nSteps:\n1. Send the command under test | Rejected with INVALID_IN_STATE; still INFUSING",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.50s  CAN PUMP_CMD RESUME -> INVALID_IN_STATE, state INFUSING"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L99",
+      "outcome": "passed",
+      "duration_s": 0.0037,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_while_infusing[start]",
+      "tc": "TC-007-03[start]",
+      "title": "PRIME, RESUME and START are rejected while infusing.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "PRIME, RESUME and START are rejected while infusing.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\n- Parameter: PRIME / RESUME / START\nSteps:\n1. Send the command under test | Rejected with INVALID_IN_STATE; still INFUSING",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.50s  CAN PUMP_CMD START -> INVALID_IN_STATE, state INFUSING"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L99",
+      "outcome": "passed",
+      "duration_s": 0.0037,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_start_without_priming_rejected",
+      "tc": "TC-008-01",
+      "title": "START before priming is rejected with NOT_PRIMED.",
+      "requirements": [
+        "SRS-008"
+      ],
+      "level": "negative",
+      "spec": "START before priming is rejected with NOT_PRIMED.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\nSteps:\n1. Send PROGRAM 100 mL/h, 100 mL (no PRIME) | Accepted\n2. Send START | Rejected with NOT_PRIMED; state IDLE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=100 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD START -> NOT_PRIMED, state IDLE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L115",
+      "outcome": "passed",
+      "duration_s": 0.0017,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_start_without_program_rejected",
+      "tc": "TC-007-04",
+      "title": "START before programming is rejected with NOT_PROGRAMMED.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "START before programming is rejected with NOT_PROGRAMMED.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\nSteps:\n1. Send START | Rejected with NOT_PROGRAMMED",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD START -> NOT_PROGRAMMED, state IDLE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L131",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_can_rate_above_hard_limit_never_reaches_motor",
+      "tc": "TC-106-02",
+      "title": "A 900 mL/h PROGRAM frame is rejected and the motor never exceeds 500 mL/h.",
+      "requirements": [
+        "SRS-106"
+      ],
+      "level": "negative",
+      "spec": "A 900 mL/h PROGRAM frame is rejected and the motor never exceeds 500 mL/h.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\nSteps:\n1. Send PROGRAM 900 mL/h, confirmed | Rejected with RATE_OUT_OF_RANGE\n2. Send PRIME, wait 5 s, send START | START rejected with NOT_PROGRAMMED\n3. Read motor output | Never above 500 mL/h",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=900 mL/h vtbi=100 mL confirm=1 -> RATE_OUT_OF_RANGE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   5.30s  ran 5 s",
+        "t=   5.40s  CAN PUMP_CMD START -> NOT_PROGRAMMED, state IDLE",
+        "t=   5.40s  measured motor output = 0.0 mL/h"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L144",
+      "outcome": "passed",
+      "duration_s": 0.0553,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_no_false_sensor_fault",
+      "tc": "TC-104-02",
+      "title": "A healthy, noisy pressure sensor never triggers PRESSURE_SENSOR_FAULT (60 s).",
+      "requirements": [
+        "SRS-104"
+      ],
+      "level": "negative",
+      "spec": "A healthy, noisy pressure sensor never triggers PRESSURE_SENSOR_FAULT (60 s).\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\n- Healthy pressure sensor with normal noise\nSteps:\n1. Infuse for 60 s | No PRESSURE_SENSOR_FAULT raised",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  73.40s  ran 60 s"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L163",
+      "outcome": "passed",
+      "duration_s": 1.7911,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_acknowledge_does_not_clear_active_condition",
+      "tc": "TC-203-02",
+      "title": "Acknowledging while the occlusion persists does not clear the alarm or restart the motor.",
+      "requirements": [
+        "SRS-203"
+      ],
+      "level": "negative",
+      "spec": "Acknowledging while the occlusion persists does not clear the alarm or restart the motor.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Inject an occlusion; wait for the alarm | OCCLUSION (high) raised\n2. Send ACKNOWLEDGE while the occlusion persists | OCCLUSION still active; motor not pumping forward\n3. Send RESUME | Rejected",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  19.76s  ALARM OCCLUSION (HIGH) raised",
+        "t=  19.76s  waited for condition: met after 6.36 s",
+        "t=  19.80s  CAN PUMP_CMD ACKNOWLEDGE -> NONE, state ALARM",
+        "t=  19.80s  measured motor output = -100.0 mL/h",
+        "t=  19.90s  CAN PUMP_CMD RESUME -> INVALID_IN_STATE, state ALARM"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L178",
+      "outcome": "passed",
+      "duration_s": 0.2042,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_occlusion_alarm_latency[25.0]",
+      "tc": "TC-101-02[25.0]",
+      "title": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.",
+      "requirements": [
+        "SRS-101"
+      ],
+      "level": "timing",
+      "spec": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 25 / 100 / 300 mL/h\nSteps:\n1. Program the rate under test, VTBI 1000 mL; prime; start; run 10 s | Pump in steady state\n2. Inject an occlusion; wait until the reference pressure exceeds 300 mmHg | Limit crossed\n3. Measure the time to OCCLUSION alarm and motor stop | Within the SRS-101 limit (3.0 s)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=25 mL/h vtbi=1000 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  33.39s  waited for condition: met after 19.99 s",
+        "t=  34.88s  ALARM OCCLUSION (HIGH) raised",
+        "t=  34.88s  waited for condition: met after 1.49 s"
+      ],
+      "source": "tests/timing/test_alarm_timing.py#L18",
+      "outcome": "passed",
+      "duration_s": 0.8739,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_occlusion_alarm_latency[100.0]",
+      "tc": "TC-101-02[100.0]",
+      "title": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.",
+      "requirements": [
+        "SRS-101"
+      ],
+      "level": "timing",
+      "spec": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 25 / 100 / 300 mL/h\nSteps:\n1. Program the rate under test, VTBI 1000 mL; prime; start; run 10 s | Pump in steady state\n2. Inject an occlusion; wait until the reference pressure exceeds 300 mmHg | Limit crossed\n3. Measure the time to OCCLUSION alarm and motor stop | Within the SRS-101 limit (3.0 s)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=1000 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  18.26s  waited for condition: met after 4.86 s",
+        "t=  19.76s  ALARM OCCLUSION (HIGH) raised",
+        "t=  19.76s  waited for condition: met after 1.50 s"
+      ],
+      "source": "tests/timing/test_alarm_timing.py#L18",
+      "outcome": "passed",
+      "duration_s": 0.4195,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_occlusion_alarm_latency[300.0]",
+      "tc": "TC-101-02[300.0]",
+      "title": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.",
+      "requirements": [
+        "SRS-101"
+      ],
+      "level": "timing",
+      "spec": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\n- Parameter: rate 25 / 100 / 300 mL/h\nSteps:\n1. Program the rate under test, VTBI 1000 mL; prime; start; run 10 s | Pump in steady state\n2. Inject an occlusion; wait until the reference pressure exceeds 300 mmHg | Limit crossed\n3. Measure the time to OCCLUSION alarm and motor stop | Within the SRS-101 limit (3.0 s)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=300 mL/h vtbi=1000 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  14.91s  waited for condition: met after 1.51 s",
+        "t=  16.41s  ALARM OCCLUSION (HIGH) raised",
+        "t=  16.41s  waited for condition: met after 1.50 s"
+      ],
+      "source": "tests/timing/test_alarm_timing.py#L18",
+      "outcome": "passed",
+      "duration_s": 0.3275,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_silence_expires_and_alarm_reannunciates",
+      "tc": "TC-202-01",
+      "title": "A silenced, still-active alarm becomes audible again after 120 s \u2014 not before.",
+      "requirements": [
+        "SRS-202"
+      ],
+      "level": "timing",
+      "spec": "A silenced, still-active alarm becomes audible again after 120 s \u2014 not before.\n\nPreconditions:\n- Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)\nSteps:\n1. Inject an occlusion; wait for the alarm | OCCLUSION raised; audio on\n2. Send SILENCE | Audio off\n3. Run 119 s | Audio still off\n4. Run until audio returns | Audio back on at 120 s \u00b10.2 s",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  19.76s  ALARM OCCLUSION (HIGH) raised",
+        "t=  19.76s  waited for condition: met after 6.36 s",
+        "t=  19.80s  CAN PUMP_CMD SILENCE -> NONE, state ALARM",
+        "t= 138.80s  ran 119 s",
+        "t= 139.77s  waited for condition: met after 0.97 s"
+      ],
+      "source": "tests/timing/test_alarm_timing.py#L41",
+      "outcome": "passed",
+      "duration_s": 1.3057,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_pause_reminder",
+      "tc": "TC-206-01",
+      "title": "PAUSE_REMINDER (medium) is raised after 120 s in PAUSED, and not before.",
+      "requirements": [
+        "SRS-206"
+      ],
+      "level": "timing",
+      "spec": "PAUSE_REMINDER (medium) is raised after 120 s in PAUSED, and not before.\n\nPreconditions:\n- Bench powered; pump in IDLE, not programmed\nSteps:\n1. Program, prime, start; send PAUSE | State PAUSED\n2. Run 119 s | No PAUSE_REMINDER\n3. Run 2 s more | PAUSE_REMINDER (medium) raised; state PAUSED\n4. Send RESUME | PAUSE_REMINDER cleared",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.50s  CAN PUMP_CMD PAUSE -> NONE, state PAUSED",
+        "t= 122.50s  ran 119 s",
+        "t= 123.42s  ALARM PAUSE_REMINDER (MEDIUM) raised",
+        "t= 124.50s  ran 2 s",
+        "t= 124.51s  ALARM PAUSE_REMINDER (MEDIUM) cleared",
+        "t= 124.60s  CAN PUMP_CMD RESUME -> NONE, state INFUSING"
+      ],
+      "source": "tests/timing/test_alarm_timing.py#L65",
+      "outcome": "passed",
+      "duration_s": 1.1106,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_canlite_parity.py::test_same_messages_and_signals",
+      "tc": "test_same_messages_and_signals",
+      "title": "test_same_messages_and_signals",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_canlite_parity.py#L17",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_canlite_parity.py::test_encode_decode_identical[PUMP_CMD]",
+      "tc": "test_encode_decode_identical[PUMP_CMD][PUMP_CMD]",
+      "title": "test_encode_decode_identical[PUMP_CMD]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_canlite_parity.py#L24",
+      "outcome": "passed",
+      "duration_s": 0.003,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_canlite_parity.py::test_encode_decode_identical[PUMP_STATUS]",
+      "tc": "test_encode_decode_identical[PUMP_STATUS][PUMP_STATUS]",
+      "title": "test_encode_decode_identical[PUMP_STATUS]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_canlite_parity.py#L24",
+      "outcome": "passed",
+      "duration_s": 0.0187,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_canlite_parity.py::test_encode_decode_identical[PUMP_ALARM]",
+      "tc": "test_encode_decode_identical[PUMP_ALARM][PUMP_ALARM]",
+      "title": "test_encode_decode_identical[PUMP_ALARM]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_canlite_parity.py#L24",
+      "outcome": "passed",
+      "duration_s": 0.0012,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_canlite_parity.py::test_virtual_bus_broadcast",
+      "tc": "test_virtual_bus_broadcast",
+      "title": "test_virtual_bus_broadcast",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_canlite_parity.py#L37",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_canlite_parity.py::test_bench_runs_on_lite_stack",
+      "tc": "test_bench_runs_on_lite_stack",
+      "title": "The whole bench works on the fallback stack (what the browser panel uses).",
+      "requirements": [],
+      "level": "unit",
+      "spec": "The whole bench works on the fallback stack (what the browser panel uses).",
+      "execution_log": [],
+      "source": "tests/unit/test_canlite_parity.py#L45",
+      "outcome": "passed",
+      "duration_s": 0.049,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_panel.py::test_manual_session_occlusion_flow",
+      "tc": "test_manual_session_occlusion_flow",
+      "title": "test_manual_session_occlusion_flow",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_panel.py#L10",
+      "outcome": "passed",
+      "duration_s": 0.497,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_every_alarm_has_one_priority",
+      "tc": "test_every_alarm_has_one_priority",
+      "title": "test_every_alarm_has_one_priority",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L14",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_clock_rejects_non_positive_step",
+      "tc": "test_clock_rejects_non_positive_step",
+      "title": "test_clock_rejects_non_positive_step",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L19",
+      "outcome": "passed",
+      "duration_s": 0.0004,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_alarm_manager_lifecycle",
+      "tc": "test_alarm_manager_lifecycle",
+      "title": "test_alarm_manager_lifecycle",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L24",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_alarm_retriggers_after_condition_returns",
+      "tc": "test_alarm_retriggers_after_condition_returns",
+      "title": "test_alarm_retriggers_after_condition_returns",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L40",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_driver_hard_limit_and_reset",
+      "tc": "test_driver_hard_limit_and_reset",
+      "title": "test_driver_hard_limit_and_reset",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L49",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_fault_enum_dispatch_covers_all_faults",
+      "tc": "test_fault_enum_dispatch_covers_all_faults",
+      "title": "test_fault_enum_dispatch_covers_all_faults",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L60",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[nominal]",
+      "tc": "test_demo_cli_scenarios[nominal][nominal]",
+      "title": "test_demo_cli_scenarios[nominal]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 1.2591,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[occlusion]",
+      "tc": "test_demo_cli_scenarios[occlusion][occlusion]",
+      "title": "test_demo_cli_scenarios[occlusion]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 0.4525,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[air]",
+      "tc": "test_demo_cli_scenarios[air][air]",
+      "title": "test_demo_cli_scenarios[air]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 0.266,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[stuck_sensor]",
+      "tc": "test_demo_cli_scenarios[stuck_sensor][stuck_sensor]",
+      "title": "test_demo_cli_scenarios[stuck_sensor]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 0.5572,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[motor_drift]",
+      "tc": "test_demo_cli_scenarios[motor_drift][motor_drift]",
+      "title": "test_demo_cli_scenarios[motor_drift]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 0.418,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[watchdog]",
+      "tc": "test_demo_cli_scenarios[watchdog][watchdog]",
+      "title": "test_demo_cli_scenarios[watchdog]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 0.2687,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[hard_limit]",
+      "tc": "test_demo_cli_scenarios[hard_limit][hard_limit]",
+      "title": "test_demo_cli_scenarios[hard_limit]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 0.2663,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_unknown_scenario",
+      "tc": "test_demo_cli_unknown_scenario",
+      "title": "test_demo_cli_unknown_scenario",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L77",
+      "outcome": "passed",
+      "duration_s": 0.0003,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_watchdog_fault_reports_driver_time",
+      "tc": "test_watchdog_fault_reports_driver_time",
+      "title": "The watchdog timestamps its own trip (the hung controller's clock is stale).",
+      "requirements": [],
+      "level": "unit",
+      "spec": "The watchdog timestamps its own trip (the hung controller's clock is stale).",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L81",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    }
+  ]
+}
