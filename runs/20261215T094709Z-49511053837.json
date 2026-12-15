@@ -1,0 +1,933 @@
+{
+  "version": "v1.1.1",
+  "ref": "main",
+  "commit": "1807e8d",
+  "trigger": "push",
+  "run_id": "49511053837-1",
+  "run_url": "https://github.com/Sruthi-ng/medical-pump-vv-framework/actions/runs/49511053837",
+  "timestamp": "2026-12-15T09:46:37Z",
+  "results": [
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[1.0]",
+      "tc": "TC-001-01[1.0]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0012,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[1.1]",
+      "tc": "TC-001-01[1.1]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[250.0]",
+      "tc": "TC-001-01[250.0]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[499.9]",
+      "tc": "TC-001-01[499.9]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0012,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[500.0]",
+      "tc": "TC-001-01[500.0]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_resolution[123.4-0]",
+      "tc": "TC-001-02[123.4-0]",
+      "title": "Rate resolution is 0.1 mL/h: finer values are rejected.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_resolution[123.45-1]",
+      "tc": "TC-001-02[123.45-1]",
+      "title": "Rate resolution is 0.1 mL/h: finer values are rejected.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0003,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_vtbi_valid_boundaries[1.0]",
+      "tc": "TC-002-01[1.0]",
+      "title": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.",
+      "requirements": [
+        "SRS-002"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_vtbi_valid_boundaries[2.0]",
+      "tc": "TC-002-01[2.0]",
+      "title": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.",
+      "requirements": [
+        "SRS-002"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_vtbi_valid_boundaries[999.0]",
+      "tc": "TC-002-01[999.0]",
+      "title": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.",
+      "requirements": [
+        "SRS-002"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_vtbi_valid_boundaries[1000.0]",
+      "tc": "TC-002-01[1000.0]",
+      "title": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.",
+      "requirements": [
+        "SRS-002"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_soft_limit_boundary[300.0-False]",
+      "tc": "TC-004-02[300.0-False]",
+      "title": "300.0 mL/h starts without confirmation; 300.1 mL/h requires it.",
+      "requirements": [
+        "SRS-004"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0444,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_soft_limit_boundary[300.1-True]",
+      "tc": "TC-004-02[300.1-True]",
+      "title": "300.0 mL/h starts without confirmation; 300.1 mL/h requires it.",
+      "requirements": [
+        "SRS-004"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0443,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_air_bubble_threshold[49.0-False]",
+      "tc": "TC-103-02[49.0-False]",
+      "title": "A 49 \u00b5L bubble is tolerated; a 50 \u00b5L bubble raises AIR_IN_LINE.",
+      "requirements": [
+        "SRS-103"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0564,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_air_bubble_threshold[50.0-True]",
+      "tc": "TC-103-02[50.0-True]",
+      "title": "A 49 \u00b5L bubble is tolerated; a 50 \u00b5L bubble raises AIR_IN_LINE.",
+      "requirements": [
+        "SRS-103"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0557,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_motor_deviation_within_tolerance",
+      "tc": "TC-105-02",
+      "title": "An 8 % motor deviation (inside the 10 % tolerance) does not raise MOTOR_FAULT.",
+      "requirements": [
+        "SRS-105"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 1.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_short_controller_stall_tolerated",
+      "tc": "TC-108-02",
+      "title": "A 0.4 s controller stall (below the 0.5 s watchdog) does not stop the pump.",
+      "requirements": [
+        "SRS-108"
+      ],
+      "level": "boundary",
+      "outcome": "passed",
+      "duration_s": 0.0525,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_occlusion_detected_and_motor_stopped",
+      "tc": "TC-101-01",
+      "title": "HAZ-02: a downstream occlusion raises OCCLUSION (high) and stops forward pumping.",
+      "requirements": [
+        "SRS-101"
+      ],
+      "level": "fault_injection",
+      "outcome": "passed",
+      "duration_s": 0.2248,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_pressure_relief_limits_bolus",
+      "tc": "TC-102-01",
+      "title": "HAZ-04: back-off relieves line pressure below 100 mmHg; bolus on release \u2264 0.05 mL.",
+      "requirements": [
+        "SRS-102"
+      ],
+      "level": "fault_injection",
+      "outcome": "passed",
+      "duration_s": 0.3247,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_recovery_after_occlusion",
+      "tc": "TC-101-03",
+      "title": "After the occlusion is cleared and acknowledged, the infusion can be resumed.",
+      "requirements": [
+        "SRS-101",
+        "SRS-203"
+      ],
+      "level": "fault_injection",
+      "outcome": "passed",
+      "duration_s": 0.3973,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_air_in_line_stops_motor",
+      "tc": "TC-103-01",
+      "title": "HAZ-03: a 100 \u00b5L air bubble raises AIR_IN_LINE and stops the motor within 1.0 s.",
+      "requirements": [
+        "SRS-103"
+      ],
+      "level": "fault_injection",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_stuck_pressure_sensor_detected",
+      "tc": "TC-104-01",
+      "title": "HAZ-06: a pressure sensor stuck at a constant value raises PRESSURE_SENSOR_FAULT.",
+      "requirements": [
+        "SRS-104"
+      ],
+      "level": "fault_injection",
+      "outcome": "passed",
+      "duration_s": 0.3566,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_motor_drift_detected",
+      "tc": "TC-105-01",
+      "title": "HAZ-01: a motor running 25 % fast raises MOTOR_FAULT after 5 s of deviation.",
+      "requirements": [
+        "SRS-105"
+      ],
+      "level": "fault_injection",
+      "outcome": "passed",
+      "duration_s": 0.1845,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_driver_refuses_corrupt_rate",
+      "tc": "TC-106-01",
+      "title": "HAZ-01/05: a 900 mL/h command sent straight to the driver is refused and the motor stops.",
+      "requirements": [
+        "SRS-106"
+      ],
+      "level": "fault_injection",
+      "outcome": "passed",
+      "duration_s": 0.0028,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_watchdog_stops_motor_on_controller_hang",
+      "tc": "TC-108-01",
+      "title": "HAZ-01: if the controller hangs, the driver stops the motor within 0.5 s (+1 tick).",
+      "requirements": [
+        "SRS-108"
+      ],
+      "level": "fault_injection",
+      "outcome": "passed",
+      "duration_s": 0.0373,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_flow_rate_accuracy[10.0]",
+      "tc": "TC-005-01[10.0]",
+      "title": "Delivered flow is within \u00b15 % of the programmed rate in steady state.",
+      "requirements": [
+        "SRS-005"
+      ],
+      "level": "functional",
+      "outcome": "passed",
+      "duration_s": 2.2795,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_flow_rate_accuracy[100.0]",
+      "tc": "TC-005-01[100.0]",
+      "title": "Delivered flow is within \u00b15 % of the programmed rate in steady state.",
+      "requirements": [
+        "SRS-005"
+      ],
+      "level": "functional",
+      "outcome": "passed",
+      "duration_s": 2.2752,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_flow_rate_accuracy[300.0]",
+      "tc": "TC-005-01[300.0]",
+      "title": "Delivered flow is within \u00b15 % of the programmed rate in steady state.",
+      "requirements": [
+        "SRS-005"
+      ],
+      "level": "functional",
+      "outcome": "passed",
+      "duration_s": 2.2494,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_volume_infused_tracking",
+      "tc": "TC-006-01",
+      "title": "Reported volume infused matches the volume measured at the patient end.",
+      "requirements": [
+        "SRS-006"
+      ],
+      "level": "functional",
+      "outcome": "passed",
+      "duration_s": 3.9552,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_nominal_state_machine",
+      "tc": "TC-007-01",
+      "title": "IDLE \u2192 PRIMING \u2192 IDLE \u2192 INFUSING \u2192 PAUSED \u2192 INFUSING \u2192 IDLE, all via CAN commands.",
+      "requirements": [
+        "SRS-007",
+        "SRS-011"
+      ],
+      "level": "functional",
+      "outcome": "passed",
+      "duration_s": 0.0479,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_stop_at_vtbi",
+      "tc": "TC-009-01",
+      "title": "At VTBI the motor stops, state is COMPLETE and INFUSION_COMPLETE (low) is raised.",
+      "requirements": [
+        "SRS-009"
+      ],
+      "level": "functional",
+      "outcome": "passed",
+      "duration_s": 0.7446,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_reprogram_after_complete",
+      "tc": "TC-009-02",
+      "title": "After COMPLETE, a new program returns the pump to IDLE and clears the completion alarm.",
+      "requirements": [
+        "SRS-009",
+        "SRS-001"
+      ],
+      "level": "functional",
+      "outcome": "passed",
+      "duration_s": 0.3245,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_reservoir_low_then_empty",
+      "tc": "TC-107-01",
+      "title": "RESERVOIR_LOW (medium) below 10 mL; RESERVOIR_EMPTY (high) + motor stop below 1 mL.",
+      "requirements": [
+        "SRS-107"
+      ],
+      "level": "functional",
+      "outcome": "passed",
+      "duration_s": 2.737,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_highest_priority_indicated",
+      "tc": "TC-201-01",
+      "title": "With a medium and a high alarm active, the high-priority alarm is indicated.",
+      "requirements": [
+        "SRS-201"
+      ],
+      "level": "functional",
+      "outcome": "passed",
+      "duration_s": 0.0502,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_high_alarm_latches_until_acknowledged",
+      "tc": "TC-203-01",
+      "title": "A high-priority alarm stays active after its condition clears, until acknowledged.",
+      "requirements": [
+        "SRS-203"
+      ],
+      "level": "functional",
+      "outcome": "passed",
+      "duration_s": 0.0719,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_status_frame_period",
+      "tc": "TC-010-01",
+      "title": "PUMP_STATUS is broadcast every 100 ms \u00b110 ms with all signals present.",
+      "requirements": [
+        "SRS-010"
+      ],
+      "level": "interface",
+      "outcome": "passed",
+      "duration_s": 0.176,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_status_counter_increments",
+      "tc": "TC-010-02",
+      "title": "The rolling counter increments by one per frame (detects lost frames).",
+      "requirements": [
+        "SRS-010"
+      ],
+      "level": "interface",
+      "outcome": "passed",
+      "duration_s": 0.0004,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_alarm_frame_on_raise_and_clear",
+      "tc": "TC-204-01",
+      "title": "PUMP_ALARM is sent within 100 ms of an alarm being raised and of it being cleared.",
+      "requirements": [
+        "SRS-204"
+      ],
+      "level": "interface",
+      "outcome": "passed",
+      "duration_s": 0.0081,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_high_alarm_published_to_sns",
+      "tc": "TC-205-01",
+      "title": "A high-priority alarm reaches the nurse-station queue via SNS with all fields.",
+      "requirements": [
+        "SRS-205"
+      ],
+      "level": "interface",
+      "outcome": "passed",
+      "duration_s": 0.123,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_medium_alarm_not_published",
+      "tc": "TC-205-02",
+      "title": "Medium-priority alarms are not sent to the remote service.",
+      "requirements": [
+        "SRS-205"
+      ],
+      "level": "interface",
+      "outcome": "passed",
+      "duration_s": 1.3844,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_rate_out_of_range_rejected[0.0]",
+      "tc": "TC-003-01[0.0]",
+      "title": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_rate_out_of_range_rejected[0.9]",
+      "tc": "TC-003-01[0.9]",
+      "title": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_rate_out_of_range_rejected[500.1]",
+      "tc": "TC-003-01[500.1]",
+      "title": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_rate_out_of_range_rejected[900.0]",
+      "tc": "TC-003-01[900.0]",
+      "title": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_vtbi_out_of_range_rejected[0.0]",
+      "tc": "TC-003-02[0.0]",
+      "title": "Out-of-range VTBI is rejected with VTBI_OUT_OF_RANGE.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_vtbi_out_of_range_rejected[1001.0]",
+      "tc": "TC-003-02[1001.0]",
+      "title": "Out-of-range VTBI is rejected with VTBI_OUT_OF_RANGE.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_program_rejected_while_infusing",
+      "tc": "TC-003-03",
+      "title": "Re-programming during an infusion is rejected; the infusion continues unchanged.",
+      "requirements": [
+        "SRS-003",
+        "SRS-007"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0043,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_high_rate_needs_confirmation",
+      "tc": "TC-004-01",
+      "title": "A rate above 300 mL/h cannot start without confirmation.",
+      "requirements": [
+        "SRS-004"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0442,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_in_idle[pause-0]",
+      "tc": "TC-007-02[pause-0]",
+      "title": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0012,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_in_idle[resume-0]",
+      "tc": "TC-007-02[resume-0]",
+      "title": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_in_idle[stop-0]",
+      "tc": "TC-007-02[stop-0]",
+      "title": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_while_infusing[prime]",
+      "tc": "TC-007-03[prime]",
+      "title": "PRIME, RESUME and START are rejected while infusing.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0041,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_while_infusing[resume]",
+      "tc": "TC-007-03[resume]",
+      "title": "PRIME, RESUME and START are rejected while infusing.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0042,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_while_infusing[start]",
+      "tc": "TC-007-03[start]",
+      "title": "PRIME, RESUME and START are rejected while infusing.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0041,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_start_without_priming_rejected",
+      "tc": "TC-008-01",
+      "title": "START before priming is rejected with NOT_PRIMED.",
+      "requirements": [
+        "SRS-008"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0019,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_start_without_program_rejected",
+      "tc": "TC-007-04",
+      "title": "START before programming is rejected with NOT_PROGRAMMED.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_can_rate_above_hard_limit_never_reaches_motor",
+      "tc": "TC-106-02",
+      "title": "A 900 mL/h PROGRAM frame is rejected and the motor never exceeds 500 mL/h.",
+      "requirements": [
+        "SRS-106"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.0631,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_no_false_sensor_fault",
+      "tc": "TC-104-02",
+      "title": "A healthy, noisy pressure sensor never triggers PRESSURE_SENSOR_FAULT (60 s).",
+      "requirements": [
+        "SRS-104"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 2.0353,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_acknowledge_does_not_clear_active_condition",
+      "tc": "TC-203-02",
+      "title": "Acknowledging while the occlusion persists does not clear the alarm or restart the motor.",
+      "requirements": [
+        "SRS-203"
+      ],
+      "level": "negative",
+      "outcome": "passed",
+      "duration_s": 0.2326,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_occlusion_alarm_latency[25.0]",
+      "tc": "TC-101-02[25.0]",
+      "title": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.",
+      "requirements": [
+        "SRS-101"
+      ],
+      "level": "timing",
+      "outcome": "passed",
+      "duration_s": 1.0165,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_occlusion_alarm_latency[100.0]",
+      "tc": "TC-101-02[100.0]",
+      "title": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.",
+      "requirements": [
+        "SRS-101"
+      ],
+      "level": "timing",
+      "outcome": "passed",
+      "duration_s": 0.4696,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_occlusion_alarm_latency[300.0]",
+      "tc": "TC-101-02[300.0]",
+      "title": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.",
+      "requirements": [
+        "SRS-101"
+      ],
+      "level": "timing",
+      "outcome": "passed",
+      "duration_s": 0.3575,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_silence_expires_and_alarm_reannunciates",
+      "tc": "TC-202-01",
+      "title": "A silenced, still-active alarm becomes audible again after 120 s \u2014 not before.",
+      "requirements": [
+        "SRS-202"
+      ],
+      "level": "timing",
+      "outcome": "passed",
+      "duration_s": 1.53,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_pause_reminder",
+      "tc": "TC-206-01",
+      "title": "PAUSE_REMINDER (medium) is raised after 120 s in PAUSED, and not before.",
+      "requirements": [
+        "SRS-206"
+      ],
+      "level": "timing",
+      "outcome": "passed",
+      "duration_s": 1.3256,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_every_alarm_has_one_priority",
+      "tc": "test_every_alarm_has_one_priority",
+      "title": "test_every_alarm_has_one_priority",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.0003,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_clock_rejects_non_positive_step",
+      "tc": "test_clock_rejects_non_positive_step",
+      "title": "test_clock_rejects_non_positive_step",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.0004,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_alarm_manager_lifecycle",
+      "tc": "test_alarm_manager_lifecycle",
+      "title": "test_alarm_manager_lifecycle",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.0003,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_alarm_retriggers_after_condition_returns",
+      "tc": "test_alarm_retriggers_after_condition_returns",
+      "title": "test_alarm_retriggers_after_condition_returns",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_driver_hard_limit_and_reset",
+      "tc": "test_driver_hard_limit_and_reset",
+      "title": "test_driver_hard_limit_and_reset",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_fault_enum_dispatch_covers_all_faults",
+      "tc": "test_fault_enum_dispatch_covers_all_faults",
+      "title": "test_fault_enum_dispatch_covers_all_faults",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[nominal]",
+      "tc": "test_demo_cli_scenarios[nominal][nominal]",
+      "title": "test_demo_cli_scenarios[nominal]",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 1.4441,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[occlusion]",
+      "tc": "test_demo_cli_scenarios[occlusion][occlusion]",
+      "title": "test_demo_cli_scenarios[occlusion]",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.5212,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[air]",
+      "tc": "test_demo_cli_scenarios[air][air]",
+      "title": "test_demo_cli_scenarios[air]",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.3093,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[stuck_sensor]",
+      "tc": "test_demo_cli_scenarios[stuck_sensor][stuck_sensor]",
+      "title": "test_demo_cli_scenarios[stuck_sensor]",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.6417,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[motor_drift]",
+      "tc": "test_demo_cli_scenarios[motor_drift][motor_drift]",
+      "title": "test_demo_cli_scenarios[motor_drift]",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.4832,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[watchdog]",
+      "tc": "test_demo_cli_scenarios[watchdog][watchdog]",
+      "title": "test_demo_cli_scenarios[watchdog]",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.3072,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[hard_limit]",
+      "tc": "test_demo_cli_scenarios[hard_limit][hard_limit]",
+      "title": "test_demo_cli_scenarios[hard_limit]",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.3076,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_unknown_scenario",
+      "tc": "test_demo_cli_unknown_scenario",
+      "title": "test_demo_cli_unknown_scenario",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.0003,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_watchdog_fault_reports_driver_time",
+      "tc": "test_watchdog_fault_reports_driver_time",
+      "title": "The watchdog timestamps its own trip (the hung controller's clock is stale).",
+      "requirements": [],
+      "level": "unit",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    }
+  ]
+}
