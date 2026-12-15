@@ -1,0 +1,1794 @@
+{
+  "version": "v1.2.0",
+  "ref": "main",
+  "commit": "0799d62",
+  "trigger": "push",
+  "run_id": "49530614250-1",
+  "run_url": "https://github.com/Sruthi-ng/medical-pump-vv-framework/actions/runs/49530614250",
+  "timestamp": "2026-12-15T11:35:37Z",
+  "results": [
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[1.0]",
+      "tc": "TC-001-01[1.0]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.\n\nDescription:\nBoundary value analysis of the programmable rate range: values on and just inside 1.0 and 500.0 mL/h are accepted.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 1.0 / 1.1 / 250.0 / 499.9 / 500.0 mL/h\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 100 mL, Confirm = 1 | PUMP_STATUS.LastError = 0 (NONE); State = 0 (IDLE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=1 mL/h vtbi=100 mL confirm=1 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L13",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[1.1]",
+      "tc": "TC-001-01[1.1]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.\n\nDescription:\nBoundary value analysis of the programmable rate range: values on and just inside 1.0 and 500.0 mL/h are accepted.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 1.0 / 1.1 / 250.0 / 499.9 / 500.0 mL/h\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 100 mL, Confirm = 1 | PUMP_STATUS.LastError = 0 (NONE); State = 0 (IDLE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=1.1 mL/h vtbi=100 mL confirm=1 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L13",
+      "outcome": "passed",
+      "duration_s": 0.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[250.0]",
+      "tc": "TC-001-01[250.0]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.\n\nDescription:\nBoundary value analysis of the programmable rate range: values on and just inside 1.0 and 500.0 mL/h are accepted.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 1.0 / 1.1 / 250.0 / 499.9 / 500.0 mL/h\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 100 mL, Confirm = 1 | PUMP_STATUS.LastError = 0 (NONE); State = 0 (IDLE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=250 mL/h vtbi=100 mL confirm=1 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L13",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[499.9]",
+      "tc": "TC-001-01[499.9]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.\n\nDescription:\nBoundary value analysis of the programmable rate range: values on and just inside 1.0 and 500.0 mL/h are accepted.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 1.0 / 1.1 / 250.0 / 499.9 / 500.0 mL/h\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 100 mL, Confirm = 1 | PUMP_STATUS.LastError = 0 (NONE); State = 0 (IDLE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=499.9 mL/h vtbi=100 mL confirm=1 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L13",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_valid_boundaries[500.0]",
+      "tc": "TC-001-01[500.0]",
+      "title": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rates on and inside the 1.0\u2013500.0 mL/h boundaries are accepted.\n\nDescription:\nBoundary value analysis of the programmable rate range: values on and just inside 1.0 and 500.0 mL/h are accepted.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 1.0 / 1.1 / 250.0 / 499.9 / 500.0 mL/h\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 100 mL, Confirm = 1 | PUMP_STATUS.LastError = 0 (NONE); State = 0 (IDLE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=500 mL/h vtbi=100 mL confirm=1 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L13",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_resolution[123.4-0]",
+      "tc": "TC-001-02[123.4-0]",
+      "title": "Rate resolution is 0.1 mL/h: finer values are rejected.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rate resolution is 0.1 mL/h: finer values are rejected.\n\nDescription:\nVerify the rate resolution of 0.1 mL/h: a value with finer resolution must be rejected. Entered via the user interface because the CAN signal resolution is already 0.1 mL/h.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 123.4 (valid) / 123.45 (invalid) mL/h\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Enter rate <rate> mL/h and VTBI 100 mL on the user interface | 123.4 \u2192 accepted (NONE); 123.45 \u2192 rejected with RATE_OUT_OF_RANGE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.10s  UI program rate=123.4 mL/h vtbi=100 mL -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L38",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_rate_resolution[123.45-1]",
+      "tc": "TC-001-02[123.45-1]",
+      "title": "Rate resolution is 0.1 mL/h: finer values are rejected.",
+      "requirements": [
+        "SRS-001"
+      ],
+      "level": "boundary",
+      "spec": "Rate resolution is 0.1 mL/h: finer values are rejected.\n\nDescription:\nVerify the rate resolution of 0.1 mL/h: a value with finer resolution must be rejected. Entered via the user interface because the CAN signal resolution is already 0.1 mL/h.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 123.4 (valid) / 123.45 (invalid) mL/h\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Enter rate <rate> mL/h and VTBI 100 mL on the user interface | 123.4 \u2192 accepted (NONE); 123.45 \u2192 rejected with RATE_OUT_OF_RANGE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.10s  UI program rate=123.45 mL/h vtbi=100 mL -> RATE_OUT_OF_RANGE"
+      ],
+      "source": "tests/boundary/test_limits.py#L38",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_vtbi_valid_boundaries[1.0]",
+      "tc": "TC-002-01[1.0]",
+      "title": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.",
+      "requirements": [
+        "SRS-002"
+      ],
+      "level": "boundary",
+      "spec": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.\n\nDescription:\nBoundary value analysis of the VTBI range 1\u20131000 mL.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- VTBI = 1 / 2 / 999 / 1000 mL\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = <vtbi> mL | PUMP_STATUS.LastError = 0 (NONE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=1 mL confirm=0 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L63",
+      "outcome": "passed",
+      "duration_s": 0.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_vtbi_valid_boundaries[2.0]",
+      "tc": "TC-002-01[2.0]",
+      "title": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.",
+      "requirements": [
+        "SRS-002"
+      ],
+      "level": "boundary",
+      "spec": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.\n\nDescription:\nBoundary value analysis of the VTBI range 1\u20131000 mL.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- VTBI = 1 / 2 / 999 / 1000 mL\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = <vtbi> mL | PUMP_STATUS.LastError = 0 (NONE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=2 mL confirm=0 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L63",
+      "outcome": "passed",
+      "duration_s": 0.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_vtbi_valid_boundaries[999.0]",
+      "tc": "TC-002-01[999.0]",
+      "title": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.",
+      "requirements": [
+        "SRS-002"
+      ],
+      "level": "boundary",
+      "spec": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.\n\nDescription:\nBoundary value analysis of the VTBI range 1\u20131000 mL.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- VTBI = 1 / 2 / 999 / 1000 mL\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = <vtbi> mL | PUMP_STATUS.LastError = 0 (NONE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=999 mL confirm=0 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L63",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_vtbi_valid_boundaries[1000.0]",
+      "tc": "TC-002-01[1000.0]",
+      "title": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.",
+      "requirements": [
+        "SRS-002"
+      ],
+      "level": "boundary",
+      "spec": "VTBI on and inside the 1\u20131000 mL boundaries is accepted.\n\nDescription:\nBoundary value analysis of the VTBI range 1\u20131000 mL.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- VTBI = 1 / 2 / 999 / 1000 mL\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = <vtbi> mL | PUMP_STATUS.LastError = 0 (NONE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=1000 mL confirm=0 -> NONE"
+      ],
+      "source": "tests/boundary/test_limits.py#L63",
+      "outcome": "passed",
+      "duration_s": 0.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_soft_limit_boundary[300.0-False]",
+      "tc": "TC-004-02[300.0-False]",
+      "title": "300.0 mL/h starts without confirmation; 300.1 mL/h requires it.",
+      "requirements": [
+        "SRS-004"
+      ],
+      "level": "boundary",
+      "spec": "300.0 mL/h starts without confirmation; 300.1 mL/h requires it.\n\nDescription:\nBoundary of the soft limit: up to 300.0 mL/h no confirmation is needed; from 300.1 mL/h START requires it.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 300.0 / 300.1 mL/h, Confirm = 0\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 100 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | 300.0: State = 2 (INFUSING). 300.1: LastError = 5 (CONFIRMATION_REQUIRED), State = 0 (IDLE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=300 mL/h vtbi=100 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING"
+      ],
+      "source": "tests/boundary/test_limits.py#L88",
+      "outcome": "passed",
+      "duration_s": 0.0384,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_soft_limit_boundary[300.1-True]",
+      "tc": "TC-004-02[300.1-True]",
+      "title": "300.0 mL/h starts without confirmation; 300.1 mL/h requires it.",
+      "requirements": [
+        "SRS-004"
+      ],
+      "level": "boundary",
+      "spec": "300.0 mL/h starts without confirmation; 300.1 mL/h requires it.\n\nDescription:\nBoundary of the soft limit: up to 300.0 mL/h no confirmation is needed; from 300.1 mL/h START requires it.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 300.0 / 300.1 mL/h, Confirm = 0\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 100 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | 300.0: State = 2 (INFUSING). 300.1: LastError = 5 (CONFIRMATION_REQUIRED), State = 0 (IDLE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=300.1 mL/h vtbi=100 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> CONFIRMATION_REQUIRED, state IDLE"
+      ],
+      "source": "tests/boundary/test_limits.py#L88",
+      "outcome": "passed",
+      "duration_s": 0.0371,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_air_bubble_threshold[49.0-False]",
+      "tc": "TC-103-02[49.0-False]",
+      "title": "A 49 \u00b5L bubble is tolerated; a 50 \u00b5L bubble raises AIR_IN_LINE.",
+      "requirements": [
+        "SRS-103"
+      ],
+      "level": "boundary",
+      "spec": "A 49 \u00b5L bubble is tolerated; a 50 \u00b5L bubble raises AIR_IN_LINE.\n\nDescription:\nBoundary of the air-in-line alarm threshold (50 \u00b5L).\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Bubble size = 49 / 50 \u00b5L\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: inject an air bubble of <size> \u00b5L; observe PUMP_ALARM for 1 s | 49 \u00b5L: no PUMP_ALARM, State = 2 (INFUSING). 50 \u00b5L: AlarmId = 2 (AIR_IN_LINE) Active = 1",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  FAULT injected: air_bubble (volume_ul=49.0)",
+        "t=   4.40s  ran 1 s"
+      ],
+      "source": "tests/boundary/test_limits.py#L119",
+      "outcome": "passed",
+      "duration_s": 0.0476,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_air_bubble_threshold[50.0-True]",
+      "tc": "TC-103-02[50.0-True]",
+      "title": "A 49 \u00b5L bubble is tolerated; a 50 \u00b5L bubble raises AIR_IN_LINE.",
+      "requirements": [
+        "SRS-103"
+      ],
+      "level": "boundary",
+      "spec": "A 49 \u00b5L bubble is tolerated; a 50 \u00b5L bubble raises AIR_IN_LINE.\n\nDescription:\nBoundary of the air-in-line alarm threshold (50 \u00b5L).\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Bubble size = 49 / 50 \u00b5L\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: inject an air bubble of <size> \u00b5L; observe PUMP_ALARM for 1 s | 49 \u00b5L: no PUMP_ALARM, State = 2 (INFUSING). 50 \u00b5L: AlarmId = 2 (AIR_IN_LINE) Active = 1",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  FAULT injected: air_bubble (volume_ul=50.0)",
+        "t=   3.41s  ALARM AIR_IN_LINE (HIGH) raised",
+        "t=   4.40s  ran 1 s"
+      ],
+      "source": "tests/boundary/test_limits.py#L119",
+      "outcome": "passed",
+      "duration_s": 0.0465,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_motor_deviation_within_tolerance",
+      "tc": "TC-105-02",
+      "title": "An 8 % motor deviation (inside the 10 % tolerance) does not raise MOTOR_FAULT.",
+      "requirements": [
+        "SRS-105"
+      ],
+      "level": "boundary",
+      "spec": "An 8 % motor deviation (inside the 10 % tolerance) does not raise MOTOR_FAULT.\n\nDescription:\nVerify that a motor deviation inside the 10 % tolerance does not cause a nuisance alarm.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Motor drift = \u00d71.08\n- Tolerance = 10 %, fault time = 5.0 s\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: set motor drift factor to 1.08 (motor runs 8 % fast) | MD1 motor output \u2248 108 mL/h\n7. Observe for 30 s | No PUMP_ALARM AlarmId = 4 (MOTOR_FAULT); State stays 2 (INFUSING)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: motor_drift (factor=1.08)",
+        "t=  43.40s  ran 30 s"
+      ],
+      "source": "tests/boundary/test_limits.py#L151",
+      "outcome": "passed",
+      "duration_s": 0.862,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/boundary/test_limits.py::test_short_controller_stall_tolerated",
+      "tc": "TC-108-02",
+      "title": "A 0.4 s controller stall (below the 0.5 s watchdog) does not stop the pump.",
+      "requirements": [
+        "SRS-108"
+      ],
+      "level": "boundary",
+      "spec": "A 0.4 s controller stall (below the 0.5 s watchdog) does not stop the pump.\n\nDescription:\nVerify that a controller stall shorter than the 0.5 s watchdog timeout is tolerated.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Stall duration = 0.4 s\n- Watchdog timeout = 0.5 s\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: halt the controller task for 0.4 s | Motor keeps running (MD1 = 100 mL/h)\n7. Observe for 2 s | No PUMP_ALARM AlarmId = 6 (WATCHDOG); State stays 2 (INFUSING)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: controller_hang (duration_s=0.4)",
+        "t=  15.40s  ran 2 s"
+      ],
+      "source": "tests/boundary/test_limits.py#L183",
+      "outcome": "passed",
+      "duration_s": 0.0446,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_occlusion_detected_and_motor_stopped",
+      "tc": "TC-101-01",
+      "title": "HAZ-02: a downstream occlusion raises OCCLUSION (high) and stops forward pumping.",
+      "requirements": [
+        "SRS-101"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-02: a downstream occlusion raises OCCLUSION (high) and stops forward pumping.\n\nDescription:\nHAZ-02: verify that a downstream occlusion is detected, a high-priority alarm is raised and forward pumping stops.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 100.0 mL/h\n- Occlusion limit = 300 mmHg\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: close the downstream clamp (occlusion ON) | PT1 line pressure rises \u2248 55 mmHg/s\n7. Monitor PUMP_ALARM for up to 30 s | AlarmId = 1 (OCCLUSION), Priority = 3 (HIGH), Active = 1\n8. Read PUMP_STATUS.State and MD1 | State = 4 (ALARM); MD1 \u2264 0 mL/h (stopped or reversing)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  19.76s  ALARM OCCLUSION (HIGH) raised",
+        "t=  19.76s  waited for condition: met after 6.36 s",
+        "t=  19.80s  measured motor output = -100.0 mL/h"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L15",
+      "outcome": "passed",
+      "duration_s": 0.1951,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_pressure_relief_limits_bolus",
+      "tc": "TC-102-01",
+      "title": "HAZ-04: back-off relieves line pressure below 100 mmHg; bolus on release \u2264 0.05 mL.",
+      "requirements": [
+        "SRS-102"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-04: back-off relieves line pressure below 100 mmHg; bolus on release \u2264 0.05 mL.\n\nDescription:\nHAZ-04: verify the pressure relief (motor back-off) after an occlusion, so that releasing the clamp gives at most a 0.05 mL bolus.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Back-off target = 100 mmHg\n- Bolus limit = 0.05 mL\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: close the downstream clamp; wait for OCCLUSION | OCCLUSION (HIGH) Active = 1\n7. Observe MD1 until the motor stops | MD1 = \u2212100 mL/h (reverse) then 0 mL/h; PT1 < 100 mmHg\n8. Record SC1 reading V0; FIU: open the clamp; wait 3 s; record SC1 reading V1 | Bolus V1 \u2212 V0 \u2264 0.05 mL",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  19.76s  ALARM OCCLUSION (HIGH) raised",
+        "t=  19.76s  waited for condition: met after 6.36 s",
+        "t=  25.94s  waited for condition: met after 6.18 s",
+        "t=  25.94s  measured line pressure = 72.2 mmHg",
+        "t=  25.94s  measured delivered volume = 0.517 mL",
+        "t=  25.94s  FAULT injected: occlusion (active=False)",
+        "t=  28.94s  ran 3 s",
+        "t=  28.94s  measured delivered volume = 0.535 mL"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L49",
+      "outcome": "passed",
+      "duration_s": 0.2791,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_recovery_after_occlusion",
+      "tc": "TC-101-03",
+      "title": "After the occlusion is cleared and acknowledged, the infusion can be resumed.",
+      "requirements": [
+        "SRS-101",
+        "SRS-203"
+      ],
+      "level": "fault_injection",
+      "spec": "After the occlusion is cleared and acknowledged, the infusion can be resumed.\n\nDescription:\nVerify the recovery sequence after an occlusion: clear the cause, acknowledge, resume.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: close the downstream clamp; wait for OCCLUSION and pressure relief | OCCLUSION Active = 1; MD1 = 0 mL/h; PT1 < 100 mmHg\n7. FIU: open the clamp; wait 2 s | OCCLUSION still latched (Active = 1)\n8. Send PUMP_CMD.Command = 7 (ACKNOWLEDGE) | PUMP_ALARM AlarmId = 1 Active = 0; State = 3 (PAUSED)\n9. Send PUMP_CMD.Command = 5 (RESUME); run 5 s | State = 2 (INFUSING); MD1 = 100 mL/h",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  19.76s  ALARM OCCLUSION (HIGH) raised",
+        "t=  19.76s  waited for condition: met after 6.36 s",
+        "t=  25.94s  waited for condition: met after 6.18 s",
+        "t=  25.94s  FAULT injected: occlusion (active=False)",
+        "t=  27.94s  ran 2 s",
+        "t=  27.95s  ALARM OCCLUSION (HIGH) cleared",
+        "t=  28.00s  CAN PUMP_CMD ACKNOWLEDGE -> NONE, state PAUSED",
+        "t=  28.10s  CAN PUMP_CMD RESUME -> NONE, state INFUSING",
+        "t=  33.10s  ran 5 s"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L86",
+      "outcome": "passed",
+      "duration_s": 0.3368,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_air_in_line_stops_motor",
+      "tc": "TC-103-01",
+      "title": "HAZ-03: a 100 \u00b5L air bubble raises AIR_IN_LINE and stops the motor within 1.0 s.",
+      "requirements": [
+        "SRS-103"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-03: a 100 \u00b5L air bubble raises AIR_IN_LINE and stops the motor within 1.0 s.\n\nDescription:\nHAZ-03: verify that an air bubble of 100 \u00b5L raises AIR_IN_LINE and stops the motor within 1.0 s.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Bubble = 100 \u00b5L\n- Limit = 1.0 s\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: inject a 100 \u00b5L air bubble at the air-in-line sensor; start timer | \u2014\n7. Measure time until PUMP_ALARM AlarmId = 2 (AIR_IN_LINE) Active = 1 and MD1 = 0 mL/h | \u2264 1.0 s",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: air_bubble (volume_ul=100.0)",
+        "t=  13.41s  ALARM AIR_IN_LINE (HIGH) raised",
+        "t=  13.41s  waited for condition: met after 0.01 s"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L122",
+      "outcome": "passed",
+      "duration_s": 0.0008,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_stuck_pressure_sensor_detected",
+      "tc": "TC-104-01",
+      "title": "HAZ-06: a pressure sensor stuck at a constant value raises PRESSURE_SENSOR_FAULT.",
+      "requirements": [
+        "SRS-104"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-06: a pressure sensor stuck at a constant value raises PRESSURE_SENSOR_FAULT.\n\nDescription:\nHAZ-06: verify that a pressure sensor frozen at a constant value is detected by the plausibility check.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Plausibility window = 10 s\n- Min variation = 0.2 mmHg\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: freeze the pump's pressure sensor at its current reading (\u2248 30 mmHg); start timer | PUMP_STATUS.Pressure becomes constant\n7. Monitor PUMP_ALARM for up to 15 s | AlarmId = 3 (PRESSURE_SENSOR_FAULT), Priority = 3 (HIGH), Active = 1 within 10.5 s\n8. Read MD1 motor output | 0 mL/h (motor stopped)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: pressure_sensor_stuck",
+        "t=  23.41s  ALARM PRESSURE_SENSOR_FAULT (HIGH) raised",
+        "t=  23.41s  waited for condition: met after 10.01 s",
+        "t=  23.41s  measured motor output = 0.0 mL/h"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L155",
+      "outcome": "passed",
+      "duration_s": 0.307,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_motor_drift_detected",
+      "tc": "TC-105-01",
+      "title": "HAZ-01: a motor running 25 % fast raises MOTOR_FAULT after 5 s of deviation.",
+      "requirements": [
+        "SRS-105"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-01: a motor running 25 % fast raises MOTOR_FAULT after 5 s of deviation.\n\nDescription:\nHAZ-01: verify that a motor running 25 % too fast is detected after the 5 s fault time.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Motor drift = \u00d71.25\n- Tolerance = 10 %\n- Fault time = 5.0 s\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: set motor drift factor to 1.25; start timer | MD1 motor output \u2248 125 mL/h\n7. Monitor PUMP_ALARM for up to 10 s | AlarmId = 4 (MOTOR_FAULT), Priority = 3 (HIGH) after > 5.0 s and \u2264 5.6 s\n8. Read MD1 motor output | 0 mL/h",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: motor_drift (factor=1.25)",
+        "t=  18.57s  ALARM MOTOR_FAULT (HIGH) raised",
+        "t=  18.57s  waited for condition: met after 5.17 s",
+        "t=  18.57s  measured motor output = 0.0 mL/h"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L189",
+      "outcome": "passed",
+      "duration_s": 0.1588,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_driver_refuses_corrupt_rate",
+      "tc": "TC-106-01",
+      "title": "HAZ-01/05: a 900 mL/h command sent straight to the driver is refused and the motor stops.",
+      "requirements": [
+        "SRS-106"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-01/05: a 900 mL/h command sent straight to the driver is refused and the motor stops.\n\nDescription:\nHAZ-01/HAZ-05: verify that the independent motor driver refuses a 900 mL/h command that bypasses the controller.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Corrupted rate = 900 mL/h\n- Hard limit = 500.0 mL/h\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: write 900 mL/h directly to the motor driver input (corrupted command) | Driver refuses: MD1 = 0 mL/h\n7. Wait 0.2 s; read PUMP_ALARM and PUMP_STATUS | AlarmId = 4 (MOTOR_FAULT) Active = 1; State = 4 (ALARM)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  ALARM MOTOR_FAULT (HIGH) raised",
+        "t=  13.40s  FAULT injected: corrupt_rate_command (rate_mlh=900.0)",
+        "t=  13.60s  ran 0.2 s",
+        "t=  13.60s  measured motor output = 0.0 mL/h"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L224",
+      "outcome": "passed",
+      "duration_s": 0.0024,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/fault_injection/test_faults.py::test_watchdog_stops_motor_on_controller_hang",
+      "tc": "TC-108-01",
+      "title": "HAZ-01: if the controller hangs, the driver stops the motor within 0.5 s (+1 tick).",
+      "requirements": [
+        "SRS-108"
+      ],
+      "level": "fault_injection",
+      "spec": "HAZ-01: if the controller hangs, the driver stops the motor within 0.5 s (+1 tick).\n\nDescription:\nHAZ-01: verify that the motor driver watchdog stops the motor within 0.5 s if the controller hangs, and that the pump can be recovered.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Hang duration = 2.0 s\n- Watchdog timeout = 0.5 s\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: halt the controller task for 2.0 s; start timer | Controller stops kicking the watchdog\n7. Measure time until MD1 = 0 mL/h | \u2264 0.51 s\n8. Wait 2 s (controller running again) | PUMP_ALARM AlarmId = 6 (WATCHDOG), Priority = 3 (HIGH), Active = 1\n9. Send PUMP_CMD.Command = 7 (ACKNOWLEDGE) | WATCHDOG Active = 0; State = 3 (PAUSED)\n10. Send PUMP_CMD.Command = 5 (RESUME); run 2 s | State = 2 (INFUSING); MD1 > 0 mL/h",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: controller_hang (duration_s=2.0)",
+        "t=  13.90s  ALARM WATCHDOG (HIGH) raised",
+        "t=  13.90s  waited for condition: met after 0.50 s",
+        "t=  15.90s  ran 2 s",
+        "t=  15.91s  ALARM WATCHDOG (HIGH) cleared",
+        "t=  16.00s  CAN PUMP_CMD ACKNOWLEDGE -> NONE, state PAUSED",
+        "t=  16.10s  CAN PUMP_CMD RESUME -> NONE, state INFUSING",
+        "t=  18.10s  ran 2 s",
+        "t=  18.10s  measured motor output = 100.0 mL/h"
+      ],
+      "source": "tests/fault_injection/test_faults.py#L257",
+      "outcome": "passed",
+      "duration_s": 0.0304,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_flow_rate_accuracy[10.0]",
+      "tc": "TC-005-01[10.0]",
+      "title": "Delivered flow is within \u00b15 % of the programmed rate in steady state.",
+      "requirements": [
+        "SRS-005"
+      ],
+      "level": "functional",
+      "spec": "Delivered flow is within \u00b15 % of the programmed rate in steady state.\n\nDescription:\nVerify that the delivered flow matches the programmed rate within \u00b15 % in steady state, measured gravimetrically at the patient end.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 10.0 / 100.0 / 300.0 mL/h\n- VTBI = 1000 mL\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 1000 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to <rate> mL/h\n5. Wait 10 s, then record SC1 scale reading V0 | V0 recorded; PUMP_STATUS.State = 2 (INFUSING)\n6. Continue infusing 60 s, then record SC1 reading V1 | Delivered flow (V1 \u2212 V0) \u00d7 60 = <rate> mL/h \u00b15 %",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=10 mL/h vtbi=1000 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  measured delivered volume = 0.277 mL",
+        "t=  73.40s  ran 60 s",
+        "t=  73.40s  measured delivered volume = 0.443 mL"
+      ],
+      "source": "tests/functional/test_infusion.py#L13",
+      "outcome": "passed",
+      "duration_s": 1.9521,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_flow_rate_accuracy[100.0]",
+      "tc": "TC-005-01[100.0]",
+      "title": "Delivered flow is within \u00b15 % of the programmed rate in steady state.",
+      "requirements": [
+        "SRS-005"
+      ],
+      "level": "functional",
+      "spec": "Delivered flow is within \u00b15 % of the programmed rate in steady state.\n\nDescription:\nVerify that the delivered flow matches the programmed rate within \u00b15 % in steady state, measured gravimetrically at the patient end.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 10.0 / 100.0 / 300.0 mL/h\n- VTBI = 1000 mL\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 1000 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to <rate> mL/h\n5. Wait 10 s, then record SC1 scale reading V0 | V0 recorded; PUMP_STATUS.State = 2 (INFUSING)\n6. Continue infusing 60 s, then record SC1 reading V1 | Delivered flow (V1 \u2212 V0) \u00d7 60 = <rate> mL/h \u00b15 %",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=1000 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  measured delivered volume = 0.517 mL",
+        "t=  73.40s  ran 60 s",
+        "t=  73.40s  measured delivered volume = 2.184 mL"
+      ],
+      "source": "tests/functional/test_infusion.py#L13",
+      "outcome": "passed",
+      "duration_s": 1.9678,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_flow_rate_accuracy[300.0]",
+      "tc": "TC-005-01[300.0]",
+      "title": "Delivered flow is within \u00b15 % of the programmed rate in steady state.",
+      "requirements": [
+        "SRS-005"
+      ],
+      "level": "functional",
+      "spec": "Delivered flow is within \u00b15 % of the programmed rate in steady state.\n\nDescription:\nVerify that the delivered flow matches the programmed rate within \u00b15 % in steady state, measured gravimetrically at the patient end.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 10.0 / 100.0 / 300.0 mL/h\n- VTBI = 1000 mL\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 1000 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to <rate> mL/h\n5. Wait 10 s, then record SC1 scale reading V0 | V0 recorded; PUMP_STATUS.State = 2 (INFUSING)\n6. Continue infusing 60 s, then record SC1 reading V1 | Delivered flow (V1 \u2212 V0) \u00d7 60 = <rate> mL/h \u00b15 %",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=300 mL/h vtbi=1000 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  measured delivered volume = 1.052 mL",
+        "t=  73.40s  ran 60 s",
+        "t=  73.40s  measured delivered volume = 6.052 mL"
+      ],
+      "source": "tests/functional/test_infusion.py#L13",
+      "outcome": "passed",
+      "duration_s": 1.9556,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_volume_infused_tracking",
+      "tc": "TC-006-01",
+      "title": "Reported volume infused matches the volume measured at the patient end.",
+      "requirements": [
+        "SRS-006"
+      ],
+      "level": "functional",
+      "spec": "Reported volume infused matches the volume measured at the patient end.\n\nDescription:\nVerify that the volume reported by the pump (PUMP_STATUS.VolumeInfused) matches the volume measured by the reference scale.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 250.0 mL/h\n- VTBI = 500 mL\n- Duration = 120 s\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 250.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 250.0 mL/h\n5. Record SC1 reading V0 and PUMP_STATUS.VolumeInfused R0 | Both start values recorded\n6. Infuse 120 s; record SC1 reading V1 and PUMP_STATUS.VolumeInfused R1 | (R1 \u2212 R0) = (V1 \u2212 V0) \u00b12 % (at least \u00b10.1 mL); expected \u2248 8.3 mL",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=250 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  measured delivered volume = 0.225 mL",
+        "t= 123.40s  ran 120 s",
+        "t= 123.40s  measured delivered volume = 8.557 mL"
+      ],
+      "source": "tests/functional/test_infusion.py#L48",
+      "outcome": "passed",
+      "duration_s": 3.4283,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_nominal_state_machine",
+      "tc": "TC-007-01",
+      "title": "IDLE \u2192 PRIMING \u2192 IDLE \u2192 INFUSING \u2192 PAUSED \u2192 INFUSING \u2192 IDLE, all via CAN commands.",
+      "requirements": [
+        "SRS-007",
+        "SRS-011"
+      ],
+      "level": "functional",
+      "spec": "IDLE \u2192 PRIMING \u2192 IDLE \u2192 INFUSING \u2192 PAUSED \u2192 INFUSING \u2192 IDLE, all via CAN commands.\n\nDescription:\nVerify the nominal operating sequence of the state machine, driven only through PUMP_CMD frames.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 100.0 mL/h\n- VTBI = 100 mL\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 100 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Send PUMP_CMD.Command = 4 (PAUSE) | PUMP_STATUS.State = 3 (PAUSED); MD1 motor output = 0 mL/h\n6. Send PUMP_CMD.Command = 5 (RESUME) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output = 100 mL/h\n7. Send PUMP_CMD.Command = 6 (STOP) | PUMP_STATUS.State = 0 (IDLE); MD1 motor output = 0 mL/h",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=100 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.50s  CAN PUMP_CMD PAUSE -> NONE, state PAUSED",
+        "t=   3.50s  measured motor output = 0.0 mL/h",
+        "t=   3.60s  CAN PUMP_CMD RESUME -> NONE, state INFUSING",
+        "t=   3.70s  CAN PUMP_CMD STOP -> NONE, state IDLE"
+      ],
+      "source": "tests/functional/test_infusion.py#L83",
+      "outcome": "passed",
+      "duration_s": 0.0398,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_stop_at_vtbi",
+      "tc": "TC-009-01",
+      "title": "At VTBI the motor stops, state is COMPLETE and INFUSION_COMPLETE (low) is raised.",
+      "requirements": [
+        "SRS-009"
+      ],
+      "level": "functional",
+      "spec": "At VTBI the motor stops, state is COMPLETE and INFUSION_COMPLETE (low) is raised.\n\nDescription:\nVerify that the pump stops by itself when the volume to be infused (VTBI) has been delivered.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 300.0 mL/h\n- VTBI = 2 mL\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 300.0 mL/h, Vtbi = 2 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 300.0 mL/h\n5. Monitor PUMP_STATUS.State for up to 60 s | State = 5 (COMPLETE) after \u2248 24 s\n6. Read MD1 motor output and PUMP_ALARM frames | Motor output = 0 mL/h; PUMP_ALARM: AlarmId = 20 (INFUSION_COMPLETE), Priority = 1 (LOW), Active = 1\n7. Read SC1 delivered volume since START | 2.0 mL \u00b10.1 mL",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=300 mL/h vtbi=2 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  measured delivered volume = 0.225 mL",
+        "t=  27.39s  ALARM INFUSION_COMPLETE (LOW) raised",
+        "t=  27.40s  waited for condition: met after 24.00 s",
+        "t=  29.40s  ran 2 s",
+        "t=  29.40s  measured motor output = 0.0 mL/h",
+        "t=  29.40s  measured delivered volume = 2.257 mL"
+      ],
+      "source": "tests/functional/test_infusion.py#L125",
+      "outcome": "passed",
+      "duration_s": 0.6461,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_reprogram_after_complete",
+      "tc": "TC-009-02",
+      "title": "After COMPLETE, a new program returns the pump to IDLE and clears the completion alarm.",
+      "requirements": [
+        "SRS-009",
+        "SRS-001"
+      ],
+      "level": "functional",
+      "spec": "After COMPLETE, a new program returns the pump to IDLE and clears the completion alarm.\n\nDescription:\nVerify that a completed infusion can be re-programmed and that the completion alarm is then cleared.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- First program: 300.0 mL/h, 1 mL\n- Second program: 50.0 mL/h, 10 mL\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 300.0 mL/h, Vtbi = 1 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 300.0 mL/h\n5. Wait for PUMP_STATUS.State = 5 (COMPLETE) | State = 5 (COMPLETE); INFUSION_COMPLETE (LOW) active\n6. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 50.0 mL/h, Vtbi = 10 mL | LastError = 0 (NONE); State = 0 (IDLE); PUMP_ALARM AlarmId = 20 with Active = 0",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=300 mL/h vtbi=1 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  15.39s  ALARM INFUSION_COMPLETE (LOW) raised",
+        "t=  15.40s  waited for condition: met after 12.00 s",
+        "t=  15.41s  ALARM INFUSION_COMPLETE (LOW) cleared",
+        "t=  15.50s  CAN PUMP_CMD PROGRAM rate=50 mL/h vtbi=10 mL confirm=0 -> NONE"
+      ],
+      "source": "tests/functional/test_infusion.py#L160",
+      "outcome": "passed",
+      "duration_s": 0.279,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_reservoir_low_then_empty",
+      "tc": "TC-107-01",
+      "title": "RESERVOIR_LOW (medium) below 10 mL; RESERVOIR_EMPTY (high) + motor stop below 1 mL.",
+      "requirements": [
+        "SRS-107"
+      ],
+      "level": "functional",
+      "spec": "RESERVOIR_LOW (medium) below 10 mL; RESERVOIR_EMPTY (high) + motor stop below 1 mL.\n\nDescription:\nVerify the two-stage reservoir monitoring: medium-priority warning below 10 mL, high-priority alarm and motor stop below 1 mL.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 500.0 mL/h (confirmed)\n- Start reservoir = 11 mL\n- Thresholds: LOW < 10 mL, EMPTY < 1 mL\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 500.0 mL/h, Vtbi = 1000 mL, Confirm = 1 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 500.0 mL/h\n5. Set reservoir level to 11 mL (bench) | No reservoir alarm yet\n6. Monitor PUMP_ALARM for up to 30 s | AlarmId = 10 (RESERVOIR_LOW), Priority = 2 (MEDIUM), Active = 1 after \u2248 7 s; State stays 2 (INFUSING)\n7. Monitor PUMP_ALARM for up to 120 s | AlarmId = 5 (RESERVOIR_EMPTY), Priority = 3 (HIGH), Active = 1; State = 4 (ALARM); MD1 = 0 mL/h",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=500 mL/h vtbi=1000 mL confirm=1 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  reservoir set to 11 mL",
+        "t=  10.73s  ALARM RESERVOIR_LOW (MEDIUM) raised",
+        "t=  10.73s  waited for condition: met after 7.33 s",
+        "t=  75.53s  ALARM RESERVOIR_EMPTY (HIGH) raised",
+        "t=  75.53s  waited for condition: met after 64.80 s",
+        "t=  75.60s  measured motor output = 0.0 mL/h"
+      ],
+      "source": "tests/functional/test_infusion.py#L192",
+      "outcome": "passed",
+      "duration_s": 2.3613,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_highest_priority_indicated",
+      "tc": "TC-201-01",
+      "title": "With a medium and a high alarm active, the high-priority alarm is indicated.",
+      "requirements": [
+        "SRS-201"
+      ],
+      "level": "functional",
+      "spec": "With a medium and a high alarm active, the high-priority alarm is indicated.\n\nDescription:\nVerify that the display always shows the highest-priority active alarm when alarms of different priority are active together.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Reservoir = 9 mL\n- Air bubble = 100 \u00b5L\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 500.0 mL/h, Vtbi = 1000 mL, Confirm = 1 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 500.0 mL/h\n5. Set reservoir level to 9 mL | RESERVOIR_LOW (MEDIUM) active; display shows RESERVOIR_LOW\n6. FIU: inject 100 \u00b5L air bubble at the air-in-line sensor | AIR_IN_LINE (HIGH) active; display shows AIR_IN_LINE (highest priority) on top",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=500 mL/h vtbi=1000 mL confirm=1 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  reservoir set to 9 mL",
+        "t=   3.41s  ALARM RESERVOIR_LOW (MEDIUM) raised",
+        "t=   3.60s  ran 0.2 s",
+        "t=   3.60s  FAULT injected: air_bubble (volume_ul=100.0)",
+        "t=   3.61s  ALARM AIR_IN_LINE (HIGH) raised",
+        "t=   3.80s  ran 0.2 s"
+      ],
+      "source": "tests/functional/test_infusion.py#L229",
+      "outcome": "passed",
+      "duration_s": 0.0413,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/functional/test_infusion.py::test_high_alarm_latches_until_acknowledged",
+      "tc": "TC-203-01",
+      "title": "A high-priority alarm stays active after its condition clears, until acknowledged.",
+      "requirements": [
+        "SRS-203"
+      ],
+      "level": "functional",
+      "spec": "A high-priority alarm stays active after its condition clears, until acknowledged.\n\nDescription:\nVerify that a high-priority alarm stays active after its cause has gone, until the user acknowledges it, and that the infusion can then be resumed.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Air bubble = 100 \u00b5L\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: inject 100 \u00b5L air bubble; wait 2 s (bubble has passed the sensor) | PUMP_ALARM AlarmId = 2 (AIR_IN_LINE) Active = 1 stays latched; State = 4 (ALARM); MD1 = 0 mL/h\n7. Send PUMP_CMD.Command = 7 (ACKNOWLEDGE) | PUMP_ALARM AlarmId = 2 Active = 0; State = 3 (PAUSED)\n8. Send PUMP_CMD.Command = 5 (RESUME) | State = 2 (INFUSING); MD1 = 100 mL/h",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  FAULT injected: air_bubble (volume_ul=100.0)",
+        "t=   3.41s  ALARM AIR_IN_LINE (HIGH) raised",
+        "t=   5.40s  ran 2 s",
+        "t=   5.41s  ALARM AIR_IN_LINE (HIGH) cleared",
+        "t=   5.50s  CAN PUMP_CMD ACKNOWLEDGE -> NONE, state PAUSED",
+        "t=   5.60s  CAN PUMP_CMD RESUME -> NONE, state INFUSING"
+      ],
+      "source": "tests/functional/test_infusion.py#L263",
+      "outcome": "passed",
+      "duration_s": 0.0574,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_status_frame_period",
+      "tc": "TC-010-01",
+      "title": "PUMP_STATUS is broadcast every 100 ms \u00b110 ms with all signals present.",
+      "requirements": [
+        "SRS-010"
+      ],
+      "level": "interface",
+      "spec": "PUMP_STATUS is broadcast every 100 ms \u00b110 ms with all signals present.\n\nDescription:\nSRS-010: verify the cycle time and content of the PUMP_STATUS frame (ID 0x200).\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Frame = PUMP_STATUS (0x200), DLC 8\n- Cycle time = 100 ms\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. Record all PUMP_STATUS frames for 5 s on the tester node | \u2265 49 frames received\n7. Calculate the time between consecutive frames | Every gap = 100 ms \u00b110 ms\n8. Decode the latest frame with pump.dbc | Signals State, LastError, Rate, VolumeInfused, Pressure, Counter present; Rate = 100.0 mL/h \u00b12 %",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  18.40s  ran 5 s"
+      ],
+      "source": "tests/interface/test_can_and_cloud.py#L20",
+      "outcome": "passed",
+      "duration_s": 0.1427,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_status_counter_increments",
+      "tc": "TC-010-02",
+      "title": "The rolling counter increments by one per frame (detects lost frames).",
+      "requirements": [
+        "SRS-010"
+      ],
+      "level": "interface",
+      "spec": "The rolling counter increments by one per frame (detects lost frames).\n\nDescription:\nSRS-010: verify the rolling counter of PUMP_STATUS, used to detect lost frames.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Signal = PUMP_STATUS.Counter (8 bit)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. Decode PUMP_STATUS.Counter of the last 30 frames | Each value = previous + 1 (mod 256); no gaps, no repeats",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s"
+      ],
+      "source": "tests/interface/test_can_and_cloud.py#L58",
+      "outcome": "passed",
+      "duration_s": 0.0004,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_alarm_frame_on_raise_and_clear",
+      "tc": "TC-204-01",
+      "title": "PUMP_ALARM is sent within 100 ms of an alarm being raised and of it being cleared.",
+      "requirements": [
+        "SRS-204"
+      ],
+      "level": "interface",
+      "spec": "PUMP_ALARM is sent within 100 ms of an alarm being raised and of it being cleared.\n\nDescription:\nSRS-204: verify that PUMP_ALARM (ID 0x300) is sent within 100 ms when an alarm is raised and when it is cleared.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Frame = PUMP_ALARM (0x300)\n- Latency limit = 100 ms\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: inject a 100 \u00b5L air bubble; start timer | \u2014\n7. Wait for PUMP_ALARM with Active = 1 | Received \u2264 100 ms; AlarmId = 2 (AIR_IN_LINE), Priority = 3 (HIGH), Active = 1\n8. Send PUMP_CMD.Command = 7 (ACKNOWLEDGE); start timer | \u2014\n9. Wait for PUMP_ALARM with Active = 0 | Received \u2264 100 ms; AlarmId = 2, Active = 0",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: air_bubble (volume_ul=100.0)",
+        "t=  13.41s  ALARM AIR_IN_LINE (HIGH) raised",
+        "t=  13.90s  ran 0.5 s",
+        "t=  13.91s  ALARM AIR_IN_LINE (HIGH) cleared",
+        "t=  14.00s  CAN PUMP_CMD ACKNOWLEDGE -> NONE, state PAUSED"
+      ],
+      "source": "tests/interface/test_can_and_cloud.py#L86",
+      "outcome": "passed",
+      "duration_s": 0.0069,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_high_alarm_published_to_sns",
+      "tc": "TC-205-01",
+      "title": "A high-priority alarm reaches the nurse-station queue via SNS with all fields.",
+      "requirements": [
+        "SRS-205"
+      ],
+      "level": "interface",
+      "spec": "A high-priority alarm reaches the nurse-station queue via SNS with all fields.\n\nDescription:\nSRS-205: verify that a high-priority alarm is forwarded to the remote notification service (AWS SNS) and reaches a subscribed nurse-station queue.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n- Remote notification: AWS SNS emulated with moto (no account, no cost)\n\nTest data:\n- Region = eu-central-1 (emulated, no real AWS)\n- Device ID = PUMP-SIM-001\n\nSteps:\n1. Create SNS topic 'pump-alarms' and SQS queue 'nurse-station' in the moto AWS emulator; subscribe the queue | Subscription confirmed\n2. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n3. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n4. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n5. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n6. FIU: inject a 100 \u00b5L air bubble | AIR_IN_LINE (HIGH) raised\n7. Read messages from the 'nurse-station' queue | Exactly 1 message: alarm = AIR_IN_LINE, priority = HIGH, device_id = PUMP-SIM-001, timestamp_s present",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.40s  FAULT injected: air_bubble (volume_ul=100.0)",
+        "t=   3.41s  ALARM AIR_IN_LINE (HIGH) raised",
+        "t=   3.90s  ran 0.5 s"
+      ],
+      "source": "tests/interface/test_can_and_cloud.py#L147",
+      "outcome": "passed",
+      "duration_s": 0.0873,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/interface/test_can_and_cloud.py::test_medium_alarm_not_published",
+      "tc": "TC-205-02",
+      "title": "Medium-priority alarms are not sent to the remote service.",
+      "requirements": [
+        "SRS-205"
+      ],
+      "level": "interface",
+      "spec": "Medium-priority alarms are not sent to the remote service.\n\nDescription:\nSRS-205: verify that medium-priority alarms are not forwarded to the remote service.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n- Remote notification: AWS SNS emulated with moto (no account, no cost)\n\nTest data:\n- Reminder time = 120 s\n\nSteps:\n1. Create SNS topic and SQS queue in the moto AWS emulator; subscribe the queue | Subscription confirmed\n2. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n3. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n4. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n5. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n6. Send PUMP_CMD.Command = 4 (PAUSE); wait 125 s | PAUSE_REMINDER (MEDIUM) Active = 1\n7. Read messages from the 'nurse-station' queue | Queue empty",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.50s  CAN PUMP_CMD PAUSE -> NONE, state PAUSED",
+        "t= 123.42s  ALARM PAUSE_REMINDER (MEDIUM) raised",
+        "t= 128.50s  ran 125 s"
+      ],
+      "source": "tests/interface/test_can_and_cloud.py#L190",
+      "outcome": "passed",
+      "duration_s": 1.1596,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_rate_out_of_range_rejected[0.0]",
+      "tc": "TC-003-01[0.0]",
+      "title": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "spec": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.\n\nDescription:\nVerify that rates outside 1.0\u2013500.0 mL/h are rejected and the pump state does not change.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 0.0 / 0.9 / 500.1 / 900.0 mL/h\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 100 mL, Confirm = 1 | PUMP_STATUS.LastError = 1 (RATE_OUT_OF_RANGE)\n3. Read PUMP_STATUS.State | State = 0 (IDLE), unchanged",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=0 mL/h vtbi=100 mL confirm=1 -> RATE_OUT_OF_RANGE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L12",
+      "outcome": "passed",
+      "duration_s": 0.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_rate_out_of_range_rejected[0.9]",
+      "tc": "TC-003-01[0.9]",
+      "title": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "spec": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.\n\nDescription:\nVerify that rates outside 1.0\u2013500.0 mL/h are rejected and the pump state does not change.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 0.0 / 0.9 / 500.1 / 900.0 mL/h\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 100 mL, Confirm = 1 | PUMP_STATUS.LastError = 1 (RATE_OUT_OF_RANGE)\n3. Read PUMP_STATUS.State | State = 0 (IDLE), unchanged",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=0.9 mL/h vtbi=100 mL confirm=1 -> RATE_OUT_OF_RANGE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L12",
+      "outcome": "passed",
+      "duration_s": 0.0011,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_rate_out_of_range_rejected[500.1]",
+      "tc": "TC-003-01[500.1]",
+      "title": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "spec": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.\n\nDescription:\nVerify that rates outside 1.0\u2013500.0 mL/h are rejected and the pump state does not change.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 0.0 / 0.9 / 500.1 / 900.0 mL/h\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 100 mL, Confirm = 1 | PUMP_STATUS.LastError = 1 (RATE_OUT_OF_RANGE)\n3. Read PUMP_STATUS.State | State = 0 (IDLE), unchanged",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=500.1 mL/h vtbi=100 mL confirm=1 -> RATE_OUT_OF_RANGE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L12",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_rate_out_of_range_rejected[900.0]",
+      "tc": "TC-003-01[900.0]",
+      "title": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "spec": "Out-of-range rates are rejected with RATE_OUT_OF_RANGE and the state is unchanged.\n\nDescription:\nVerify that rates outside 1.0\u2013500.0 mL/h are rejected and the pump state does not change.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 0.0 / 0.9 / 500.1 / 900.0 mL/h\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 100 mL, Confirm = 1 | PUMP_STATUS.LastError = 1 (RATE_OUT_OF_RANGE)\n3. Read PUMP_STATUS.State | State = 0 (IDLE), unchanged",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=900 mL/h vtbi=100 mL confirm=1 -> RATE_OUT_OF_RANGE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L12",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_vtbi_out_of_range_rejected[0.0]",
+      "tc": "TC-003-02[0.0]",
+      "title": "Out-of-range VTBI is rejected with VTBI_OUT_OF_RANGE.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "spec": "Out-of-range VTBI is rejected with VTBI_OUT_OF_RANGE.\n\nDescription:\nVerify that a VTBI outside 1\u20131000 mL is rejected.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- VTBI = 0 / 1001 mL\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = <vtbi> mL | PUMP_STATUS.LastError = 2 (VTBI_OUT_OF_RANGE); State = 0 (IDLE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=0 mL confirm=0 -> VTBI_OUT_OF_RANGE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L39",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_vtbi_out_of_range_rejected[1001.0]",
+      "tc": "TC-003-02[1001.0]",
+      "title": "Out-of-range VTBI is rejected with VTBI_OUT_OF_RANGE.",
+      "requirements": [
+        "SRS-003"
+      ],
+      "level": "negative",
+      "spec": "Out-of-range VTBI is rejected with VTBI_OUT_OF_RANGE.\n\nDescription:\nVerify that a VTBI outside 1\u20131000 mL is rejected.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- VTBI = 0 / 1001 mL\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = <vtbi> mL | PUMP_STATUS.LastError = 2 (VTBI_OUT_OF_RANGE); State = 0 (IDLE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=1001 mL confirm=0 -> VTBI_OUT_OF_RANGE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L39",
+      "outcome": "passed",
+      "duration_s": 0.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_program_rejected_while_infusing",
+      "tc": "TC-003-03",
+      "title": "Re-programming during an infusion is rejected; the infusion continues unchanged.",
+      "requirements": [
+        "SRS-003",
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "Re-programming during an infusion is rejected; the infusion continues unchanged.\n\nDescription:\nVerify that the running infusion cannot be re-programmed.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Running rate = 100.0 mL/h\n- Attempted rate = 200.0 mL/h\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 200.0 mL/h, Vtbi = 100 mL | PUMP_STATUS.LastError = 3 (INVALID_IN_STATE)\n7. Read PUMP_STATUS | State = 2 (INFUSING); Rate = 100.0 mL/h \u00b12 % (unchanged)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.50s  CAN PUMP_CMD PROGRAM rate=200 mL/h vtbi=100 mL confirm=0 -> INVALID_IN_STATE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L65",
+      "outcome": "passed",
+      "duration_s": 0.0054,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_high_rate_needs_confirmation",
+      "tc": "TC-004-01",
+      "title": "A rate above 300 mL/h cannot start without confirmation.",
+      "requirements": [
+        "SRS-004"
+      ],
+      "level": "negative",
+      "spec": "A rate above 300 mL/h cannot start without confirmation.\n\nDescription:\nVerify that a rate above the 300 mL/h soft limit cannot be started without explicit confirmation.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 450.0 mL/h, Confirm = 0\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 450.0 mL/h, Vtbi = 100 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | LastError = 5 (CONFIRMATION_REQUIRED); State = 0 (IDLE); MD1 motor output = 0 mL/h",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=450 mL/h vtbi=100 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> CONFIRMATION_REQUIRED, state IDLE",
+        "t=   3.40s  measured motor output = 0.0 mL/h"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L96",
+      "outcome": "passed",
+      "duration_s": 0.0404,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_in_idle[pause-0]",
+      "tc": "TC-007-02[pause-0]",
+      "title": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.\n\nDescription:\nVerify that commands not valid in IDLE are rejected.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Command = 4 (PAUSE) / 5 (RESUME) / 6 (STOP)\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD.Command = <command> | PUMP_STATUS.LastError = 3 (INVALID_IN_STATE); State = 0 (IDLE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PAUSE -> INVALID_IN_STATE, state IDLE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L126",
+      "outcome": "passed",
+      "duration_s": 0.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_in_idle[resume-0]",
+      "tc": "TC-007-02[resume-0]",
+      "title": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.\n\nDescription:\nVerify that commands not valid in IDLE are rejected.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Command = 4 (PAUSE) / 5 (RESUME) / 6 (STOP)\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD.Command = <command> | PUMP_STATUS.LastError = 3 (INVALID_IN_STATE); State = 0 (IDLE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD RESUME -> INVALID_IN_STATE, state IDLE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L126",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_in_idle[stop-0]",
+      "tc": "TC-007-02[stop-0]",
+      "title": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "Commands that are not valid in IDLE are rejected with INVALID_IN_STATE.\n\nDescription:\nVerify that commands not valid in IDLE are rejected.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Command = 4 (PAUSE) / 5 (RESUME) / 6 (STOP)\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD.Command = <command> | PUMP_STATUS.LastError = 3 (INVALID_IN_STATE); State = 0 (IDLE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD STOP -> INVALID_IN_STATE, state IDLE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L126",
+      "outcome": "passed",
+      "duration_s": 0.0009,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_while_infusing[prime]",
+      "tc": "TC-007-03[prime]",
+      "title": "PRIME, RESUME and START are rejected while infusing.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "PRIME, RESUME and START are rejected while infusing.\n\nDescription:\nVerify that commands not valid during an infusion are rejected and the infusion continues.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Command = 2 (PRIME) / 5 (RESUME) / 3 (START)\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. Send PUMP_CMD.Command = <command> | PUMP_STATUS.LastError = 3 (INVALID_IN_STATE); State = 2 (INFUSING)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.50s  CAN PUMP_CMD PRIME -> INVALID_IN_STATE, state INFUSING"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L155",
+      "outcome": "passed",
+      "duration_s": 0.0037,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_while_infusing[resume]",
+      "tc": "TC-007-03[resume]",
+      "title": "PRIME, RESUME and START are rejected while infusing.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "PRIME, RESUME and START are rejected while infusing.\n\nDescription:\nVerify that commands not valid during an infusion are rejected and the infusion continues.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Command = 2 (PRIME) / 5 (RESUME) / 3 (START)\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. Send PUMP_CMD.Command = <command> | PUMP_STATUS.LastError = 3 (INVALID_IN_STATE); State = 2 (INFUSING)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.50s  CAN PUMP_CMD RESUME -> INVALID_IN_STATE, state INFUSING"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L155",
+      "outcome": "passed",
+      "duration_s": 0.0036,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_invalid_commands_while_infusing[start]",
+      "tc": "TC-007-03[start]",
+      "title": "PRIME, RESUME and START are rejected while infusing.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "PRIME, RESUME and START are rejected while infusing.\n\nDescription:\nVerify that commands not valid during an infusion are rejected and the infusion continues.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Command = 2 (PRIME) / 5 (RESUME) / 3 (START)\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. Send PUMP_CMD.Command = <command> | PUMP_STATUS.LastError = 3 (INVALID_IN_STATE); State = 2 (INFUSING)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.50s  CAN PUMP_CMD START -> INVALID_IN_STATE, state INFUSING"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L155",
+      "outcome": "passed",
+      "duration_s": 0.0037,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_start_without_priming_rejected",
+      "tc": "TC-008-01",
+      "title": "START before priming is rejected with NOT_PRIMED.",
+      "requirements": [
+        "SRS-008"
+      ],
+      "level": "negative",
+      "spec": "START before priming is rejected with NOT_PRIMED.\n\nDescription:\nVerify that an infusion cannot start before the line has been primed.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 100.0 mL/h, VTBI = 100 mL\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 100 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 3 (START) without priming | LastError = 4 (NOT_PRIMED); State = 0 (IDLE); MD1 = 0 mL/h",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=100 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD START -> NOT_PRIMED, state IDLE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L185",
+      "outcome": "passed",
+      "duration_s": 0.0017,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_start_without_program_rejected",
+      "tc": "TC-007-04",
+      "title": "START before programming is rejected with NOT_PROGRAMMED.",
+      "requirements": [
+        "SRS-007"
+      ],
+      "level": "negative",
+      "spec": "START before programming is rejected with NOT_PROGRAMMED.\n\nDescription:\nVerify that an infusion cannot start before it has been programmed.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD.Command = 3 (START) | LastError = 7 (NOT_PROGRAMMED); State = 0 (IDLE)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD START -> NOT_PROGRAMMED, state IDLE"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L211",
+      "outcome": "passed",
+      "duration_s": 0.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_can_rate_above_hard_limit_never_reaches_motor",
+      "tc": "TC-106-02",
+      "title": "A 900 mL/h PROGRAM frame is rejected and the motor never exceeds 500 mL/h.",
+      "requirements": [
+        "SRS-106"
+      ],
+      "level": "negative",
+      "spec": "A 900 mL/h PROGRAM frame is rejected and the motor never exceeds 500 mL/h.\n\nDescription:\nVerify that a 900 mL/h request on CAN is rejected and never reaches the motor.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Requested rate = 900.0 mL/h\n- Hard limit = 500.0 mL/h\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 900.0 mL/h, Vtbi = 100 mL, Confirm = 1 | LastError = 1 (RATE_OUT_OF_RANGE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | LastError = 7 (NOT_PROGRAMMED)\n5. Read MD1 motor output | \u2264 500 mL/h at all times (0 mL/h)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=900 mL/h vtbi=100 mL confirm=1 -> RATE_OUT_OF_RANGE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   5.30s  ran 5 s",
+        "t=   5.40s  CAN PUMP_CMD START -> NOT_PROGRAMMED, state IDLE",
+        "t=   5.40s  measured motor output = 0.0 mL/h"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L231",
+      "outcome": "passed",
+      "duration_s": 0.0541,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_no_false_sensor_fault",
+      "tc": "TC-104-02",
+      "title": "A healthy, noisy pressure sensor never triggers PRESSURE_SENSOR_FAULT (60 s).",
+      "requirements": [
+        "SRS-104"
+      ],
+      "level": "negative",
+      "spec": "A healthy, noisy pressure sensor never triggers PRESSURE_SENSOR_FAULT (60 s).\n\nDescription:\nVerify that a healthy pressure sensor with normal noise never triggers the plausibility alarm.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Sensor noise \u03c3 = 0.5 mmHg\n- Plausibility window = 10 s, min variation = 0.2 mmHg\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. Infuse for 60 s with no fault inserted | No PUMP_ALARM AlarmId = 3 (PRESSURE_SENSOR_FAULT); PUMP_STATUS.Pressure varies (noise)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  73.40s  ran 60 s"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L262",
+      "outcome": "passed",
+      "duration_s": 1.7769,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/negative/test_invalid_inputs.py::test_acknowledge_does_not_clear_active_condition",
+      "tc": "TC-203-02",
+      "title": "Acknowledging while the occlusion persists does not clear the alarm or restart the motor.",
+      "requirements": [
+        "SRS-203"
+      ],
+      "level": "negative",
+      "spec": "Acknowledging while the occlusion persists does not clear the alarm or restart the motor.\n\nDescription:\nVerify that acknowledging does not clear a high-priority alarm while its cause is still present.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Occlusion = downstream clamp closed\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: close the downstream clamp (occlusion ON) | PT1 line pressure rises \u2248 55 mmHg/s\n7. Wait for PUMP_ALARM AlarmId = 1 (OCCLUSION) | Active = 1, Priority = 3 (HIGH)\n8. Send PUMP_CMD.Command = 7 (ACKNOWLEDGE) while the clamp is still closed | OCCLUSION stays Active = 1; MD1 \u2264 0 mL/h (stopped or relieving pressure)\n9. Send PUMP_CMD.Command = 5 (RESUME) | Rejected (LastError \u2260 0); no forward pumping",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  19.76s  ALARM OCCLUSION (HIGH) raised",
+        "t=  19.76s  waited for condition: met after 6.36 s",
+        "t=  19.80s  CAN PUMP_CMD ACKNOWLEDGE -> NONE, state ALARM",
+        "t=  19.80s  measured motor output = -100.0 mL/h",
+        "t=  19.90s  CAN PUMP_CMD RESUME -> INVALID_IN_STATE, state ALARM"
+      ],
+      "source": "tests/negative/test_invalid_inputs.py#L291",
+      "outcome": "passed",
+      "duration_s": 0.1998,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_occlusion_alarm_latency[25.0]",
+      "tc": "TC-101-02[25.0]",
+      "title": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.",
+      "requirements": [
+        "SRS-101"
+      ],
+      "level": "timing",
+      "spec": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.\n\nDescription:\nSRS-101 timing: measure the time from the line pressure exceeding 300 mmHg to the OCCLUSION alarm with motor stop, at low, medium and high rates.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 25.0 / 100.0 / 300.0 mL/h\n- Pressure limit = 300 mmHg\n- Latency limit = 3.0 s (CR-001)\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 1000 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to <rate> mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = <rate> mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 20 + 0.1 \u00d7 rate mmHg; no PUMP_ALARM\n6. FIU: close the downstream clamp (occlusion ON) | PT1 line pressure rises\n7. Wait until PT1 > 300 mmHg; start timer | Limit crossed\n8. Stop timer at PUMP_ALARM AlarmId = 1 (OCCLUSION) Active = 1 with MD1 \u2264 0 mL/h | Elapsed \u2264 3.0 s",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=25 mL/h vtbi=1000 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  33.39s  waited for condition: met after 19.99 s",
+        "t=  34.88s  ALARM OCCLUSION (HIGH) raised",
+        "t=  34.88s  waited for condition: met after 1.49 s"
+      ],
+      "source": "tests/timing/test_alarm_timing.py#L18",
+      "outcome": "passed",
+      "duration_s": 0.8655,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_occlusion_alarm_latency[100.0]",
+      "tc": "TC-101-02[100.0]",
+      "title": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.",
+      "requirements": [
+        "SRS-101"
+      ],
+      "level": "timing",
+      "spec": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.\n\nDescription:\nSRS-101 timing: measure the time from the line pressure exceeding 300 mmHg to the OCCLUSION alarm with motor stop, at low, medium and high rates.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 25.0 / 100.0 / 300.0 mL/h\n- Pressure limit = 300 mmHg\n- Latency limit = 3.0 s (CR-001)\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 1000 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to <rate> mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = <rate> mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 20 + 0.1 \u00d7 rate mmHg; no PUMP_ALARM\n6. FIU: close the downstream clamp (occlusion ON) | PT1 line pressure rises\n7. Wait until PT1 > 300 mmHg; start timer | Limit crossed\n8. Stop timer at PUMP_ALARM AlarmId = 1 (OCCLUSION) Active = 1 with MD1 \u2264 0 mL/h | Elapsed \u2264 3.0 s",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=1000 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  18.26s  waited for condition: met after 4.86 s",
+        "t=  19.76s  ALARM OCCLUSION (HIGH) raised",
+        "t=  19.76s  waited for condition: met after 1.50 s"
+      ],
+      "source": "tests/timing/test_alarm_timing.py#L18",
+      "outcome": "passed",
+      "duration_s": 0.4103,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_occlusion_alarm_latency[300.0]",
+      "tc": "TC-101-02[300.0]",
+      "title": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.",
+      "requirements": [
+        "SRS-101"
+      ],
+      "level": "timing",
+      "spec": "OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg.\n\nDescription:\nSRS-101 timing: measure the time from the line pressure exceeding 300 mmHg to the OCCLUSION alarm with motor stop, at low, medium and high rates.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Rate = 25.0 / 100.0 / 300.0 mL/h\n- Pressure limit = 300 mmHg\n- Latency limit = 3.0 s (CR-001)\n- Run once per value in the test data (parametrised)\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 1000 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to <rate> mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = <rate> mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 20 + 0.1 \u00d7 rate mmHg; no PUMP_ALARM\n6. FIU: close the downstream clamp (occlusion ON) | PT1 line pressure rises\n7. Wait until PT1 > 300 mmHg; start timer | Limit crossed\n8. Stop timer at PUMP_ALARM AlarmId = 1 (OCCLUSION) Active = 1 with MD1 \u2264 0 mL/h | Elapsed \u2264 3.0 s",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=300 mL/h vtbi=1000 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  14.91s  waited for condition: met after 1.51 s",
+        "t=  16.41s  ALARM OCCLUSION (HIGH) raised",
+        "t=  16.41s  waited for condition: met after 1.50 s"
+      ],
+      "source": "tests/timing/test_alarm_timing.py#L18",
+      "outcome": "passed",
+      "duration_s": 0.3082,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_silence_expires_and_alarm_reannunciates",
+      "tc": "TC-202-01",
+      "title": "A silenced, still-active alarm becomes audible again after 120 s \u2014 not before.",
+      "requirements": [
+        "SRS-202"
+      ],
+      "level": "timing",
+      "spec": "A silenced, still-active alarm becomes audible again after 120 s \u2014 not before.\n\nDescription:\nSRS-202: verify that silencing pauses the audible alarm for at most 120 s and that it re-annunciates if the condition persists.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Silence duration = 120 s\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h \u00b15 %; PUMP_STATUS.Pressure \u2248 30 mmHg; no PUMP_ALARM\n6. FIU: close the downstream clamp; wait for OCCLUSION | Audible alarm ON\n7. Send PUMP_CMD.Command = 8 (SILENCE); start timer | Audible OFF; PUMP_ALARM Silenced = 1\n8. Wait 119 s | Audible still OFF\n9. Wait until the audible alarm returns | Audible ON at 120 s \u00b10.2 s after SILENCE",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=  13.40s  ran 10 s",
+        "t=  13.40s  FAULT injected: occlusion",
+        "t=  19.76s  ALARM OCCLUSION (HIGH) raised",
+        "t=  19.76s  waited for condition: met after 6.36 s",
+        "t=  19.80s  CAN PUMP_CMD SILENCE -> NONE, state ALARM",
+        "t= 138.80s  ran 119 s",
+        "t= 139.77s  waited for condition: met after 0.97 s"
+      ],
+      "source": "tests/timing/test_alarm_timing.py#L57",
+      "outcome": "passed",
+      "duration_s": 1.274,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/timing/test_alarm_timing.py::test_pause_reminder",
+      "tc": "TC-206-01",
+      "title": "PAUSE_REMINDER (medium) is raised after 120 s in PAUSED, and not before.",
+      "requirements": [
+        "SRS-206"
+      ],
+      "level": "timing",
+      "spec": "PAUSE_REMINDER (medium) is raised after 120 s in PAUSED, and not before.\n\nDescription:\nSRS-206: verify the reminder alarm for an infusion left paused for more than 120 s.\n\nPreconditions:\n- SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc\n- Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)\n- Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF\n\nTest data:\n- Reminder time = 120 s\n\nSteps:\n1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1\n2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)\n3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s \u00b10.1 s\n4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h\n5. Send PUMP_CMD.Command = 4 (PAUSE); start timer | State = 3 (PAUSED)\n6. Wait 119 s | No PUMP_ALARM AlarmId = 11 (PAUSE_REMINDER)\n7. Wait 2 s more | AlarmId = 11 (PAUSE_REMINDER), Priority = 2 (MEDIUM), Active = 1; State = 3 (PAUSED)\n8. Send PUMP_CMD.Command = 5 (RESUME) | PAUSE_REMINDER Active = 0; State = 2 (INFUSING)",
+      "execution_log": [
+        "t=   0.10s  bench powered, pump in IDLE",
+        "t=   0.20s  CAN PUMP_CMD PROGRAM rate=100 mL/h vtbi=500 mL confirm=0 -> NONE",
+        "t=   0.30s  CAN PUMP_CMD PRIME -> NONE, state PRIMING",
+        "t=   3.30s  waited for condition: met after 3.00 s",
+        "t=   3.40s  CAN PUMP_CMD START -> NONE, state INFUSING",
+        "t=   3.50s  CAN PUMP_CMD PAUSE -> NONE, state PAUSED",
+        "t= 122.50s  ran 119 s",
+        "t= 123.42s  ALARM PAUSE_REMINDER (MEDIUM) raised",
+        "t= 124.50s  ran 2 s",
+        "t= 124.51s  ALARM PAUSE_REMINDER (MEDIUM) cleared",
+        "t= 124.60s  CAN PUMP_CMD RESUME -> NONE, state INFUSING"
+      ],
+      "source": "tests/timing/test_alarm_timing.py#L95",
+      "outcome": "passed",
+      "duration_s": 1.0914,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_canlite_parity.py::test_same_messages_and_signals",
+      "tc": "test_same_messages_and_signals",
+      "title": "test_same_messages_and_signals",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_canlite_parity.py#L17",
+      "outcome": "passed",
+      "duration_s": 0.0003,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_canlite_parity.py::test_encode_decode_identical[PUMP_CMD]",
+      "tc": "test_encode_decode_identical[PUMP_CMD][PUMP_CMD]",
+      "title": "test_encode_decode_identical[PUMP_CMD]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_canlite_parity.py#L24",
+      "outcome": "passed",
+      "duration_s": 0.003,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_canlite_parity.py::test_encode_decode_identical[PUMP_STATUS]",
+      "tc": "test_encode_decode_identical[PUMP_STATUS][PUMP_STATUS]",
+      "title": "test_encode_decode_identical[PUMP_STATUS]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_canlite_parity.py#L24",
+      "outcome": "passed",
+      "duration_s": 0.0185,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_canlite_parity.py::test_encode_decode_identical[PUMP_ALARM]",
+      "tc": "test_encode_decode_identical[PUMP_ALARM][PUMP_ALARM]",
+      "title": "test_encode_decode_identical[PUMP_ALARM]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_canlite_parity.py#L24",
+      "outcome": "passed",
+      "duration_s": 0.0013,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_canlite_parity.py::test_virtual_bus_broadcast",
+      "tc": "test_virtual_bus_broadcast",
+      "title": "test_virtual_bus_broadcast",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_canlite_parity.py#L37",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_canlite_parity.py::test_bench_runs_on_lite_stack",
+      "tc": "test_bench_runs_on_lite_stack",
+      "title": "The whole bench works on the fallback stack (what the browser panel uses).",
+      "requirements": [],
+      "level": "unit",
+      "spec": "The whole bench works on the fallback stack (what the browser panel uses).",
+      "execution_log": [],
+      "source": "tests/unit/test_canlite_parity.py#L45",
+      "outcome": "passed",
+      "duration_s": 0.048,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_panel.py::test_manual_session_occlusion_flow",
+      "tc": "test_manual_session_occlusion_flow",
+      "title": "test_manual_session_occlusion_flow",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_panel.py#L10",
+      "outcome": "passed",
+      "duration_s": 0.4875,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_render_md.py::test_raw_html_is_shown_not_executed",
+      "tc": "test_raw_html_is_shown_not_executed",
+      "title": "test_raw_html_is_shown_not_executed",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_render_md.py#L8",
+      "outcome": "passed",
+      "duration_s": 0.0365,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_render_md.py::test_only_safe_links_survive",
+      "tc": "test_only_safe_links_survive",
+      "title": "test_only_safe_links_survive",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_render_md.py#L14",
+      "outcome": "passed",
+      "duration_s": 0.0021,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_render_md.py::test_markers_removed_and_code_rendered_once",
+      "tc": "test_markers_removed_and_code_rendered_once",
+      "title": "test_markers_removed_and_code_rendered_once",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_render_md.py#L22",
+      "outcome": "passed",
+      "duration_s": 0.0007,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_every_alarm_has_one_priority",
+      "tc": "test_every_alarm_has_one_priority",
+      "title": "test_every_alarm_has_one_priority",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L14",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_clock_rejects_non_positive_step",
+      "tc": "test_clock_rejects_non_positive_step",
+      "title": "test_clock_rejects_non_positive_step",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L19",
+      "outcome": "passed",
+      "duration_s": 0.0004,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_alarm_manager_lifecycle",
+      "tc": "test_alarm_manager_lifecycle",
+      "title": "test_alarm_manager_lifecycle",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L24",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_alarm_retriggers_after_condition_returns",
+      "tc": "test_alarm_retriggers_after_condition_returns",
+      "title": "test_alarm_retriggers_after_condition_returns",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L40",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_driver_hard_limit_and_reset",
+      "tc": "test_driver_hard_limit_and_reset",
+      "title": "test_driver_hard_limit_and_reset",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L49",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_fault_enum_dispatch_covers_all_faults",
+      "tc": "test_fault_enum_dispatch_covers_all_faults",
+      "title": "test_fault_enum_dispatch_covers_all_faults",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L60",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[nominal]",
+      "tc": "test_demo_cli_scenarios[nominal][nominal]",
+      "title": "test_demo_cli_scenarios[nominal]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 1.2318,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[occlusion]",
+      "tc": "test_demo_cli_scenarios[occlusion][occlusion]",
+      "title": "test_demo_cli_scenarios[occlusion]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 0.4423,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[air]",
+      "tc": "test_demo_cli_scenarios[air][air]",
+      "title": "test_demo_cli_scenarios[air]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 0.2631,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[stuck_sensor]",
+      "tc": "test_demo_cli_scenarios[stuck_sensor][stuck_sensor]",
+      "title": "test_demo_cli_scenarios[stuck_sensor]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 0.5486,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[motor_drift]",
+      "tc": "test_demo_cli_scenarios[motor_drift][motor_drift]",
+      "title": "test_demo_cli_scenarios[motor_drift]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 0.4078,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[watchdog]",
+      "tc": "test_demo_cli_scenarios[watchdog][watchdog]",
+      "title": "test_demo_cli_scenarios[watchdog]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 0.2597,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_scenarios[hard_limit]",
+      "tc": "test_demo_cli_scenarios[hard_limit][hard_limit]",
+      "title": "test_demo_cli_scenarios[hard_limit]",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L71",
+      "outcome": "passed",
+      "duration_s": 0.2583,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_demo_cli_unknown_scenario",
+      "tc": "test_demo_cli_unknown_scenario",
+      "title": "test_demo_cli_unknown_scenario",
+      "requirements": [],
+      "level": "unit",
+      "spec": "",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L77",
+      "outcome": "passed",
+      "duration_s": 0.0003,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/unit/test_units.py::test_watchdog_fault_reports_driver_time",
+      "tc": "test_watchdog_fault_reports_driver_time",
+      "title": "The watchdog timestamps its own trip (the hung controller's clock is stale).",
+      "requirements": [],
+      "level": "unit",
+      "spec": "The watchdog timestamps its own trip (the hung controller's clock is stale).",
+      "execution_log": [],
+      "source": "tests/unit/test_units.py#L81",
+      "outcome": "passed",
+      "duration_s": 0.0002,
+      "message": ""
+    }
+  ]
+}
