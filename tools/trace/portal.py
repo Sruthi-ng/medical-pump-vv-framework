@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import json
 import shutil
 from datetime import UTC, datetime
 from pathlib import Path
@@ -218,6 +219,33 @@ def nice_date(value: str) -> str:
     return dt.strftime("%d %b %Y, %H:%M UTC") if dt else (value or "—")
 
 
+# ----------------------------------------------------------------------------- badges
+def write_badges(kpi: dict[str, Any], out: Path) -> None:
+    """shields.io endpoint badges, so the README shows live numbers from the latest CI run."""
+    out.mkdir(parents=True, exist_ok=True)
+    cov = kpi["coverage"]
+    badges = {
+        "tests": (f"{kpi['passed']}/{kpi['tests']} passed", "brightgreen" if not kpi["failed"] else "red"),
+        "safety": (
+            f"{kpi['safety_verified']}/{kpi['safety_total']} verified",
+            "brightgreen" if kpi["safety_verified"] == kpi["safety_total"] else "red",
+        ),
+        "coverage": (f"{cov:.0f} %" if cov is not None else "n/a", "brightgreen" if (cov or 0) >= 90 else "orange"),
+        "defects": (f"{kpi['open_defects']} open", "brightgreen" if not kpi["open_defects"] else "red"),
+        "suspect": (f"{kpi['suspect']}", "brightgreen" if not kpi["suspect"] else "yellow"),
+    }
+    labels = {
+        "tests": "SIL tests",
+        "safety": "safety requirements",
+        "coverage": "coverage",
+        "defects": "defects",
+        "suspect": "suspect links",
+    }
+    for key, (message, color) in badges.items():
+        payload = {"schemaVersion": 1, "label": labels[key], "message": message, "color": color}
+        (out / f"{key}.json").write_text(json.dumps(payload), encoding="utf-8")
+
+
 # ----------------------------------------------------------------------------- render
 def render_portal(model: Model, out: Path) -> None:
     if out.exists():
@@ -288,6 +316,7 @@ def render_portal(model: Model, out: Path) -> None:
         (out / "req" / f"{rv.req.id}.html").write_text(
             tpl.render(page="requirements", root="../", rv=rv, **ctx), encoding="utf-8"
         )
+    write_badges(ctx["kpi"], out / "badges")
     shutil.copy(TEMPLATES / "style.css", out / "style.css")
     shutil.copytree(TEMPLATES / "fonts", out / "fonts")
     (out / ".nojekyll").write_text("", encoding="utf-8")

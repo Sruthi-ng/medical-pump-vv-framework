@@ -11,7 +11,7 @@
 | Customer / owner | Sruthi (V&V / Test Engineer) |
 | Builder | Claude (AI assistant), working autonomously against this Bible |
 | Bible version | 1.2 — 2026-12-15 |
-| Status | Phase 8 in progress (see §10) |
+| Status | ✅ All phases complete — living project, weekly loop active (§8) |
 
 ---
 
@@ -174,7 +174,7 @@ Each phase: **Plan → Build → Self-verify (exit criteria) → Push → Report
 Claude's GitHub API access from its workspace is limited to git push. Labels, issues and Pages content are therefore created **by workflows** (GITHUB_TOKEN), not by hand.
 
 ### Fully automated
-Writing all code/docs/tests · running and fixing tests until green · requirement validation · traceability matrix · suspect links · impact analysis comments · defect raise/close · weekly regression + summary · fault scenarios · coverage and quality gates · portal build + deploy · release V&V summary · screenshots, GIF, badges.
+Writing all code/docs/tests · running and fixing tests until green · README visuals regenerated from real output (`python -m tools.readme_assets`) · requirement validation · traceability matrix · suspect links · impact analysis comments · defect raise/close · weekly regression + summary · fault scenarios · coverage and quality gates · portal build + deploy · release V&V summary · screenshots, GIF, badges.
 
 ## 8. Weekly operating loop (after Phase 8)
 
@@ -208,7 +208,7 @@ Writing all code/docs/tests · running and fixing tests until green · requireme
 | 5 Traceability and portal | ✅ Done (1 DUT bug found in review) | 2026-12-15 |
 | 6 CI/CD and automation | ✅ Done (Pages enabled by customer, M2) | 2026-12-15 |
 | 7 Lifecycle demo | ✅ Done: v1.0.0 → CR #2 → v1.1.0 blocked, defect #3 → v1.1.1 released, #3 auto-closed | 2026-12-15 |
-| 8 Visual README | ⏳ In progress | |
+| 8 Visual README | ✅ Done | 2026-12-15 |
 
 ## 11. Change log
 

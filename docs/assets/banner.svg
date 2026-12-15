@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Medical Pump Controller — Automated V&amp;V Framework</title>
+  <desc id="d">A line-pressure waveform rises past the 300 mmHg occlusion limit, a red OCCLUSION alarm appears, and pressure relief brings it back down.</desc>
+  <style>
+    .bg { fill: #0f2230; }
+    .title { font: 600 40px 'Segoe UI', Helvetica, Arial, sans-serif; fill: #ffffff; }
+    .sub { font: 400 19px 'Segoe UI', Helvetica, Arial, sans-serif; fill: #9fb6c4; }
+    .tag { font: 500 13px 'Segoe UI', Helvetica, Arial, sans-serif; fill: #cfe0ea; }
+    .tagbox { fill: #173246; stroke: #24465e; }
+    .grid { stroke: #24465e; stroke-width: 1; }
+    .axis { font: 11px 'Consolas', 'Menlo', monospace; fill: #7f9aab; }
+    .limit { stroke: #d7263d; stroke-width: 1.5; stroke-dasharray: 7 5; }
+    .limit-l { font: 12px 'Segoe UI', Helvetica, Arial, sans-serif; fill: #ff8c99; }
+    .wave { fill: none; stroke: #4be38a; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round;
+            stroke-dasharray: 760; stroke-dashoffset: 760; animation: draw 8s ease-in-out infinite; }
+    .alarm { opacity: 0; animation: alarm 8s linear infinite; }
+    .alarm rect { fill: #d7263d; }
+    .alarm text { font: 700 14px 'Consolas', 'Menlo', monospace; fill: #fff; }
+    .alarm line { stroke: #d7263d; stroke-width: 2; }
+    .lane-f { fill: #2f7fbf; } .lane-r { fill: #9b7bea; } .lane-s { fill: #3a5466; }
+    .lane { animation: lane 8s ease-in-out infinite; }
+    .dot { fill: #4be38a; animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes draw { 0% { stroke-dashoffset: 760; } 60% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+    @keyframes alarm { 0%, 37% { opacity: 0; } 38%, 44% { opacity: 1; } 45%, 48% { opacity: .25; } 49%, 100% { opacity: 1; } }
+    @keyframes lane { 0% { clip-path: inset(0 100% 0 0); } 60%, 100% { clip-path: inset(0 0 0 0); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .wave { stroke-dashoffset: 0; animation: none; } .alarm { opacity: 1; animation: none; } .lane, .dot { animation: none; } }
+  </style>
+  <rect class="bg" width="1200" height="300" rx="18"/>
+  <circle class="dot" cx="58" cy="66" r="8"/>
+  <text class="sub" x="78" y="72">Software-in-the-loop verification bench</text>
+  <text class="title" x="48" y="128">Medical Pump Controller</text>
+  <text class="title" x="48" y="174">Automated V&amp;V Framework</text>
+  <g transform="translate(48,206)">
+    <rect class="tagbox" width="104" height="28" rx="14"/><text class="tag" x="52" y="19" text-anchor="middle">ISO 14971</text>
+    <rect class="tagbox" x="114" width="104" height="28" rx="14"/><text class="tag" x="166" y="19" text-anchor="middle">IEC 62304</text>
+    <rect class="tagbox" x="228" width="150" height="28" rx="14"/><text class="tag" x="303" y="19" text-anchor="middle">IEC 60601-2-24</text>
+    <rect class="tagbox" x="388" width="92" height="28" rx="14"/><text class="tag" x="434" y="19" text-anchor="middle">CAN · DBC</text>
+  </g>
+  <text class="sub" x="48" y="270" style="font-size:14px">modelled on, not compliant with</text>
+
+  <g transform="translate(640,40)">
+    <line class="grid" x1="40" x2="520" y1="20" y2="20"/>
+    <line class="grid" x1="40" x2="520" y1="70" y2="70"/>
+    <line class="grid" x1="40" x2="520" y1="120" y2="120"/>
+    <line class="grid" x1="40" x2="520" y1="170" y2="170"/>
+    <text class="axis" x="32" y="24" text-anchor="end">500</text>
+    <text class="axis" x="32" y="124" text-anchor="end">200</text>
+    <text class="axis" x="32" y="174" text-anchor="end">0</text>
+    <line class="limit" x1="40" x2="520" y1="87" y2="87"/>
+    <text class="limit-l" x="518" y="80" text-anchor="end">occlusion limit 300 mmHg</text>
+    <path class="wave" d="M40 160 L160 160 L300 22 C306 18 312 18 318 24 L420 152 C428 160 436 158 444 158 L520 158"/>
+    <g class="alarm">
+      <line x1="309" x2="309" y1="10" y2="170"/>
+      <rect x="315" y="10" width="112" height="24" rx="4"/>
+      <text x="324" y="27">OCCLUSION</text>
+    </g>
+    <g class="lane">
+      <rect class="lane-f" x="40" y="186" width="269" height="10"/>
+      <rect class="lane-r" x="309" y="186" width="127" height="10"/>
+      <rect class="lane-s" x="436" y="186" width="84" height="10"/>
+    </g>
+    <text class="axis" x="32" y="195" text-anchor="end">motor</text>
+  </g>
+</svg>
