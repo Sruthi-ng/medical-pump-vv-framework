@@ -20,7 +20,7 @@ class PumpConfig:
     # SRS-101 — occlusion detection
     occlusion_limit_mmhg: float = 300.0
     occlusion_filter_s: float = 1.0
-    occlusion_debounce_s: float = 3.0
+    occlusion_debounce_s: float = 1.0  # CR-001: was 3.0 s, tightened for the 3.0 s alarm limit
     # SRS-102 — pressure relief (back-off)
     backoff_target_mmhg: float = 100.0
     backoff_rate_mlh: float = 100.0

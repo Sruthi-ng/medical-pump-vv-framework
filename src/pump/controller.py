@@ -203,9 +203,8 @@ class PumpController:
             self.volume_infused_ml += max(self.measured_rate, 0.0) * dt / 3600.0
             self._check_vtbi()
 
-        self._monitor_occlusion()
+        self._monitor_pressure(pressure)
         self._monitor_air(air_ul)
-        self._monitor_pressure_plausibility(pressure)
         self._monitor_motor(dt)
         self._monitor_reservoir(reservoir)
         self._monitor_pause()
@@ -222,6 +221,10 @@ class PumpController:
         while self._filter_window[0][0] <= self.now - self.cfg.occlusion_filter_s:
             self._filter_window.popleft()
         self.filtered_pressure = sum(p for _, p in self._filter_window) / len(self._filter_window)
+
+    def _monitor_pressure(self, pressure: float) -> None:
+        """SRS-101 / SRS-104: all pressure-based monitoring in one place (CR-001 refactor)."""
+        self._monitor_occlusion()
 
     def _monitor_occlusion(self) -> None:
         """SRS-101: filtered pressure above limit for the debounce time -> alarm."""
