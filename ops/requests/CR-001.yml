@@ -1,0 +1,20 @@
+id: CR-001
+title: "[CR] SRS-101: tighten occlusion alarm time from 5.0 s to 3.0 s"
+labels: [type:change-request, team:requirements, sev:critical]
+state: open
+body: |
+  ### Affected requirement(s)
+  SRS-101 — Downstream occlusion detection
+
+  ### Proposed change
+  SRS-101: raise the OCCLUSION alarm and stop the motor within **3.0 s** (currently 5.0 s) after the
+  downstream line pressure exceeds 300 mmHg.
+
+  ### Rationale
+  Clinical feedback: at high rates, 5 s of undetected occlusion lets too much pressure (and later bolus
+  volume) build up in the line. Aligns the pump with the stricter alarm-time target of comparable devices.
+
+  ### Process
+  1. Requirements team updates SRS-101 on branch `cr/<this issue>-occlusion-3s` → impact analysis runs.
+  2. Development tightens occlusion detection; test team updates TC-101-02 and re-reviews linked tests.
+  3. Release as v1.1.0 once all safety requirements are verified.
