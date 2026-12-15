@@ -64,7 +64,7 @@ def requirement_changes() -> dict[str, list[dict[str, str]]]:
     """Per requirement: the commits that added or changed its verifiable content."""
     log = _git("log", "--reverse", "--format=%H|%h|%cI|%s", "--", "requirements/srs.yaml")
     changes: dict[str, list[dict[str, str]]] = {}
-    previous: dict[str, str] = {}
+    previous: dict[str, tuple[str, str]] = {}
     for line in log.splitlines():
         sha, short, date, subject = line.split("|", 3)
         content = _git("show", f"{sha}:requirements/srs.yaml")
@@ -74,11 +74,13 @@ def requirement_changes() -> dict[str, list[dict[str, str]]]:
             reqs = yaml.safe_load(content)["requirements"]
         except (yaml.YAMLError, KeyError, TypeError):
             continue
-        current = {r["id"]: Requirement(**r).content_hash for r in reqs}
+        current = {r["id"]: (Requirement(**r).content_hash, r.get("status", "")) for r in reqs}
         for rid, h in current.items():
             if rid not in previous:
                 kind = "baselined" if not previous else "added"
-            elif previous[rid] != h:
+            elif h[1] == "obsolete" and previous[rid][1] != "obsolete":
+                kind = "obsoleted"
+            elif previous[rid][0] != h[0]:
                 kind = "changed"
             else:
                 continue

@@ -1,0 +1,21 @@
+id: CR-002
+title: "[CR] Merge SRS-006 (volume tracking) into SRS-005 and make SRS-006 obsolete"
+labels: [type:change-request, team:requirements, sev:minor]
+state: open
+body: |
+  ### Affected requirement(s)
+  SRS-005 — Flow rate accuracy
+  SRS-006 — Volume infused tracking
+
+  ### Proposed change
+  - Extend **SRS-005** to cover both delivered flow accuracy and the accuracy of the reported volume infused.
+  - Make **SRS-006** obsolete (not deleted: it stays in the module for traceability).
+  - Relink test case TC-006-01 from SRS-006 to SRS-005.
+
+  ### Rationale
+  Both requirements describe delivery accuracy of the same function and are always verified together.
+  One requirement per function simplifies reviews and the traceability matrix.
+
+  ### Approval
+  Deleting or obsoleting a requirement needs approval by the change control board:
+  add the label **`approved`** to this issue. CI blocks the change until then.
