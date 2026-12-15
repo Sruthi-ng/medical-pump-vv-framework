@@ -1,0 +1,41 @@
+{% extends "module.html.j2" %}
+{% block title %}{{ folder.title }}{% endblock %}
+{% block content %}
+<p class="meta"><a href="index.html">Module</a> / {{ folder.title }}</p>
+<h1>{{ folder.title }}</h1>
+<p class="lede">{{ folder.lede }}</p>
+<div class="filters" role="search"><input id="q" type="search" placeholder="Filter by ID or text" aria-label="Filter objects"></div>
+<section class="sheet grid-wrap">
+<table class="grid" id="grid">
+{% if folder.kind == 'sys' %}
+<thead><tr><th>ID</th><th>Object text</th><th>Status</th><th>Verification</th><th>Child links (software requirements)</th></tr></thead><tbody>
+{% for sv in folder.objects %}<tr data-text="{{ (sv.sys.id ~ ' ' ~ sv.sys.title ~ ' ' ~ sv.sys.text) | lower }}">
+<td><a class="id" href="{{ sv.sys.id }}.html">{{ sv.sys.id }}</a></td><td><strong>{{ sv.sys.title }}</strong><br>{{ sv.sys.text }}</td><td>{{ sv.sys.status }}</td>
+<td><span class="chip {{ sv.verdict }}">{{ sv.verdict }}</span></td>
+<td>{% for c in sv.children %}{{ chip(c.req.id, c.req.id ~ '.html', c.verdict) }}{% endfor %}</td></tr>{% endfor %}
+{% elif folder.kind == 'srs' %}
+<thead><tr><th>ID</th><th>Object text</th><th>Type</th><th>Review</th><th>Verification</th><th>Parent links</th><th>Child links (test cases)</th></tr></thead><tbody>
+{% for rv in folder.objects %}<tr data-text="{{ (rv.req.id ~ ' ' ~ rv.req.title ~ ' ' ~ rv.req.text) | lower }}">
+<td><a class="id" href="{{ rv.req.id }}.html">{{ rv.req.id }}</a></td><td><strong>{{ rv.req.title }}</strong><br>{{ rv.req.text }}</td>
+<td><span class="chip {{ rv.req.type }}">{{ rv.req.type }}</span></td><td class="{{ 'warn-text' if rv.suspect }}">{{ rv.review }}</td>
+<td><span class="chip {{ rv.verdict }}">{{ rv.verdict }}</span></td>
+<td>{% set sv = sysmap[rv.req.parent] %}{{ chip(sv.sys.id, sv.sys.id ~ '.html', sv.verdict) }}{% for h in rv.hazards %}{{ chip(h.id, h.id ~ '.html', m.hazard_verdict(h)) }}{% endfor %}</td>
+<td>{% for b in req_tcs[rv.req.id] %}{{ chip(b, b ~ '.html', tc_status(b)) }}{% else %}<span class="chip failed">no test</span>{% endfor %}</td></tr>{% endfor %}
+{% elif folder.kind == 'risk' %}
+<thead><tr><th>ID</th><th>Hazard</th><th>Initial</th><th>Residual</th><th>Verification</th><th>Child links (risk controls)</th></tr></thead><tbody>
+{% for h in folder.objects %}<tr data-text="{{ (h.id ~ ' ' ~ h.title ~ ' ' ~ h.hazardous_situation) | lower }}">
+<td><a class="id" href="{{ h.id }}.html">{{ h.id }}</a></td><td><strong>{{ h.title }}</strong><br>{{ h.hazardous_situation }}</td>
+<td><span class="chip {{ h.initial_risk }}-risk">{{ h.initial_risk | lower }}</span></td><td><span class="chip {{ h.residual_risk }}-risk">{{ h.residual_risk | lower }}</span></td>
+<td><span class="chip {{ m.hazard_verdict(h) }}">{{ m.hazard_verdict(h) }}</span></td>
+<td>{% for c in h.controls %}{% set rv = m.req(c) %}{{ chip(c, c ~ '.html', rv.verdict) }}{% endfor %}</td></tr>{% endfor %}
+{% else %}
+<thead><tr><th>ID</th><th>Test case</th><th>Level</th><th>Automated</th><th>Parent links (requirements)</th><th>Latest result</th></tr></thead><tbody>
+{% for b in folder.objects %}{% set g = tc_groups[b] %}<tr data-text="{{ (b ~ ' ' ~ g[0].title) | lower }}">
+<td><a class="id" href="{{ b }}.html">{{ b }}</a>{% if g | length > 1 %}<br><span class="meta">{{ g | length }} variants</span>{% endif %}</td><td>{{ g[0].title }}</td>
+<td>{{ g[0].level | replace('_', ' ') }}</td><td>yes</td>
+<td>{% for r in tc_reqs(b) %}{{ chip(r, r ~ '.html', m.req(r).verdict) }}{% endfor %}</td>
+<td><span class="chip {{ tc_status(b) }}">{{ tc_status(b) }}</span></td></tr>{% endfor %}
+{% endif %}
+</tbody></table></section>
+{% endblock %}
+{% block script %}<script>const q=document.getElementById('q'),rows=[...document.querySelectorAll('#grid tbody tr')];q.addEventListener('input',()=>{const s=q.value.toLowerCase();rows.forEach(r=>r.hidden=s&&!r.dataset.text.includes(s));});</script>{% endblock %}

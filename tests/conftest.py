@@ -7,6 +7,7 @@ file (``build/results.json``) feeds the traceability engine and the V&V portal.
 
 from __future__ import annotations
 
+import inspect
 import json
 import os
 import time
@@ -36,6 +37,25 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
     ]
     if missing:
         raise pytest.UsageError("tests without @pytest.mark.req: " + ", ".join(missing))
+    unspecified = sorted(
+        {
+            i.nodeid.split("[")[0]
+            for i in items
+            if "/unit/" not in i.nodeid.replace("\\", "/")
+            and not all(k in (getattr(i, "obj", None).__doc__ or "") for k in ("Preconditions:", "Steps:"))
+        }
+    )
+    if unspecified:
+        raise pytest.UsageError("tests without a specification (Preconditions/Steps): " + ", ".join(unspecified))
+
+
+def source_ref(item: pytest.Item) -> str:
+    line = item.reportinfo()[1]
+    return f"{item.nodeid.split('::')[0]}#L{(line or 0) + 1}"
+
+
+def pytest_runtest_setup(item: pytest.Item) -> None:
+    SilAdapter.instances.clear()
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -45,7 +65,8 @@ def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]) ->
     if report.when == "call" or (report.when == "setup" and report.outcome != "passed"):
         req = item.get_closest_marker("req")
         tc = item.get_closest_marker("tc")
-        doc = (getattr(item, "obj", None).__doc__ or "").strip().splitlines()  # type: ignore[union-attr]
+        docstring = inspect.cleandoc(getattr(item, "obj", None).__doc__ or "")  # type: ignore[union-attr]
+        doc = docstring.splitlines()
         param = item.nodeid.split("[", 1)[1].rstrip("]") if "[" in item.nodeid else ""
         parts = Path(str(item.fspath)).parts
         RESULTS.append(
@@ -55,6 +76,9 @@ def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]) ->
                 "title": doc[0] if doc else item.name,
                 "requirements": list(req.args) if req else [],
                 "level": parts[parts.index("tests") + 1] if "tests" in parts else "other",
+                "spec": docstring,
+                "execution_log": [line for a in SilAdapter.instances for line in a.log],
+                "source": source_ref(item),
                 "outcome": report.outcome,
                 "duration_s": round(report.duration, 4),
                 "message": str(report.longrepr.reprcrash.message)  # type: ignore[union-attr]

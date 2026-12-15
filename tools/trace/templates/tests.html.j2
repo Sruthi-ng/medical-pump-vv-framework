@@ -6,7 +6,7 @@
 <section class="sheet" style="overflow-x:auto">
 <table><thead><tr><th>Test case</th><th>Requirements</th><th>Level</th>{% for c in m.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
 {% for t in m.tests %}
-<tr><td><span class="id">{{ t.tc }}</span><br><span class="meta">{{ t.title }}</span></td>
+<tr><td>{% if t.level != "unit" %}<a class="id" href="req/{{ t.base }}.html">{{ t.tc }}</a>{% else %}<span class="id">{{ t.tc }}</span>{% endif %}<br><span class="meta">{{ t.title }}</span></td>
 <td>{% for rv in m.requirements if t in rv.tests %}<a class="id" href="req/{{ rv.req.id }}.html">{{ rv.req.id }}</a> {% endfor %}</td>
 <td>{{ t.level | replace('_', ' ') }}</td>
 {% for c in m.columns %}{% set o = t.history.get(c, 'none') %}<td><span class="dot {{ o }}" title="{{ c }}: {{ o }}"></span></td>{% endfor %}</tr>

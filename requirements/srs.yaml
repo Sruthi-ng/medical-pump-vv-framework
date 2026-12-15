@@ -4,6 +4,7 @@
 #
 # Fields
 #   id            unique ID (SRS-0xx functional · SRS-1xx safety · SRS-2xx alarms)
+#   parent        system requirement this refines (requirements/sys.yaml)
 #   type          functional | safety | alarm
 #   hazards       hazard IDs this requirement controls (mandatory for safety requirements)
 #   priority      must | should
@@ -19,6 +20,7 @@ meta:
 requirements:
   # ---------------------------------------------------------------- functional
   - id: SRS-001
+    parent: SYS-01
     title: Programmable flow rate range
     text: The pump shall accept a programmed flow rate from 1.0 to 500.0 mL/h in steps of 0.1 mL/h.
     type: functional
@@ -28,6 +30,7 @@ requirements:
     status: approved
 
   - id: SRS-002
+    parent: SYS-01
     title: Programmable volume to be infused
     text: The pump shall accept a volume to be infused (VTBI) from 1 to 1000 mL.
     type: functional
@@ -37,6 +40,7 @@ requirements:
     status: approved
 
   - id: SRS-003
+    parent: SYS-02
     title: Rejection of out-of-range programming
     text: The pump shall reject a rate or VTBI outside the specified ranges, report the rejection reason, and remain in its current state.
     type: functional
@@ -47,6 +51,7 @@ requirements:
     status: approved
 
   - id: SRS-004
+    parent: SYS-02
     title: Soft limit confirmation
     text: The pump shall not start an infusion programmed above 300.0 mL/h unless the user has explicitly confirmed the rate.
     type: functional
@@ -57,6 +62,7 @@ requirements:
     status: approved
 
   - id: SRS-005
+    parent: SYS-01
     title: Flow rate accuracy
     text: In steady state (from 10 s after start), the delivered flow rate shall be within ±5 % of the programmed rate.
     type: functional
@@ -66,6 +72,7 @@ requirements:
     status: approved
 
   - id: SRS-006
+    parent: SYS-01
     title: Volume infused tracking
     text: The volume infused reported by the pump shall be within ±2 % (or ±0.1 mL, whichever is larger) of the volume actually delivered.
     type: functional
@@ -75,6 +82,7 @@ requirements:
     status: approved
 
   - id: SRS-007
+    parent: SYS-02
     title: Operating state machine
     text: The pump shall implement the states IDLE, PRIMING, INFUSING, PAUSED, ALARM and COMPLETE, and shall reject commands that are not valid in the current state.
     type: functional
@@ -84,6 +92,7 @@ requirements:
     status: approved
 
   - id: SRS-008
+    parent: SYS-02
     title: Priming before first infusion
     text: The pump shall not start an infusion until the line has been primed.
     type: functional
@@ -93,6 +102,7 @@ requirements:
     status: approved
 
   - id: SRS-009
+    parent: SYS-01
     title: Stop at volume to be infused
     text: When the volume infused reaches the VTBI, the pump shall stop the motor, enter COMPLETE and raise a low-priority INFUSION_COMPLETE alarm.
     type: functional
@@ -103,6 +113,7 @@ requirements:
     status: approved
 
   - id: SRS-010
+    parent: SYS-06
     title: CAN status broadcast
     text: The pump shall broadcast a PUMP_STATUS CAN frame every 100 ms (±10 ms) containing state, measured rate, volume infused and line pressure.
     type: functional
@@ -112,6 +123,7 @@ requirements:
     status: approved
 
   - id: SRS-011
+    parent: SYS-06
     title: CAN command interface
     text: The pump shall accept PROGRAM, PRIME, START, PAUSE, RESUME, STOP and ACKNOWLEDGE commands received in the PUMP_CMD CAN frame.
     type: functional
@@ -122,6 +134,7 @@ requirements:
 
   # -------------------------------------------------------------------- safety
   - id: SRS-101
+    parent: SYS-03
     title: Downstream occlusion detection
     text: The pump shall raise a high-priority OCCLUSION alarm and stop the motor within 3.0 s after the downstream line pressure exceeds 300 mmHg.
     type: safety
@@ -132,6 +145,7 @@ requirements:
     status: approved
 
   - id: SRS-102
+    parent: SYS-03
     title: Pressure relief after occlusion
     text: After an OCCLUSION alarm, the pump shall run the motor in reverse until line pressure is below 100 mmHg, so that the bolus released when the occlusion is cleared is at most 0.05 mL.
     type: safety
@@ -142,6 +156,7 @@ requirements:
     status: approved
 
   - id: SRS-103
+    parent: SYS-03
     title: Air-in-line detection
     text: The pump shall raise a high-priority AIR_IN_LINE alarm and stop the motor within 1.0 s of detecting an air bubble of 50 µL or larger. Bubbles below 50 µL shall not raise an alarm.
     type: safety
@@ -152,6 +167,7 @@ requirements:
     status: approved
 
   - id: SRS-104
+    parent: SYS-03
     title: Pressure sensor plausibility check
     text: While the motor is running, if the pressure reading varies by less than 0.2 mmHg over 10 s, the pump shall raise a high-priority PRESSURE_SENSOR_FAULT alarm and stop the motor.
     type: safety
@@ -162,6 +178,7 @@ requirements:
     status: approved
 
   - id: SRS-105
+    parent: SYS-03
     title: Motor rate monitoring
     text: If the measured motor rate deviates by more than 10 % from the commanded rate for more than 5.0 s, the pump shall raise a high-priority MOTOR_FAULT alarm and stop the motor.
     type: safety
@@ -172,6 +189,7 @@ requirements:
     status: approved
 
   - id: SRS-106
+    parent: SYS-04
     title: Independent hard rate limit
     text: The motor driver shall independently refuse any rate command above 500.0 mL/h, keep the motor stopped and raise a high-priority MOTOR_FAULT alarm, regardless of the command source.
     type: safety
@@ -182,6 +200,7 @@ requirements:
     status: approved
 
   - id: SRS-107
+    parent: SYS-03
     title: Reservoir level monitoring
     text: The pump shall raise a medium-priority RESERVOIR_LOW alarm when less than 10 mL remains, and a high-priority RESERVOIR_EMPTY alarm with motor stop when less than 1 mL remains.
     type: safety
@@ -192,6 +211,7 @@ requirements:
     status: approved
 
   - id: SRS-108
+    parent: SYS-04
     title: Controller watchdog
     text: If the controller does not service the motor driver watchdog for 500 ms, the motor driver shall stop the motor and raise a high-priority WATCHDOG alarm.
     type: safety
@@ -203,6 +223,7 @@ requirements:
 
   # -------------------------------------------------------------------- alarms
   - id: SRS-201
+    parent: SYS-05
     title: Alarm priorities
     text: Every alarm shall have exactly one priority (high, medium or low), and the pump shall always indicate the highest-priority active alarm.
     type: alarm
@@ -213,6 +234,7 @@ requirements:
     status: approved
 
   - id: SRS-202
+    parent: SYS-05
     title: Alarm silence and re-escalation
     text: The user may silence the audible signal of active alarms for at most 120 s. If an alarm condition is still active after 120 s, the audible signal shall resume.
     type: alarm
@@ -223,6 +245,7 @@ requirements:
     status: approved
 
   - id: SRS-203
+    parent: SYS-05
     title: Latching high-priority alarms
     text: A high-priority alarm shall remain active until its condition has cleared and the user has acknowledged it.
     type: alarm
@@ -233,6 +256,7 @@ requirements:
     status: approved
 
   - id: SRS-204
+    parent: SYS-06
     title: CAN alarm frame
     text: The pump shall send a PUMP_ALARM CAN frame within 100 ms of any alarm being raised or cleared.
     type: alarm
@@ -242,6 +266,7 @@ requirements:
     status: approved
 
   - id: SRS-205
+    parent: SYS-06
     title: Remote alarm notification
     text: The pump shall publish every high-priority alarm to the remote notification service (AWS SNS topic) with alarm ID, priority, device ID and timestamp.
     type: alarm
@@ -252,6 +277,7 @@ requirements:
     status: approved
 
   - id: SRS-206
+    parent: SYS-05
     title: Paused infusion reminder
     text: If the pump stays in PAUSED for more than 120 s, it shall raise a medium-priority PAUSE_REMINDER alarm.
     type: alarm

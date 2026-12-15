@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REQ_DIR = ROOT / "requirements"
 SRS_FILE = REQ_DIR / "srs.yaml"
 HAZ_FILE = REQ_DIR / "hazards.yaml"
+SYS_FILE = REQ_DIR / "sys.yaml"
 BASELINE_FILE = REQ_DIR / "verification_baseline.yaml"
 
 
@@ -36,6 +37,7 @@ class Requirement:
     owner: str
     status: str
     hazards: list[str] = field(default_factory=list)
+    parent: str = ""
 
     @property
     def is_safety(self) -> bool:
@@ -78,6 +80,18 @@ def _load(path: Path) -> dict[str, Any]:
 
 def load_requirements(path: Path = SRS_FILE) -> list[Requirement]:
     return [Requirement(**r) for r in _load(path)["requirements"]]
+
+
+@dataclass
+class SystemRequirement:
+    id: str
+    title: str
+    text: str
+    status: str
+
+
+def load_system_requirements(path: Path = SYS_FILE) -> list[SystemRequirement]:
+    return [SystemRequirement(**r) for r in _load(path)["requirements"]]
 
 
 def load_hazards(path: Path = HAZ_FILE) -> list[Hazard]:

@@ -50,3 +50,4 @@ def test_manual_session_occlusion_flow() -> None:
     assert log["entries"][-1]["text"] == "bench power OFF"
     s.power(True)
     assert json.loads(s.step(0.2))["t"] > log["session_time_s"]
+    s.power(False)

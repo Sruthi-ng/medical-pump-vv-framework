@@ -1,0 +1,41 @@
+{% extends "module.html.j2" %}
+{% block title %}{{ base }}{% endblock %}
+{% block content %}
+{% set t = group[0] %}{% set repo = 'https://github.com/Sruthi-ng/medical-pump-vv-framework' %}
+<p class="meta"><a href="index.html">Module</a> / <a href="folder-tests.html">Test specification</a> / <a href="folder-tests-{{ t.level }}.html">{{ t.level | replace('_', ' ') | capitalize }}</a> / {{ base }}</p>
+<div class="req-head"><h1 class="id">{{ base }}</h1><span class="chip info">test case</span><span class="chip {{ tc_status(base) }}">{{ tc_status(base) }}</span></div>
+<h2 style="margin-top:4px">{{ t.spec.title or t.title }}</h2>
+<table class="attrs"><tbody>
+<tr><th>Test level</th><td>{{ t.level | replace('_', ' ') }}</td><th>Execution</th><td>Automated (pytest on the SIL bench via the adapter)</td></tr>
+<tr><th>Variants</th><td>{{ group | length }}{% if group | length > 1 %} ({{ group | map(attribute='param') | join(', ') }}){% endif %}</td><th>Script</th><td><a href="{{ repo }}/blob/main/{{ t.source | replace('#L', '#L') }}"><code>{{ t.source.split('#')[0] }}</code></a></td></tr>
+</tbody></table>
+<div class="links">
+  <div><h3>Parent links <span class="meta">(verifies)</span></h3>{% for r in tc_reqs(base) %}{% set rv = m.req(r) %}{{ chip(r ~ ' ' ~ rv.req.title, r ~ '.html', rv.verdict) }}{% endfor %}</div>
+  <div><h3>Actions</h3><p class="actions" style="margin:0"><a class="action" href="{{ repo }}/issues/new?template=defect.yml&title={{ ('[Defect] ' ~ base ~ ': ') | urlencode }}&version=v{{ version }}">Report a defect</a></p></div>
+</div>
+
+<h2>Preconditions</h2>
+<section class="sheet"><ul style="margin:0;padding-left:20px">{% for p in t.spec.preconditions %}<li>{{ p }}</li>{% endfor %}</ul></section>
+
+<h2>Test steps</h2>
+<section class="sheet"><table><thead><tr><th style="width:40px">#</th><th>Action</th><th>Expected result</th><th style="width:110px">Actual</th></tr></thead><tbody>
+{% for action, expected in t.spec.steps %}<tr><td>{{ loop.index }}</td><td>{{ action }}</td><td>{{ expected }}</td>
+<td>{% if tc_status(base) == 'verified' %}<span class="chip verified">as expected</span>{% elif tc_status(base) == 'failed' %}<span class="chip failed">see log</span>{% else %}<span class="chip untested">not run</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+<p class="meta">Requirement under test: {% for r in tc_reqs(base) %}<a href="{{ r }}.html">{{ r }}</a> "{{ m.req(r).req.text }}" {% endfor %}</p></section>
+
+<h2>Actual result (latest run)</h2>
+{% for v in group %}
+<section class="sheet" style="margin-bottom:14px">
+  <div class="req-head"><strong class="id">{{ v.tc }}</strong><span class="chip {{ v.status }}">{{ v.latest }}</span>{% if latest %}<span class="meta">{{ latest.ref }} @ {{ latest.commit }}, {{ latest.timestamp | nice_date }}</span>{% endif %}</div>
+  {% if v.message %}<p class="callout warn" style="margin:8px 0">Failure: <code>{{ v.message }}</code></p>{% endif %}
+  <details{% if loop.first %} open{% endif %}><summary>Execution log, recorded automatically by the bench adapter ({{ v.execution_log | length }} entries)</summary>
+  <div class="can" style="margin-top:8px;white-space:pre;overflow-x:auto">{% for line in v.execution_log %}<div class="{{ 'alarm' if 'ALARM' in line or 'FAULT' in line }}">{{ line }}</div>{% else %}No log recorded for this run.{% endfor %}</div></details>
+</section>
+{% endfor %}
+
+<h2>Result history per version</h2>
+<section class="sheet"><table><thead><tr><th>Variant</th>{% for c in m.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
+{% for v in group %}<tr><td class="id">{{ v.tc }}</td>{% for c in m.columns %}{% set o = v.history.get(c, 'none') %}<td><span class="dot {{ o }}" title="{{ c }}: {{ o }}"></span></td>{% endfor %}</tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

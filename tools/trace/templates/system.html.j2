@@ -1,0 +1,16 @@
+{% extends "module.html.j2" %}
+{% block title %}{{ sv.sys.id }}{% endblock %}
+{% block content %}
+<p class="meta"><a href="index.html">Module</a> / <a href="folder-sys.html">System requirements</a> / {{ sv.sys.id }}</p>
+<div class="req-head"><h1 class="id">{{ sv.sys.id }}</h1><span class="chip info">system requirement</span><span class="chip {{ sv.verdict }}">{{ sv.verdict }}</span></div>
+<h2 style="margin-top:4px">{{ sv.sys.title }}</h2>
+<p class="req-text">{{ sv.sys.text }}</p>
+<table class="attrs"><tbody>
+<tr><th>Object type</th><td>System requirement</td><th>Verification status</th><td><span class="chip {{ sv.verdict }}">{{ sv.verdict }}</span> (rolled up from children)</td></tr>
+<tr><th>Status</th><td>{{ sv.sys.status }}</td><th>Children</th><td>{{ sv.children | length }} software requirements</td></tr>
+</tbody></table>
+<div class="links">
+  <div><h3>Parent links <span class="meta">(traces up)</span></h3><p class="meta">Top level: stakeholder needs are out of scope for this demo.</p></div>
+  <div><h3>Child links <span class="meta">(refined by)</span></h3>{% for c in sv.children %}{{ chip(c.req.id ~ ' ' ~ c.req.title, c.req.id ~ '.html', c.verdict) }}{% endfor %}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+# System requirements (parent level of the SRS) — V-model: system -> software -> test.
+# Owner: requirements team. Each software requirement in srs.yaml names its parent here.
+
+meta:
+  document: SYS-PUMP
+  title: System requirements — simulated volumetric infusion pump
+
+requirements:
+  - id: SYS-01
+    title: Accurate programmed infusion
+    text: The pump system shall deliver a user-programmed flow rate and volume accurately and stop when the programmed volume has been delivered.
+    status: approved
+  - id: SYS-02
+    title: Safe operation and programming
+    text: The pump system shall guide the user through a defined operating sequence and reject programming or commands that are invalid or unsafe.
+    status: approved
+  - id: SYS-03
+    title: Detection of hazardous conditions
+    text: The pump system shall detect occlusion, air in line, sensor and motor failures and an empty reservoir, and bring delivery to a safe state.
+    status: approved
+  - id: SYS-04
+    title: Independent protection
+    text: The pump system shall keep the patient safe even if the main controller fails or receives a corrupted command.
+    status: approved
+  - id: SYS-05
+    title: Alarm system
+    text: The pump system shall provide prioritised, persistent and noticeable alarms in line with IEC 60601-1-8 principles.
+    status: approved
+  - id: SYS-06
+    title: Connectivity
+    text: The pump system shall exchange commands and status over CAN and forward high-priority alarms to remote monitoring.
+    status: approved

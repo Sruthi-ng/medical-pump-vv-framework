@@ -14,7 +14,16 @@ from typing import Any
 
 import yaml
 
-from tools.reqlib import ROOT, Hazard, Requirement, load_baseline, load_hazards, load_requirements
+from tools.reqlib import (
+    ROOT,
+    Hazard,
+    Requirement,
+    SystemRequirement,
+    load_baseline,
+    load_hazards,
+    load_requirements,
+    load_system_requirements,
+)
 
 REQ_RE = re.compile(r"SRS-\d{3}")
 SEMVER_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
@@ -96,6 +105,25 @@ def release_tags() -> list[dict[str, str]]:
 
 
 # --------------------------------------------------------------------------- model
+def parse_spec(doc: str) -> dict[str, Any]:
+    """Docstring test specification -> title, preconditions, steps [(action, expected)]."""
+    title, pre, steps, section = "", [], [], ""
+    for raw in doc.splitlines():
+        line = raw.strip()
+        if not title and line:
+            title = line
+        elif line == "Preconditions:":
+            section = "pre"
+        elif line == "Steps:":
+            section = "steps"
+        elif section == "pre" and line.startswith("- "):
+            pre.append(line[2:])
+        elif section == "steps" and line[:1].isdigit() and ". " in line:
+            action, _, expected = line.split(". ", 1)[1].partition(" | ")
+            steps.append((action.strip(), expected.strip()))
+    return {"title": title, "preconditions": pre, "steps": steps}
+
+
 @dataclass
 class TestView:
     tc: str
@@ -105,6 +133,26 @@ class TestView:
     history: dict[str, str] = field(default_factory=dict)  # column -> outcome
     latest: str = "not run"
     message: str = ""
+    spec: dict[str, Any] = field(default_factory=dict)
+    execution_log: list[str] = field(default_factory=list)
+    source: str = ""
+    requirements: list[str] = field(default_factory=list)
+
+    @property
+    def base(self) -> str:
+        return self.tc.split("[", 1)[0]
+
+    @property
+    def param(self) -> str:
+        return self.tc.split("[", 1)[1].rstrip("]") if "[" in self.tc else ""
+
+    @property
+    def slug(self) -> str:
+        return re.sub(r"[^A-Za-z0-9._-]", "_", self.tc)
+
+    @property
+    def status(self) -> str:
+        return {"passed": "verified", "failed": "failed"}.get(self.latest, "untested")
 
 
 @dataclass
@@ -129,6 +177,12 @@ class RequirementView:
         return "untested"
 
     @property
+    def review(self) -> str:
+        return (
+            "Review pending (changed)" if self.suspect else ("Reviewed" if self.req.status == "approved" else "Draft")
+        )
+
+    @property
     def open_issues(self) -> list[dict[str, Any]]:
         return [i for i in self.issues if i.get("state") == "open"]
 
@@ -143,6 +197,25 @@ def column_of(run: dict[str, Any]) -> str:
     return ref if SEMVER_RE.match(ref) else "latest"
 
 
+def aggregate(statuses: list[str]) -> str:
+    if not statuses:
+        return "untested"
+    for s in ("failed", "suspect", "untested"):
+        if s in statuses:
+            return s
+    return "verified"
+
+
+@dataclass
+class SystemView:
+    sys: SystemRequirement
+    children: list[RequirementView]
+
+    @property
+    def verdict(self) -> str:
+        return aggregate([c.verdict for c in self.children])
+
+
 @dataclass
 class Model:
     requirements: list[RequirementView]
@@ -153,6 +226,13 @@ class Model:
     tests: list[TestView]
     coverage: float | None
     tags: list[dict[str, str]]
+    systems: list[SystemView] = field(default_factory=list)
+
+    def hazard_verdict(self, hazard: Hazard) -> str:
+        return aggregate([self.req(c).verdict for c in hazard.controls])
+
+    def test(self, slug: str) -> TestView:
+        return next(t for t in self.tests if t.slug == slug)
 
     @property
     def latest_run(self) -> dict[str, Any] | None:
@@ -197,6 +277,10 @@ def build(
         for res in runs[-1]["results"]:
             tv = tests[res["tc"]]
             tv.latest, tv.message, tv.title = res["outcome"], res.get("message", ""), res["title"]
+            tv.spec = parse_spec(res.get("spec", "")) if res.get("spec") else {}
+            tv.execution_log = res.get("execution_log", [])
+            tv.source = res.get("source", "")
+            tv.requirements = list(res["requirements"])
             latest_ids.add(res["tc"])
 
     hazard_by_id = {h.id: h for h in hazards}
@@ -221,4 +305,7 @@ def build(
     if coverage_file and coverage_file.exists():
         coverage = json.loads(coverage_file.read_text())["totals"]["percent_covered"]
 
-    return Model(views, hazards, runs, columns, issues, sorted(tests.values(), key=lambda t: t.tc), coverage, tags)
+    systems = [SystemView(sr, [v for v in views if v.req.parent == sr.id]) for sr in load_system_requirements()]
+    return Model(
+        views, hazards, runs, columns, issues, sorted(tests.values(), key=lambda t: t.tc), coverage, tags, systems
+    )

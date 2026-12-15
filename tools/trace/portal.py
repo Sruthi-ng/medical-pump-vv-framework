@@ -14,7 +14,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from pump import __version__
 from tools.reqlib import risk_level
 from tools.trace.bench_data import SCENARIOS, Trace, run_scenario
-from tools.trace.model import Model
+from tools.trace.model import Model, aggregate
 
 TEMPLATES = Path(__file__).parent / "templates"
 STATE_NAMES = ["IDLE", "PRIMING", "INFUSING", "PAUSED", "ALARM", "COMPLETE"]
@@ -256,6 +256,126 @@ def copy_pump_sources(out: Path) -> None:
     (out / "manifest.json").write_text(json.dumps(files), encoding="utf-8")
 
 
+# ----------------------------------------------------------------------------- requirements module
+LEVEL_ORDER = ["functional", "boundary", "negative", "fault_injection", "timing", "interface"]
+
+
+def render_module(env: Environment, model: Model, out: Path, ctx: dict[str, Any]) -> None:
+    """DOORS-like module: folder tree, folder grids and object pages for SYS, SRS, HAZ and TC."""
+    groups: dict[str, list[Any]] = {}
+    for t in model.tests:
+        if t.level != "unit":
+            groups.setdefault(t.base, []).append(t)
+    req_tcs = {rv.req.id: sorted({t.base for t in rv.tests if t.base in groups}) for rv in model.requirements}
+
+    def tc_status(base: str) -> str:
+        return aggregate([t.status for t in groups[base]])
+
+    def tc_reqs(base: str) -> list[str]:
+        return sorted({r for t in groups[base] for r in t.requirements})
+
+    levels = [lv for lv in LEVEL_ORDER if any(g[0].level == lv for g in groups.values())]
+    by_type = {k: [rv for rv in model.requirements if rv.req.type == k] for k in ("functional", "safety", "alarm")}
+    folders: dict[str, dict[str, Any]] = {
+        "sys": {
+            "title": "System requirements",
+            "kind": "sys",
+            "objects": model.systems,
+            "lede": "Top-level system requirements. Each is refined by software requirements; its status rolls up from them.",
+        },
+        "srs": {
+            "title": "Software requirements",
+            "kind": "srs",
+            "objects": model.requirements,
+            "lede": "All software requirements with their parent and child links.",
+        },
+        "risk": {
+            "title": "Risk analysis (hazards)",
+            "kind": "risk",
+            "objects": model.hazards,
+            "lede": "Hazards (ISO 14971 style) and the safety requirements that control them.",
+        },
+        "tests": {
+            "title": "Test specification",
+            "kind": "tests",
+            "objects": sorted(groups),
+            "lede": "All system-level test cases. Open one for preconditions, steps, expected and actual results.",
+        },
+    }
+    for k, items in by_type.items():
+        label = {"functional": "Functional", "safety": "Safety", "alarm": "Alarms"}[k]
+        folders[k] = {
+            "title": f"{label} requirements",
+            "label": label,
+            "kind": "srs",
+            "objects": items,
+            "lede": f"Software requirements of type {k}.",
+        }
+    for lv in levels:
+        folders[f"tests-{lv}"] = {
+            "title": f"Test specification: {lv.replace('_', ' ')}",
+            "kind": "tests",
+            "objects": sorted(b for b, g in groups.items() if g[0].level == lv),
+            "lede": f"{lv.replace('_', ' ').capitalize()} test cases.",
+        }
+    for f in folders.values():
+        kind = f["kind"]
+        if kind == "sys":
+            statuses = [sv.verdict for sv in f["objects"]]
+        elif kind == "srs":
+            statuses = [rv.verdict for rv in f["objects"]]
+        elif kind == "risk":
+            statuses = [model.hazard_verdict(h) for h in f["objects"]]
+        else:
+            statuses = [tc_status(b) for b in f["objects"]]
+        f["status"], f["count"] = aggregate(statuses), len(f["objects"])
+        f.setdefault("label", f["title"])
+    checks = {
+        "orphans": sum(not rv.req.parent for rv in model.requirements),
+        "untested": sum(not req_tcs[rv.req.id] for rv in model.requirements),
+        "failed": sum(rv.verdict == "failed" for rv in model.requirements),
+        "suspect": sum(rv.suspect for rv in model.requirements),
+        "hazards": sum(model.hazard_verdict(h) != "verified" for h in model.hazards),
+    }
+    mctx = {
+        **ctx,
+        "page": "requirements",
+        "root": "../",
+        "folders": folders,
+        "levels": levels,
+        "checks": checks,
+        "overall": aggregate([f["status"] for f in folders.values()]),
+        "tc_groups": groups,
+        "req_tcs": req_tcs,
+        "tc_status": tc_status,
+        "tc_reqs": tc_reqs,
+        "sysmap": {sv.sys.id: sv for sv in model.systems},
+    }
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(
+        env.get_template("module_index.html.j2").render(current="all", **mctx), encoding="utf-8"
+    )
+    folder_tpl = env.get_template("folder.html.j2")
+    for key, f in folders.items():
+        (out / f"folder-{key}.html").write_text(folder_tpl.render(current=key, folder=f, **mctx), encoding="utf-8")
+    pages = [
+        (env.get_template("system.html.j2"), [(sv.sys.id, "sys", {"sv": sv}) for sv in model.systems]),
+        (env.get_template("requirement.html.j2"), [(rv.req.id, rv.req.type, {"rv": rv}) for rv in model.requirements]),
+        (env.get_template("hazard.html.j2"), [(h.id, "risk", {"h": h}) for h in model.hazards]),
+        (
+            env.get_template("testcase.html.j2"),
+            [(b, f"tests-{g[0].level}", {"base": b, "group": g}) for b, g in groups.items()],
+        ),
+    ]
+    for tpl, objects in pages:
+        for name, current, extra in objects:
+            (out / f"{name}.html").write_text(tpl.render(current=current, **extra, **mctx), encoding="utf-8")
+    (out.parent / "requirements.html").write_text(
+        '<!doctype html><meta http-equiv="refresh" content="0; url=req/index.html"><a href="req/index.html">Requirements</a>',
+        encoding="utf-8",
+    )
+
+
 # ----------------------------------------------------------------------------- render
 def render_portal(model: Model, out: Path) -> None:
     if out.exists():
@@ -309,7 +429,6 @@ def render_portal(model: Model, out: Path) -> None:
     }
     pages = {
         "index.html": "dashboard.html.j2",
-        "requirements.html": "requirements.html.j2",
         "hazards.html": "hazards.html.j2",
         "tests.html": "tests.html.j2",
         "defects.html": "defects.html.j2",
@@ -322,11 +441,7 @@ def render_portal(model: Model, out: Path) -> None:
     for filename, template in pages.items():
         page = filename.removesuffix(".html")
         (out / filename).write_text(env.get_template(template).render(page=page, root="", **ctx), encoding="utf-8")
-    tpl = env.get_template("requirement.html.j2")
-    for rv in model.requirements:
-        (out / "req" / f"{rv.req.id}.html").write_text(
-            tpl.render(page="requirements", root="../", rv=rv, **ctx), encoding="utf-8"
-        )
+    render_module(env, model, out / "req", ctx)
     write_badges(ctx["kpi"], out / "badges")
     copy_pump_sources(out / "py")
     shutil.copy(TEMPLATES / "style.css", out / "style.css")

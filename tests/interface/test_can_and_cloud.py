@@ -20,7 +20,16 @@ from tests.conftest import start_infusion
 @pytest.mark.req("SRS-010")
 @pytest.mark.tc("TC-010-01")
 def test_status_frame_period(infusing: BenchAdapter) -> None:
-    """PUMP_STATUS is broadcast every 100 ms ±10 ms with all signals present."""
+    """PUMP_STATUS is broadcast every 100 ms ±10 ms with all signals present.
+
+    Preconditions:
+    - Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)
+    - CAN tester node recording PUMP_STATUS
+    Steps:
+    1. Record PUMP_STATUS frames for 5 s | At least 49 frames
+    2. Check the time between frames | Every gap 100 ms ±10 ms
+    3. Check the signals of the latest frame | State, Rate, VolumeInfused, Pressure, Counter present; Rate 100 mL/h ±2 %
+    """
     t0 = infusing.now
     infusing.run(5)
     times = [f.time for f in infusing.frames("PUMP_STATUS") if f.time > t0]
@@ -35,7 +44,14 @@ def test_status_frame_period(infusing: BenchAdapter) -> None:
 @pytest.mark.req("SRS-010")
 @pytest.mark.tc("TC-010-02")
 def test_status_counter_increments(infusing: BenchAdapter) -> None:
-    """The rolling counter increments by one per frame (detects lost frames)."""
+    """The rolling counter increments by one per frame (detects lost frames).
+
+    Preconditions:
+    - Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)
+    - CAN tester node recording PUMP_STATUS
+    Steps:
+    1. Read the Counter signal of the last 30 frames | Increments by exactly 1 per frame (mod 256): no lost frames
+    """
     counters = [int(f.signals["Counter"]) for f in infusing.frames("PUMP_STATUS")][-30:]
     assert all((b - a) % 256 == 1 for a, b in zip(counters, counters[1:], strict=False))
 
@@ -43,7 +59,15 @@ def test_status_counter_increments(infusing: BenchAdapter) -> None:
 @pytest.mark.req("SRS-204")
 @pytest.mark.tc("TC-204-01")
 def test_alarm_frame_on_raise_and_clear(infusing: BenchAdapter) -> None:
-    """PUMP_ALARM is sent within 100 ms of an alarm being raised and of it being cleared."""
+    """PUMP_ALARM is sent within 100 ms of an alarm being raised and of it being cleared.
+
+    Preconditions:
+    - Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)
+    - CAN tester node recording PUMP_ALARM
+    Steps:
+    1. Inject a 100 µL air bubble | PUMP_ALARM Active=1, AlarmId=AIR_IN_LINE, Priority=HIGH within 100 ms
+    2. Send ACKNOWLEDGE | PUMP_ALARM Active=0 within 100 ms
+    """
     t_inject = infusing.now
     infusing.inject("air_bubble", volume_ul=100.0)
     infusing.run(0.5)
@@ -80,7 +104,15 @@ def _received(queue_url: str) -> list[dict[str, Any]]:
 @pytest.mark.req("SRS-205")
 @pytest.mark.tc("TC-205-01")
 def test_high_alarm_published_to_sns(sns_queue: tuple[Any, str, str]) -> None:
-    """A high-priority alarm reaches the nurse-station queue via SNS with all fields."""
+    """A high-priority alarm reaches the nurse-station queue via SNS with all fields.
+
+    Preconditions:
+    - Bench powered; pump in IDLE, not programmed
+    - SNS topic subscribed by an SQS queue in the moto AWS emulator
+    Steps:
+    1. Program, prime, start; inject a 100 µL air bubble | AIR_IN_LINE (high) raised
+    2. Read the nurse-station queue | Exactly one message: alarm AIR_IN_LINE, priority HIGH, device ID, timestamp
+    """
     sns, topic, queue_url = sns_queue
     dut = SilAdapter(notifier=SnsNotifier(sns, topic, device_id="PUMP-SIM-001"))
     try:
@@ -100,7 +132,15 @@ def test_high_alarm_published_to_sns(sns_queue: tuple[Any, str, str]) -> None:
 @pytest.mark.req("SRS-205")
 @pytest.mark.tc("TC-205-02")
 def test_medium_alarm_not_published(sns_queue: tuple[Any, str, str]) -> None:
-    """Medium-priority alarms are not sent to the remote service."""
+    """Medium-priority alarms are not sent to the remote service.
+
+    Preconditions:
+    - Bench powered; pump in IDLE, not programmed
+    - SNS topic subscribed by an SQS queue in the moto AWS emulator
+    Steps:
+    1. Program, prime, start; send PAUSE; wait 125 s | PAUSE_REMINDER (medium) raised
+    2. Read the nurse-station queue | Empty: medium alarms are not forwarded
+    """
     sns, topic, queue_url = sns_queue
     dut = SilAdapter(notifier=SnsNotifier(sns, topic))
     try:

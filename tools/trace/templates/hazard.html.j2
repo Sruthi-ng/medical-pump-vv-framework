@@ -1,0 +1,17 @@
+{% extends "module.html.j2" %}
+{% block title %}{{ h.id }}{% endblock %}
+{% block content %}
+<p class="meta"><a href="index.html">Module</a> / <a href="folder-risk.html">Risk analysis</a> / {{ h.id }}</p>
+<div class="req-head"><h1 class="id">{{ h.id }}</h1><span class="chip hi">hazard</span><span class="chip {{ m.hazard_verdict(h) }}">controls {{ m.hazard_verdict(h) }}</span></div>
+<h2 style="margin-top:4px">{{ h.title }}</h2>
+<p class="req-text">{{ h.hazardous_situation }}. Harm: {{ h.harm }}.</p>
+<table class="attrs"><tbody>
+<tr><th>Initial risk</th><td><span class="chip {{ h.initial_risk }}-risk">{{ h.initial_risk | lower }}</span> S{{ h.initial.severity }} × P{{ h.initial.probability }}</td><th>Residual risk</th><td><span class="chip {{ h.residual_risk }}-risk">{{ h.residual_risk | lower }}</span> S{{ h.residual.severity }} × P{{ h.residual.probability }}</td></tr>
+<tr><th>Causes</th><td colspan="3">{{ h.causes | join('; ') }}</td></tr>
+{% if h.benefit_risk %}<tr><th>ALARP / benefit-risk</th><td colspan="3">{{ h.benefit_risk }}</td></tr>{% endif %}
+</tbody></table>
+<div class="links">
+  <div><h3>Parent links</h3><p class="meta">Source: hazard analysis (ISO 14971 style).</p></div>
+  <div><h3>Child links <span class="meta">(controlled by)</span></h3>{% for c in h.controls %}{% set rv = m.req(c) %}{{ chip(c ~ ' ' ~ rv.req.title, c ~ '.html', rv.verdict) }}{% endfor %}</div>
+</div>
+{% endblock %}

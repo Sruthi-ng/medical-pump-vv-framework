@@ -1,0 +1,30 @@
+{% extends "module.html.j2" %}
+{% block title %}Requirements module{% endblock %}
+{% block content %}
+<h1>Requirements module</h1>
+<p class="lede">The engineering record as a linked module, like DOORS: system requirements are refined into software requirements, hazards are controlled by safety requirements, and every software requirement is verified by test cases. Click any folder on the left or any link chip.</p>
+<section class="sheet">
+<h2 style="margin-top:0">Traceability chain</h2>
+<div class="vchain">
+  <a class="vbox" href="folder-sys.html"><b>{{ folders.sys.count }}</b> system requirements<span class="sdot {{ folders.sys.status }}"></span></a>
+  <span class="varrow" aria-hidden="true">refined by</span>
+  <a class="vbox" href="folder-srs.html"><b>{{ folders.srs.count }}</b> software requirements<span class="sdot {{ folders.srs.status }}"></span></a>
+  <span class="varrow" aria-hidden="true">verified by</span>
+  <a class="vbox" href="folder-tests.html"><b>{{ folders.tests.count }}</b> test cases<span class="sdot {{ folders.tests.status }}"></span></a>
+</div>
+<div class="vchain" style="margin-top:10px">
+  <a class="vbox" href="folder-risk.html"><b>{{ folders.risk.count }}</b> hazards<span class="sdot {{ folders.risk.status }}"></span></a>
+  <span class="varrow" aria-hidden="true">controlled by</span>
+  <a class="vbox" href="folder-safety.html"><b>{{ folders.safety.count }}</b> safety requirements<span class="sdot {{ folders.safety.status }}"></span></a>
+</div>
+</section>
+<section class="sheet" style="margin-top:20px">
+<h2 style="margin-top:0">Link status</h2>
+<table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+<tr><td>Software requirements without a parent system requirement</td><td>{{ checks.orphans }}</td></tr>
+<tr><td>Software requirements without a test case</td><td>{{ checks.untested }}</td></tr>
+<tr><td>Software requirements with a failed test case</td><td>{{ checks.failed }}</td></tr>
+<tr><td>Software requirements changed since their tests were reviewed</td><td>{{ checks.suspect }}</td></tr>
+<tr><td>Hazards with an unverified risk control</td><td>{{ checks.hazards }}</td></tr>
+</tbody></table></section>
+{% endblock %}

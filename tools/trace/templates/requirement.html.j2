@@ -1,7 +1,7 @@
-{% extends "base.html.j2" %}
+{% extends "module.html.j2" %}
 {% block title %}{{ rv.req.id }}{% endblock %}
-{% block body %}
-<p class="meta"><a href="../requirements.html">Requirements</a> / {{ rv.req.id }}</p>
+{% block content %}
+<p class="meta"><a href="index.html">Module</a> / <a href="folder-srs.html">Software requirements</a> / <a href="folder-{{ rv.req.type }}.html">{{ rv.req.type | capitalize }}</a> / {{ rv.req.id }}</p>
 <div class="req-head">
   <h1 class="id">{{ rv.req.id }}</h1>
   <span class="chip {{ rv.req.type }}">{{ rv.req.type }}</span>
@@ -10,13 +10,30 @@
 </div>
 <h2 style="margin-top:4px">{{ rv.req.title }}</h2>
 <p class="req-text">{{ rv.req.text }}</p>
+{% set sv = sysmap[rv.req.parent] %}
+<table class="attrs"><tbody>
+<tr><th>Object type</th><td>Software requirement ({{ rv.req.type }})</td><th>Verification status</th><td><span class="chip {{ rv.verdict }}">{{ rv.verdict }}</span></td></tr>
+<tr><th>Status</th><td>{{ rv.req.status }}</td><th>Review status</th><td class="{{ 'warn-text' if rv.suspect }}">{{ rv.review }}</td></tr>
+<tr><th>Priority</th><td>{{ rv.req.priority }}</td><th>Verification method</th><td>{{ rv.req.verification }} (automated)</td></tr>
+<tr><th>Owner</th><td>{{ rv.req.owner }} team</td><th>Last change</th><td>{% if rv.changes %}{{ rv.changes[0].date | nice_date }} ({{ rv.changes[0].commit }}){% else %}—{% endif %}</td></tr>
+</tbody></table>
+<div class="links">
+  <div><h3>Parent links <span class="meta">(traces up)</span></h3>
+    <p class="meta" style="margin:0 0 6px">Refines</p>{{ chip(sv.sys.id ~ ' ' ~ sv.sys.title, sv.sys.id ~ '.html', sv.verdict) }}
+    {% if rv.hazards %}<p class="meta" style="margin:10px 0 6px">Controls hazard</p>{% for h in rv.hazards %}{{ chip(h.id ~ ' ' ~ h.title, h.id ~ '.html', m.hazard_verdict(h)) }}{% endfor %}{% endif %}
+  </div>
+  <div><h3>Child links <span class="meta">(traces down)</span></h3>
+    <p class="meta" style="margin:0 0 6px">Verified by</p>
+    {% for b in req_tcs[rv.req.id] %}{{ chip(b ~ ' ' ~ tc_groups[b][0].title[:46] ~ ('…' if tc_groups[b][0].title | length > 46 else ''), b ~ '.html', tc_status(b)) }}{% else %}<span class="chip failed">no test case: verification gap</span>{% endfor %}
+  </div>
+</div>
 {% set repo = 'https://github.com/Sruthi-ng/medical-pump-vv-framework' %}
 <p class="actions">
   <a class="action" href="{{ repo }}/issues/new?template=change_request.yml&title={{ ('[CR] ' ~ rv.req.id ~ ': ') | urlencode }}&change={{ (rv.req.id ~ ': change ...\n\nCurrent text: ' ~ rv.req.text) | urlencode }}">Request a change</a>
   <a class="action" href="{{ repo }}/issues/new?template=defect.yml&title={{ ('[Defect] ' ~ rv.req.id ~ ': ') | urlencode }}&expected={{ rv.req.text | urlencode }}&version=v{{ version }}">Report a defect</a>
   <a class="action subtle" href="{{ repo }}/blob/main/requirements/srs.yaml">View source</a>
 </p>
-<p class="meta">Owner: {{ rv.req.owner }} team · Priority: {{ rv.req.priority }} · Verification: {{ rv.req.verification }} · Status: {{ rv.req.status }}</p>
+
 
 {% if rv.suspect %}<p class="callout warn">This requirement changed after its tests were last reviewed. The linked tests are suspect until the test team re-reviews them (<code>python -m tools.trace review {{ rv.req.id }}</code>).</p>{% endif %}
 
@@ -32,7 +49,7 @@
 {% if rv.hazards %}
 <h2>Why this requirement exists</h2>
 <section class="sheet"><table><thead><tr><th>Hazard</th><th>Hazardous situation</th><th>Initial</th><th>Residual</th></tr></thead><tbody>
-{% for h in rv.hazards %}<tr><td><a class="id" href="../hazards.html#{{ h.id }}">{{ h.id }}</a> {{ h.title }}</td><td>{{ h.hazardous_situation }}</td><td><span class="chip {{ h.initial_risk }}-risk">{{ h.initial_risk | lower }}</span></td><td><span class="chip {{ h.residual_risk }}-risk">{{ h.residual_risk | lower }}</span></td></tr>{% endfor %}
+{% for h in rv.hazards %}<tr><td><a class="id" href="{{ h.id }}.html">{{ h.id }}</a> {{ h.title }}</td><td>{{ h.hazardous_situation }}</td><td><span class="chip {{ h.initial_risk }}-risk">{{ h.initial_risk | lower }}</span></td><td><span class="chip {{ h.residual_risk }}-risk">{{ h.residual_risk | lower }}</span></td></tr>{% endfor %}
 </tbody></table></section>
 {% endif %}
 
@@ -41,7 +58,7 @@
 {% if rv.tests %}
 <table><thead><tr><th>Test case</th><th>Level</th><th>Automated</th>{% for c in m.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
 {% for t in rv.tests %}
-<tr><td><span class="id">{{ t.tc }}</span><br><span class="meta">{{ t.title }}</span>{% if t.message and t.latest == 'failed' %}<br><code style="color:var(--hi)">{{ t.message[:160] }}</code>{% endif %}</td>
+<tr><td><a class="id" href="{{ t.base }}.html">{{ t.tc }}</a><br><span class="meta">{{ t.title }}</span>{% if t.message and t.latest == 'failed' %}<br><code style="color:var(--hi)">{{ t.message[:160] }}</code>{% endif %}</td>
 <td>{{ t.level | replace('_', ' ') }}</td><td>yes</td>
 {% for c in m.columns %}{% set o = t.history.get(c, 'none') %}<td><span class="dot {{ 'suspect' if (rv.suspect and c == 'latest' and o == 'passed') else o }}" title="{{ c }}: {{ o }}"></span></td>{% endfor %}</tr>
 {% endfor %}

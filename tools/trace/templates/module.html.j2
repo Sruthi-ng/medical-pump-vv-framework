@@ -1,0 +1,19 @@
+{% extends "base.html.j2" %}
+{% macro chip(id, href, status, extra='') %}<a class="link-chip {{ status }}" href="{{ href }}" title="{{ id }}: {{ status }}">{{ id }}{{ extra }}</a>{% endmacro %}
+{% macro tree_item(key, label, href, status, count, depth=0) %}<a class="t-item{{ ' on' if current == key }}" style="padding-left:{{ 10 + depth * 16 }}px" href="{{ href }}"{% if current == key %} aria-current="page"{% endif %}><span class="sdot {{ status }}" aria-hidden="true"></span>{{ label }}<span class="t-count">{{ count }}</span></a>{% endmacro %}
+{% block body %}
+<div class="module">
+  <nav class="tree" aria-label="Requirements module">
+    <div class="tree-head">Pump V&amp;V project</div>
+    {{ tree_item('all', 'Module overview', 'index.html', overall, '') }}
+    {{ tree_item('sys', 'System requirements', 'folder-sys.html', folders.sys.status, folders.sys.count) }}
+    {{ tree_item('srs', 'Software requirements', 'folder-srs.html', folders.srs.status, folders.srs.count) }}
+    {% for k in ['functional', 'safety', 'alarm'] %}{{ tree_item(k, folders[k].label, 'folder-' ~ k ~ '.html', folders[k].status, folders[k].count, 1) }}{% endfor %}
+    {{ tree_item('risk', 'Risk analysis (hazards)', 'folder-risk.html', folders.risk.status, folders.risk.count) }}
+    {{ tree_item('tests', 'Test specification', 'folder-tests.html', folders.tests.status, folders.tests.count) }}
+    {% for lv in levels %}{{ tree_item('tests-' ~ lv, lv | replace('_', ' ') | capitalize, 'folder-tests-' ~ lv ~ '.html', folders['tests-' ~ lv].status, folders['tests-' ~ lv].count, 1) }}{% endfor %}
+    <div class="tree-legend"><span class="sdot verified"></span>verified <span class="sdot failed"></span>failed <span class="sdot suspect"></span>review pending <span class="sdot untested"></span>untested</div>
+  </nav>
+  <div class="module-body">{% block content %}{% endblock %}</div>
+</div>
+{% endblock %}

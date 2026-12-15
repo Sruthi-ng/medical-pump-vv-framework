@@ -3,6 +3,7 @@
 Checks
   * required fields and allowed values
   * unique IDs and ID prefix matches type
+  * every software requirement refines an existing system requirement, and every system requirement is refined
   * every safety requirement controls at least one hazard
   * every hazard has at least one risk control, and every control exists
   * hazard <-> requirement links are bidirectional
@@ -16,7 +17,7 @@ from __future__ import annotations
 
 import sys
 
-from tools.reqlib import load_hazards, load_requirements, risk_level
+from tools.reqlib import load_hazards, load_requirements, load_system_requirements, risk_level
 
 ALLOWED = {
     "type": {"functional", "safety", "alarm"},
@@ -32,6 +33,8 @@ def validate() -> list[str]:
     errors: list[str] = []
     reqs = load_requirements()
     hazards = load_hazards()
+    systems = load_system_requirements()
+    sys_ids = {s.id for s in systems}
     req_ids = [r.id for r in reqs]
     haz_ids = [h.id for h in hazards]
 
@@ -48,11 +51,17 @@ def validate() -> list[str]:
             errors.append(f"{r.id}: ID prefix does not match type '{r.type}'")
         if not r.text.strip():
             errors.append(f"{r.id}: empty text")
+        if r.parent not in sys_ids:
+            errors.append(f"{r.id}: parent {r.parent or '(none)'} is not a system requirement")
         if r.type == "safety" and not r.hazards:
             errors.append(f"{r.id}: safety requirement must control at least one hazard")
         for hz in r.hazards:
             if hz not in haz_ids:
                 errors.append(f"{r.id}: unknown hazard {hz}")
+
+    for sr in systems:
+        if not any(r.parent == sr.id for r in reqs):
+            errors.append(f"{sr.id}: system requirement has no software requirement")
 
     for h in hazards:
         if not h.controls:
@@ -88,7 +97,11 @@ def main() -> int:
             print(f"  - {e}")
         return 1
     safety = sum(r.is_safety for r in reqs)
-    print(f"✅ {len(reqs)} requirements ({safety} safety-relevant), {len(hazards)} hazards — all links valid")
+    n_sys = len(load_system_requirements())
+    print(
+        f"✅ {n_sys} system + {len(reqs)} software requirements ({safety} safety-relevant), "
+        f"{len(hazards)} hazards — all links valid"
+    )
     return 0
 
 

@@ -35,6 +35,8 @@ def screenshots(site: Path) -> None:
     shots = {
         "portal-dashboard.png": ("index.html", 1400, 1180),
         "portal-requirement.png": ("req/SRS-104.html", 1400, 1100),
+        "portal-module.png": ("req/folder-safety.html", 1400, 900),
+        "portal-testcase.png": ("req/TC-104-01.html", 1400, 1300),
         "portal-bench.png": ("bench.html", 1400, 620),
         "portal-lifecycle.png": ("lifecycle.html", 1400, 1000),
         "portal-hazards.png": ("hazards.html", 1400, 760),
