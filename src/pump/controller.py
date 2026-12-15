@@ -167,9 +167,12 @@ class PumpController:
 
     def acknowledge(self) -> Result:
         """SRS-203: acknowledge alarms; latched ones clear once their condition is gone."""
-        self.alarms.acknowledge_all(self.now)
-        if self.driver.fault is not None and not self._driver_condition_active():
+        if self.driver.fault is not None:
+            # driver faults are latched in the driver; acknowledging resets the driver
+            alarm = AlarmId.WATCHDOG if self.driver.fault == DriverFault.WATCHDOG else AlarmId.MOTOR_FAULT
             self.driver.reset(self.now)
+            self.alarms.condition_cleared(self.now, alarm)
+        self.alarms.acknowledge_all(self.now)
         return self._ok()
 
     def silence(self) -> Result:
@@ -260,6 +263,9 @@ class PumpController:
         """SRS-104: a live sensor always shows some variation while the motor runs."""
         if self.driver.output_mlh <= 0:
             self._pressure_window.clear()
+            if self.driver.output_mlh == 0:
+                # condition is re-evaluated when the motor runs again
+                self.alarms.condition_cleared(self.now, AlarmId.PRESSURE_SENSOR_FAULT)
             return
         self._pressure_window.append((self.now, pressure))
         while self._pressure_window[0][0] < self.now - self.cfg.stuck_window_s:
@@ -277,6 +283,8 @@ class PumpController:
         commanded = self.driver.output_mlh
         if commanded <= 0 or self._backing_off:
             self._motor_dev_since = None
+            if commanded == 0 and self.driver.fault is None:
+                self.alarms.condition_cleared(self.now, AlarmId.MOTOR_FAULT)
             return
         if abs(self.measured_rate - commanded) > self.cfg.motor_tolerance * commanded:
             if self._motor_dev_since is None:
@@ -330,9 +338,6 @@ class PumpController:
     def _on_driver_fault(self, fault: DriverFault) -> None:
         alarm = AlarmId.WATCHDOG if fault == DriverFault.WATCHDOG else AlarmId.MOTOR_FAULT
         self.alarms.raise_alarm(self.now, alarm)
-
-    def _driver_condition_active(self) -> bool:
-        return False  # driver faults are transient conditions; latched by the alarm only
 
     def _enter_infusing(self) -> None:
         assert self.rate_mlh is not None

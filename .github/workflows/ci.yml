@@ -35,3 +35,21 @@ jobs:
       - run: ruff check src tools tests
       - run: ruff format --check src tools tests
       - run: mypy
+
+  tests:
+    name: SIL test suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: Run requirement-based tests (coverage gate 90 %)
+        run: python -m pytest --cov --cov-report=term --cov-fail-under=90 --junitxml=build/junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: build/

@@ -1,0 +1,61 @@
+"""Timing tests — measured in simulated time, so they are exact and repeatable."""
+
+from __future__ import annotations
+
+import pytest
+
+from pump.alarms import AlarmId
+from pump.controller import Error, State
+from tests.adapters.base import BenchAdapter
+from tests.conftest import start_infusion
+
+OCCLUSION_PRESSURE_MMHG = 300.0  # SRS-101
+OCCLUSION_ALARM_LIMIT_S = 5.0  # SRS-101
+SILENCE_MAX_S = 120.0  # SRS-202
+PAUSE_REMINDER_S = 120.0  # SRS-206
+
+
+@pytest.mark.req("SRS-101")
+@pytest.mark.tc("TC-101-02")
+@pytest.mark.parametrize("rate", [25.0, 100.0, 300.0])
+def test_occlusion_alarm_latency(dut: BenchAdapter, rate: float) -> None:
+    """OCCLUSION is raised within the SRS-101 limit after line pressure exceeds 300 mmHg."""
+    start_infusion(dut, rate=rate, vtbi=1000.0)
+    dut.run(10)
+    dut.inject("occlusion")
+    assert dut.run_until(lambda: dut.measure_pressure() > OCCLUSION_PRESSURE_MMHG, 120) is not None
+    latency = dut.run_until(
+        lambda: AlarmId.OCCLUSION in dut.active_alarms() and dut.motor_output() <= 0.0, 10
+    )
+    assert latency is not None, "no occlusion alarm within 10 s"
+    assert latency <= OCCLUSION_ALARM_LIMIT_S
+
+
+@pytest.mark.req("SRS-202")
+@pytest.mark.tc("TC-202-01")
+def test_silence_expires_and_alarm_reannunciates(infusing: BenchAdapter) -> None:
+    """A silenced, still-active alarm becomes audible again after 120 s — not before."""
+    infusing.inject("occlusion")
+    infusing.run_until(lambda: AlarmId.OCCLUSION in infusing.active_alarms(), 30)
+    assert infusing.audible()
+    assert infusing.command("silence") == Error.NONE
+    t0 = infusing.now
+    infusing.run(SILENCE_MAX_S - 1.0)
+    assert not infusing.audible()
+    assert infusing.run_until(infusing.audible, 2.0) is not None
+    assert infusing.now - t0 == pytest.approx(SILENCE_MAX_S, abs=0.2)
+
+
+@pytest.mark.req("SRS-206")
+@pytest.mark.tc("TC-206-01")
+def test_pause_reminder(dut: BenchAdapter) -> None:
+    """PAUSE_REMINDER (medium) is raised after 120 s in PAUSED, and not before."""
+    start_infusion(dut)
+    assert dut.command("pause") == Error.NONE
+    dut.run(PAUSE_REMINDER_S - 1.0)
+    assert AlarmId.PAUSE_REMINDER not in dut.active_alarms()
+    dut.run(2.0)
+    assert AlarmId.PAUSE_REMINDER in dut.active_alarms()
+    assert dut.state == State.PAUSED
+    assert dut.command("resume") == Error.NONE
+    assert AlarmId.PAUSE_REMINDER not in dut.active_alarms()
