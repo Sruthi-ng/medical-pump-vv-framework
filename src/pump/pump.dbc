@@ -1,0 +1,35 @@
+VERSION "1.0"
+
+NS_ :
+
+BS_:
+
+BU_: PUMP TESTER
+
+BO_ 256 PUMP_CMD: 8 TESTER
+ SG_ Command : 0|8@1+ (1,0) [0|8] "" PUMP
+ SG_ Rate : 8|16@1+ (0.1,0) [0|6553.5] "mL/h" PUMP
+ SG_ Vtbi : 24|16@1+ (1,0) [0|65535] "mL" PUMP
+ SG_ Confirm : 40|1@1+ (1,0) [0|1] "" PUMP
+
+BO_ 512 PUMP_STATUS: 8 PUMP
+ SG_ State : 0|4@1+ (1,0) [0|15] "" TESTER
+ SG_ LastError : 4|4@1+ (1,0) [0|15] "" TESTER
+ SG_ Rate : 8|16@1+ (0.1,0) [0|6553.5] "mL/h" TESTER
+ SG_ VolumeInfused : 24|16@1+ (0.1,0) [0|6553.5] "mL" TESTER
+ SG_ Pressure : 40|16@1+ (0.1,0) [0|6553.5] "mmHg" TESTER
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" TESTER
+
+BO_ 768 PUMP_ALARM: 4 PUMP
+ SG_ AlarmId : 0|8@1+ (1,0) [0|255] "" TESTER
+ SG_ Priority : 8|2@1+ (1,0) [0|3] "" TESTER
+ SG_ Active : 10|1@1+ (1,0) [0|1] "" TESTER
+ SG_ Silenced : 11|1@1+ (1,0) [0|1] "" TESTER
+
+CM_ BO_ 256 "Command frame from the tester / UI to the pump";
+CM_ BO_ 512 "Cyclic status, 100 ms (SRS-010)";
+CM_ BO_ 768 "Event-driven alarm frame, within 100 ms of change (SRS-204)";
+
+VAL_ 256 Command 0 "NONE" 1 "PROGRAM" 2 "PRIME" 3 "START" 4 "PAUSE" 5 "RESUME" 6 "STOP" 7 "ACKNOWLEDGE" 8 "SILENCE" ;
+VAL_ 512 State 0 "IDLE" 1 "PRIMING" 2 "INFUSING" 3 "PAUSED" 4 "ALARM" 5 "COMPLETE" ;
+VAL_ 512 LastError 0 "NONE" 1 "RATE_OUT_OF_RANGE" 2 "VTBI_OUT_OF_RANGE" 3 "INVALID_IN_STATE" 4 "NOT_PRIMED" 5 "CONFIRMATION_REQUIRED" 6 "ALARM_ACTIVE" 7 "NOT_PROGRAMMED" ;

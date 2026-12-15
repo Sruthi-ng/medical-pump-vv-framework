@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "pump-vv"
 version = "1.0.0"
 description = "Simulated infusion pump and automated V&V framework (SIL, modelled on ISO 14971 / IEC 62304)"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "MIT" }
 dependencies = [
   "pyyaml>=6",
@@ -50,13 +50,13 @@ exclude_lines = ["pragma: no cover", "raise NotImplementedError", "if TYPE_CHECK
 
 [tool.ruff]
 line-length = 110
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 strict = true
 packages = ["pump"]
 mypy_path = "src"

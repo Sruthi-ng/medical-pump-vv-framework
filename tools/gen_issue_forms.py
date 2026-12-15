@@ -46,7 +46,10 @@ def forms() -> dict[str, dict[str, Any]]:
             "title": "[Defect] ",
             "labels": ["type:defect", "team:test"],
             "body": [
-                {"type": "markdown", "attributes": {"value": "Link the defect to the requirement(s) it violates."}},
+                {
+                    "type": "markdown",
+                    "attributes": {"value": "Link the defect to the requirement(s) it violates."},
+                },
                 _req_dropdown("Violated requirement(s)"),
                 {
                     "type": "dropdown",
