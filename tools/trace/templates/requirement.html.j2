@@ -10,6 +10,12 @@
 </div>
 <h2 style="margin-top:4px">{{ rv.req.title }}</h2>
 <p class="req-text">{{ rv.req.text }}</p>
+{% set repo = 'https://github.com/Sruthi-ng/medical-pump-vv-framework' %}
+<p class="actions">
+  <a class="action" href="{{ repo }}/issues/new?template=change_request.yml&title={{ ('[CR] ' ~ rv.req.id ~ ': ') | urlencode }}&change={{ (rv.req.id ~ ': change ...\n\nCurrent text: ' ~ rv.req.text) | urlencode }}">Request a change</a>
+  <a class="action" href="{{ repo }}/issues/new?template=defect.yml&title={{ ('[Defect] ' ~ rv.req.id ~ ': ') | urlencode }}&expected={{ rv.req.text | urlencode }}&version=v{{ version }}">Report a defect</a>
+  <a class="action subtle" href="{{ repo }}/blob/main/requirements/srs.yaml">View source</a>
+</p>
 <p class="meta">Owner: {{ rv.req.owner }} team · Priority: {{ rv.req.priority }} · Verification: {{ rv.req.verification }} · Status: {{ rv.req.status }}</p>
 
 {% if rv.suspect %}<p class="callout warn">This requirement changed after its tests were last reviewed. The linked tests are suspect until the test team re-reviews them (<code>python -m tools.trace review {{ rv.req.id }}</code>).</p>{% endif %}

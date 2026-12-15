@@ -11,8 +11,15 @@ from enum import IntEnum
 from importlib import resources
 from typing import Any
 
-import can
-import cantools
+try:  # full toolchain (CI, Codespaces)
+    import can
+    import cantools
+
+    HAVE_CAN_LIBS = True
+except ImportError:  # pragma: no cover - browser panel (Pyodide): qualified fallback
+    HAVE_CAN_LIBS = False
+
+from pump import canlite
 
 ID_CMD = 0x100
 ID_STATUS = 0x200
@@ -31,9 +38,14 @@ class Command(IntEnum):
     SILENCE = 8
 
 
-def load_dbc() -> Any:
-    text = resources.files("pump").joinpath("pump.dbc").read_text(encoding="utf-8")
-    return cantools.database.load_string(text, database_format="dbc")
+def dbc_text() -> str:
+    return resources.files("pump").joinpath("pump.dbc").read_text(encoding="utf-8")
+
+
+def load_dbc(lite: bool = not HAVE_CAN_LIBS) -> Any:
+    if lite:
+        return canlite.Database(dbc_text())
+    return cantools.database.load_string(dbc_text(), database_format="dbc")
 
 
 @dataclass(frozen=True)
@@ -48,12 +60,18 @@ class Frame:
 class CanNode:
     def __init__(self, channel: str, dbc: Any | None = None) -> None:
         self.db = dbc if dbc is not None else load_dbc()
-        self.bus = can.Bus(interface="virtual", channel=channel, receive_own_messages=False)
+        self.lite = not HAVE_CAN_LIBS
+        self.bus: Any = (
+            canlite.VirtualBus(channel)
+            if self.lite
+            else can.Bus(interface="virtual", channel=channel, receive_own_messages=False)
+        )
 
     def send(self, name: str, **signals: float) -> None:
         msg = self.db.get_message_by_name(name)
         data = msg.encode({s.name: signals.get(s.name, 0) for s in msg.signals})
-        self.bus.send(can.Message(arbitration_id=msg.frame_id, data=data, is_extended_id=False))
+        frame = canlite.RawMessage if self.lite else can.Message
+        self.bus.send(frame(arbitration_id=msg.frame_id, data=data, is_extended_id=False))
 
     def receive_all(self, now: float) -> list[Frame]:
         frames: list[Frame] = []

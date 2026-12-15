@@ -159,3 +159,8 @@ tbody tr:hover { background: #f8fbfc; }
   .side { position: static; height: auto; }
   main { padding: 22px 16px 48px; }
 }
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 6px; }
+.action { display: inline-block; padding: 7px 14px; border-radius: 8px; background: var(--panel); color: #fff; font-size: .9rem; }
+.action:hover { text-decoration: none; background: var(--panel-2); }
+.action.subtle { background: transparent; color: var(--link); border: 1px solid var(--line); }

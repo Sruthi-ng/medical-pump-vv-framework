@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pump-vv"
-version = "1.1.1"
+version = "1.2.0"
 description = "Simulated infusion pump and automated V&V framework (SIL, modelled on ISO 14971 / IEC 62304)"
 requires-python = ">=3.12"
 license = { text = "MIT" }

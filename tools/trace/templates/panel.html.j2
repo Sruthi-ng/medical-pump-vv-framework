@@ -1,0 +1,203 @@
+{% extends "base.html.j2" %}
+{% block title %}Bench panel{% endblock %}
+{% block body %}
+<h1>Bench panel</h1>
+<p class="lede">Manual testing on the SIL bench, like a CANoe panel. Switch the bench on, program and run the pump, inject faults and watch the display, signals and CAN frames react. This page runs the same pump code that CI verifies, inside your browser.</p>
+
+<div id="loading" class="callout" role="status">Loading the bench: starting Python in your browser (about 10–20 s the first time)…</div>
+
+<div class="panel" id="panel" hidden>
+  <section class="pcol" aria-label="Operator controls">
+    <div class="pgroup">
+      <div class="prow"><strong>Bench power</strong><span id="led" class="led" aria-hidden="true"></span></div>
+      <button id="power" class="pbtn power" aria-pressed="false">Switch on</button>
+      <p class="meta" style="margin:6px 0 0">Like KL30: off resets the pump.</p>
+    </div>
+    <div class="pgroup">
+      <strong>Program</strong>
+      <label class="field">Rate (mL/h)<input id="rate" type="number" value="100" min="0" step="0.1"></label>
+      <label class="field">VTBI (mL)<input id="vtbi" type="number" value="50" min="0" step="1"></label>
+      <label class="check"><input id="confirm" type="checkbox"> Confirm rate above 300 mL/h</label>
+      <button class="pbtn" data-cmd="program">Send PROGRAM</button>
+    </div>
+    <div class="pgroup">
+      <strong>Commands</strong>
+      <div class="pgrid">
+        <button class="pbtn" data-cmd="prime">Prime</button>
+        <button class="pbtn" data-cmd="start">Start</button>
+        <button class="pbtn" data-cmd="pause">Pause</button>
+        <button class="pbtn" data-cmd="resume">Resume</button>
+        <button class="pbtn" data-cmd="stop">Stop</button>
+        <button class="pbtn" data-cmd="silence">Silence</button>
+        <button class="pbtn wide" data-cmd="acknowledge">Acknowledge alarms</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pcol mid" aria-label="Pump display and signals">
+    <div class="device">
+      <div class="dev-top"><span>INFUSION PUMP</span><span id="clock">t = 0.0 s</span></div>
+      <div id="alarm" class="dev-alarm">No active alarm</div>
+      <div class="dev-state" id="state">OFF</div>
+      <div class="dev-read">
+        <div><span id="r-rate">–</span><small>mL/h</small></div>
+        <div><span id="r-vol">–</span><small>mL infused</small></div>
+        <div><span id="r-press">–</span><small>mmHg</small></div>
+      </div>
+      <div class="dev-foot"><span id="audio">Audio: –</span><span id="err">Last command: –</span></div>
+    </div>
+    <div class="scope">
+      <div class="prow"><strong style="color:#fff">Signals</strong>
+        <span class="legend" style="margin:0"><span><i style="background:var(--wave)"></i>line pressure</span><span><i style="background:#2f7fbf"></i>motor output (right scale)</span><span><i style="background:var(--hi)"></i>300 mmHg limit</span></span></div>
+      <canvas id="scope" width="760" height="220" aria-label="Live plot of line pressure and motor output"></canvas>
+      <div class="prow"><span class="meta" style="color:var(--panel-dim)">Simulation speed</span>
+        <div class="seg" role="group" aria-label="Simulation speed">
+          <button data-speed="1" aria-pressed="true">1×</button><button data-speed="5" aria-pressed="false">5×</button><button data-speed="20" aria-pressed="false">20×</button>
+        </div></div>
+    </div>
+  </section>
+
+  <section class="pcol" aria-label="Fault injection">
+    <div class="pgroup">
+      <strong>Fault injection</strong>
+      <button class="pbtn toggle" id="f-occl" aria-pressed="false">Occlusion: off</button>
+      <button class="pbtn toggle" id="f-stuck" aria-pressed="false">Pressure sensor stuck: off</button>
+      <label class="field">Air bubble (µL)<span class="inline"><input id="air" type="number" value="80" min="1"><button class="pbtn" id="f-air">Inject</button></span></label>
+      <label class="field">Motor drift (× rate) <output id="drift-v">1.00</output><input id="drift" type="range" min="0.8" max="1.4" step="0.01" value="1"></label>
+      <label class="field">Controller hang (s)<span class="inline"><input id="hang" type="number" value="2" min="0.1" step="0.1"><button class="pbtn" id="f-hang">Inject</button></span></label>
+      <label class="field">Reservoir (mL)<span class="inline"><input id="res" type="number" value="12" min="0"><button class="pbtn" id="f-res">Set</button></span></label>
+      <button class="pbtn" id="f-corrupt">Corrupt command 900 mL/h</button>
+    </div>
+    <div class="pgroup">
+      <strong>Instruments</strong>
+      <dl class="inst"><dt>Line pressure</dt><dd id="i-p">–</dd><dt>Motor output</dt><dd id="i-m">–</dd><dt>Delivered</dt><dd id="i-d">–</dd><dt>Reservoir</dt><dd id="i-r">–</dd></dl>
+      <p class="meta" style="margin:4px 0 0">Reference measurements, independent of the pump's own sensors.</p>
+    </div>
+  </section>
+</div>
+
+<div class="cols" style="margin-top:22px" id="bottom" hidden>
+  <section><h2>CAN trace <span class="meta">(decoded with pump.dbc)</span></h2><div class="can" id="trace" style="height:260px;overflow:auto;white-space:pre" aria-live="off"></div></section>
+  <section><h2>Session log <button class="pbtn" id="export" style="margin-left:8px">Export as test evidence</button></h2><div class="sheet" id="log" style="height:260px;overflow-y:auto;font-size:.9rem"></div></section>
+</div>
+
+<h2>Try this</h2>
+<ol class="meta" style="max-width:75ch">
+  <li>Switch on, send PROGRAM (100 mL/h, 50 mL), Prime, wait 3 s, Start.</li>
+  <li>Turn Occlusion on and watch pressure climb past 300 mmHg, the red OCCLUSION alarm, and the motor reversing to relieve pressure (SRS-101, SRS-102).</li>
+  <li>Silence: audio pauses for 120 s at most (SRS-202). Turn Occlusion off, Acknowledge, then Resume.</li>
+  <li>Try a 40 µL and then a 50 µL air bubble (SRS-103 boundary), or a 2 s controller hang (watchdog, SRS-108).</li>
+</ol>
+{% endblock %}
+{% block script %}
+<style>
+.panel{display:grid;grid-template-columns:230px minmax(0,1fr) 250px;gap:16px;align-items:start}
+.pcol{display:flex;flex-direction:column;gap:12px}
+.pgroup{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pbtn{font:inherit;font-size:.88rem;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:#f8fbfc;color:var(--ink);cursor:pointer}
+.pbtn:hover{border-color:var(--ink-2)}.pbtn:active{transform:translateY(1px)}
+.pbtn.power[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.pbtn.toggle[aria-pressed="true"]{background:var(--hi-bg);border-color:var(--hi);color:#a3172b}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pgrid .wide{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:3px;font-size:.84rem;color:var(--ink-2)}
+.field input[type=number]{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;width:100%}
+.inline{display:flex;gap:6px}.inline input{flex:1}
+.check{font-size:.84rem;color:var(--ink-2);display:flex;gap:6px;align-items:center}
+.led{width:14px;height:14px;border-radius:50%;background:#c8d2d9}.led.on{background:var(--ok);box-shadow:0 0 0 4px rgba(46,158,91,.2)}
+.device{background:#0b1a24;border-radius:14px;padding:14px 18px;color:#d9f7e6;border:6px solid #23313b}
+.dev-top,.dev-foot{display:flex;justify-content:space-between;font:12px var(--mono);color:#7fa59a}
+.dev-alarm{margin:10px 0;padding:8px 12px;border-radius:6px;font:600 15px var(--mono);background:#13303a;color:#7fa59a}
+.dev-alarm.hi{background:var(--hi);color:#fff}.dev-alarm.med{background:var(--med);color:#3a2c00}.dev-alarm.low{background:var(--low);color:#062a36}
+.dev-alarm.blink{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.dev-alarm.blink{animation:none}}
+.dev-state{font:600 30px var(--mono);color:#4be38a;letter-spacing:.04em}
+.dev-read{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 10px}
+.dev-read span{font:600 26px var(--mono);color:#fff;display:block}.dev-read small{font:12px var(--sans);color:#7fa59a}
+.scope{background:var(--panel);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+#scope{width:100%;height:auto;background:#0b1a24;border-radius:8px}
+.seg{display:flex;gap:4px}.seg button{font:inherit;font-size:.82rem;padding:3px 10px;border-radius:6px;border:1px solid var(--panel-line);background:transparent;color:var(--panel-text);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--panel-text);color:var(--panel)}
+.inst{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:.88rem}.inst dt{color:var(--ink-2)}.inst dd{margin:0;text-align:right;font:500 .9rem var(--mono)}
+#log div{padding:3px 0;border-bottom:1px solid var(--line)}#log .alarm{color:#a3172b}#log .fault{color:#7a5b00}#log .power{color:#1d6b3d}
+@media (max-width:1100px){.panel{grid-template-columns:1fr}}
+</style>
+<script>
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const PYODIDE = params.get("pyodide") || "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/";
+  const $ = id => document.getElementById(id);
+  const loading = $("loading");
+  try {
+    await new Promise((ok, fail) => { const s = document.createElement("script"); s.src = PYODIDE + "pyodide.js"; s.onload = ok; s.onerror = fail; document.head.appendChild(s); });
+    const py = await loadPyodide({ indexURL: PYODIDE });
+    loading.textContent = "Loading the pump software…";
+    const files = await (await fetch("py/manifest.json")).json();
+    py.FS.mkdirTree("/bench/pump");
+    for (const f of files) py.FS.writeFile("/bench/pump/" + f, await (await fetch("py/pump/" + f)).text());
+    py.runPython("import sys; sys.path.insert(0, '/bench'); from pump.panel import PanelSession; S = PanelSession()");
+    window.S = py.globals.get("S");
+  } catch (e) {
+    loading.className = "callout warn";
+    loading.textContent = "The bench could not start in this browser (" + e + "). Use a recent Chrome, Edge or Firefox, or run `python -m pump` locally.";
+    return;
+  }
+  loading.hidden = true; $("panel").hidden = false; $("bottom").hidden = false;
+
+  let speed = 1, on = false;
+  const hist = [], traceEl = $("trace"), ctx = $("scope").getContext("2d");
+  const fmt = v => Number.isInteger(v) ? v : (+v).toFixed(1);
+  const S = window.S;
+
+  $("power").onclick = () => { on = !on; S.power(on); $("power").setAttribute("aria-pressed", on); $("power").textContent = on ? "Switch off" : "Switch on"; $("led").classList.toggle("on", on); if (!on) hist.length = 0; };
+  document.querySelectorAll("[data-cmd]").forEach(b => b.onclick = () => S.command(b.dataset.cmd, +$("rate").value, +$("vtbi").value, $("confirm").checked));
+  document.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => { speed = +b.dataset.speed; document.querySelectorAll("[data-speed]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+  const toggle = (btn, onName, offName, label) => { btn.onclick = () => { const st = btn.getAttribute("aria-pressed") !== "true"; S.fault(st ? onName : offName, 0); btn.setAttribute("aria-pressed", st); btn.textContent = label + (st ? ": ON" : ": off"); }; };
+  toggle($("f-occl"), "occlusion_on", "occlusion_off", "Occlusion");
+  toggle($("f-stuck"), "sensor_stuck", "sensor_ok", "Pressure sensor stuck");
+  $("f-air").onclick = () => S.fault("air_bubble", +$("air").value);
+  $("f-hang").onclick = () => S.fault("controller_hang", +$("hang").value);
+  $("f-res").onclick = () => S.fault("reservoir", +$("res").value);
+  $("f-corrupt").onclick = () => S.fault("corrupt_command", 900);
+  $("drift").oninput = () => { $("drift-v").textContent = (+$("drift").value).toFixed(2); S.fault("motor_drift", +$("drift").value); };
+  $("export").onclick = () => { const blob = new Blob([S.export_log()], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "bench-session-log.json"; a.click(); };
+
+  function draw() {
+    const W = 760, H = 220, pl = 40; ctx.clearRect(0, 0, W, H);
+    ctx.font = "11px monospace"; ctx.fillStyle = "#7f9aab"; ctx.strokeStyle = "#1c3443"; ctx.lineWidth = 1;
+    for (let p = 0; p <= 500; p += 100) { const y = H - 14 - p / 500 * (H - 24); ctx.beginPath(); ctx.moveTo(pl, y); ctx.lineTo(W, y); ctx.stroke(); ctx.fillText(p, 6, y + 4); }
+    ctx.fillStyle = "#6fa8dc"; ctx.textAlign = "right";
+    for (const m of [-100, 0, 100, 300, 500]) ctx.fillText(m + " mL/h", W - 4, H - 14 - (m + 150) / 650 * (H - 24) + 4);
+    ctx.textAlign = "left";
+    const ly = H - 14 - 300 / 500 * (H - 24); ctx.strokeStyle = "#d7263d"; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(pl, ly); ctx.lineTo(W, ly); ctx.stroke(); ctx.setLineDash([]);
+    if (hist.length < 2) return;
+    const t0 = hist[0].t, span = Math.max(30, hist[hist.length - 1].t - t0);
+    const X = t => pl + (t - t0) / span * (W - pl - 4);
+    const line = (key, color, scale, base) => { ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath(); hist.forEach((h, i) => { const y = base(h[key] * scale); i ? ctx.lineTo(X(h.t), y) : ctx.moveTo(X(h.t), y); }); ctx.stroke(); };
+    line("m", "#2f7fbf", 1, v => H - 14 - (v + 150) / 650 * (H - 24));
+    line("p", "#4be38a", 1, v => H - 14 - Math.min(v, 500) / 500 * (H - 24));
+  }
+
+  function render(s) {
+    $("clock").textContent = "t = " + s.t.toFixed(1) + " s";
+    if (!s.power) { $("state").textContent = "OFF"; ["r-rate", "r-vol", "r-press"].forEach(i => $(i).textContent = "–"); $("alarm").className = "dev-alarm"; $("alarm").textContent = "No power"; }
+    else {
+      const d = s.display; $("state").textContent = d.state; $("r-rate").textContent = d.rate.toFixed(1); $("r-vol").textContent = d.volume.toFixed(1); $("r-press").textContent = d.pressure.toFixed(0);
+      $("err").textContent = "Last command: " + (d.error === "NONE" ? "OK" : d.error);
+      $("audio").textContent = "Audio: " + (s.audible ? "ON" : (s.silenced ? "silenced" : "–"));
+      const a = s.alarms[0], el = $("alarm");
+      if (a) { const c = { HIGH: "hi", MEDIUM: "med", LOW: "low" }[a.priority]; el.className = "dev-alarm " + c + (a.priority === "HIGH" && s.audible ? " blink" : ""); el.textContent = a.name + " (" + a.priority.toLowerCase() + ")" + (s.alarms.length > 1 ? "  +" + (s.alarms.length - 1) + " more" : ""); }
+      else { el.className = "dev-alarm"; el.textContent = "No active alarm"; }
+      const i = s.instruments; $("i-p").textContent = i.line_pressure + " mmHg"; $("i-m").textContent = i.motor_output + " mL/h"; $("i-d").textContent = i.delivered_ml + " mL"; $("i-r").textContent = i.reservoir_ml + " mL";
+      hist.push({ t: s.t, p: i.line_pressure, m: i.motor_output }); while (hist.length && hist[hist.length - 1].t - hist[0].t > 60) hist.shift();
+      for (const f of s.frames) { const div = document.createElement("div"); if (f.name === "PUMP_ALARM") div.className = "alarm"; div.textContent = f.t.toFixed(2).padStart(8) + "s  " + f.name.padEnd(12) + " " + Object.entries(f.signals).map(([k, v]) => k + "=" + fmt(v)).join(" "); traceEl.appendChild(div); }
+      while (traceEl.children.length > 150) traceEl.firstChild.remove(); traceEl.scrollTop = traceEl.scrollHeight;
+    }
+    $("log").innerHTML = ""; for (const e of s.log.slice().reverse()) { const div = document.createElement("div"); div.className = e.kind; div.textContent = e.t.toFixed(1) + " s  " + e.text; $("log").appendChild(div); }
+    draw();
+  }
+  setInterval(() => render(JSON.parse(S.step(0.1 * speed))), 100);
+})();
+</script>
+{% endblock %}

@@ -246,6 +246,16 @@ def write_badges(kpi: dict[str, Any], out: Path) -> None:
         (out / f"{key}.json").write_text(json.dumps(payload), encoding="utf-8")
 
 
+def copy_pump_sources(out: Path) -> None:
+    """Ship the unchanged pump package to the browser panel (Pyodide)."""
+    src = Path(__file__).resolve().parents[2] / "src" / "pump"
+    (out / "pump").mkdir(parents=True, exist_ok=True)
+    files = sorted(p.name for p in src.iterdir() if p.suffix in (".py", ".dbc") and p.name != "__main__.py")
+    for name in files:
+        shutil.copy(src / name, out / "pump" / name)
+    (out / "manifest.json").write_text(json.dumps(files), encoding="utf-8")
+
+
 # ----------------------------------------------------------------------------- render
 def render_portal(model: Model, out: Path) -> None:
     if out.exists():
@@ -306,6 +316,7 @@ def render_portal(model: Model, out: Path) -> None:
         "releases.html": "releases.html.j2",
         "lifecycle.html": "lifecycle.html.j2",
         "bench.html": "bench.html.j2",
+        "panel.html": "panel.html.j2",
         "mapping.html": "mapping.html.j2",
     }
     for filename, template in pages.items():
@@ -317,6 +328,7 @@ def render_portal(model: Model, out: Path) -> None:
             tpl.render(page="requirements", root="../", rv=rv, **ctx), encoding="utf-8"
         )
     write_badges(ctx["kpi"], out / "badges")
+    copy_pump_sources(out / "py")
     shutil.copy(TEMPLATES / "style.css", out / "style.css")
     shutil.copytree(TEMPLATES / "fonts", out / "fonts")
     (out / ".nojekyll").write_text("", encoding="utf-8")

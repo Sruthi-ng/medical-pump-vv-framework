@@ -10,7 +10,7 @@
 | Repository | `Sruthi-ng/medical-pump-vv-framework` (public) |
 | Customer / owner | Sruthi (V&V / Test Engineer) |
 | Builder | Claude (AI assistant), working autonomously against this Bible |
-| Bible version | 1.2 — 2026-12-15 |
+| Bible version | 1.3 — 2026-12-15 |
 | Status | ✅ All phases complete — living project, weekly loop active (§8) |
 
 ---
@@ -45,6 +45,8 @@ These are the acceptance criteria for the whole project. Every phase traces to t
 | **CR-13** | Honest claims: *"modelled on"* standards, never *"compliant with"* | Text review of README/portal/docs |
 | **CR-14** | Every phase: explained before building, summarised after, with one interview talking point | Phase reports in chat |
 | **CR-15** | All project text in English | Text review |
+| **CR-16** | Interactive bench panel (CANoe-panel style) for manual testing: power, program, commands, fault injection, live display, live signals, decoded CAN trace; runs the real pump code in the browser; session log export as manual test evidence | Portal *Bench panel* page works in a browser |
+| **CR-17** | DOORS-like use without YAML: every requirement page has "Request a change" and "Report a defect" buttons opening pre-filled issue forms | Buttons open the right forms |
 
 ## 3. System overview
 
@@ -158,6 +160,15 @@ Each phase: **Plan → Build → Self-verify (exit criteria) → Push → Report
 5. Fix with `Fixes #<defect>` → **v1.1.1**: CI green, defect auto-closed, release published.
 - **Exit:** portal requirement, releases and lifecycle pages show the full story.
 
+### Phase 9 — Interactive bench panel and requirement actions (CR-16, CR-17)
+- `panel.html` in the portal: Pyodide (Python in the browser, free CDN) runs `pump` unchanged; commands are sent as
+  PUMP_CMD frames, display and trace come from PUMP_STATUS / PUMP_ALARM frames decoded with `pump.dbc`.
+- Browser fallback for the CAN layer (`pump/canlite.py`): minimal DBC codec + in-memory bus, used only where
+  `cantools` / `python-can` cannot load. A parity test proves it encodes/decodes identically to `cantools` (tool qualification).
+- Bench power switch (KL30-style), speed 1×/5×/20×, session log export (JSON) as manual test evidence.
+- "Request a change" / "Report a defect" buttons on each requirement page.
+- **Exit:** panel verified in a headless browser (power on → infuse → occlusion → alarm → acknowledge); all CI gates green.
+
 ### Phase 8 — Visual README (CR-05, 12, 13)
 - Animated SVG banner, live badges, Mermaid architecture/state/traceability diagrams (colour-coded), risk heat map, auto-captured portal screenshots, test-run GIF, GitHub callouts, real-world mapping, quick start, interview-ready "How it works".
 - **Exit:** README renders correctly on GitHub; every claim honest (CR-13).
@@ -180,6 +191,7 @@ Writing all code/docs/tests · running and fixing tests until green · README vi
 
 | Event | Customer does | System does |
 |---|---|---|
+| Manual / exploratory test | Opens the portal *Bench panel* | Real pump code runs in the browser; session log exported as evidence |
 | Monday | nothing | Regression run → history → portal refresh → summary issue (GitHub email) |
 | Requirement changes | Tells Claude in chat, or edits YAML on GitHub | PR → impact comment → suspect tests → re-run → portal |
 | Issue found | Fills Defect form (requirement dropdown) | Labels, links to requirement page |
@@ -209,11 +221,13 @@ Writing all code/docs/tests · running and fixing tests until green · README vi
 | 6 CI/CD and automation | ✅ Done (Pages enabled by customer, M2) | 2026-12-15 |
 | 7 Lifecycle demo | ✅ Done: v1.0.0 → CR #2 → v1.1.0 blocked, defect #3 → v1.1.1 released, #3 auto-closed | 2026-12-15 |
 | 8 Visual README | ✅ Done | 2026-12-15 |
+| 9 Bench panel and requirement actions | ✅ Done (verified headless: power → infuse → occlusion → silence → ack) | 2026-12-15 |
 
 ## 11. Change log
 
 | Version | Date | Change | Requested by |
 |---|---|---|---|
 | 1.0 | 2026-12-15 | Initial Bible: scope, CRs, phases, automation, rules | Sruthi |
+| 1.3 | 2026-12-15 | CR-16 interactive bench panel, CR-17 requirement action buttons, Phase 9 | Sruthi |
 | 1.2 | 2026-12-15 | Releases cut by CI on version change instead of hand-pushed tags (Claude's Git access cannot push tags; also a stricter process) | Claude |
 | 1.1 | 2026-12-15 | Detailed Phase 6/7 design: issues-as-code, impact on `cr/*` branches, weekly trigger, release gate, deliberate red build in the demo | Claude (design detail within existing CRs) |
