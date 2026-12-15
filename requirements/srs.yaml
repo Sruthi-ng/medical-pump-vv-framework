@@ -123,7 +123,7 @@ requirements:
   # -------------------------------------------------------------------- safety
   - id: SRS-101
     title: Downstream occlusion detection
-    text: The pump shall raise a high-priority OCCLUSION alarm and stop the motor within 5.0 s after the downstream line pressure exceeds 300 mmHg.
+    text: The pump shall raise a high-priority OCCLUSION alarm and stop the motor within 3.0 s after the downstream line pressure exceeds 300 mmHg.
     type: safety
     hazards: [HAZ-02]
     priority: must

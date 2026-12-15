@@ -10,7 +10,7 @@ from tests.adapters.base import BenchAdapter
 from tests.conftest import start_infusion
 
 OCCLUSION_PRESSURE_MMHG = 300.0  # SRS-101
-OCCLUSION_ALARM_LIMIT_S = 5.0  # SRS-101
+OCCLUSION_ALARM_LIMIT_S = 3.0  # SRS-101 (CR-001: was 5.0 s)
 SILENCE_MAX_S = 120.0  # SRS-202
 PAUSE_REMINDER_S = 120.0  # SRS-206
 
