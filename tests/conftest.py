@@ -71,7 +71,7 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
     server, repo = os.environ.get("GITHUB_SERVER_URL", ""), os.environ.get("GITHUB_REPOSITORY", "")
     payload = {
         "version": f"v{__version__}",
-        "ref": os.environ.get("GITHUB_REF_NAME", "local"),
+        "ref": os.environ.get("VV_REF") or os.environ.get("GITHUB_REF_NAME", "local"),
         "commit": os.environ.get("GITHUB_SHA", "local")[:7],
         "trigger": os.environ.get("VV_TRIGGER", os.environ.get("GITHUB_EVENT_NAME", "local")),
         "run_id": f"{run_id}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}" if run_id else "",

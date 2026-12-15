@@ -10,7 +10,7 @@
 | Repository | `Sruthi-ng/medical-pump-vv-framework` (public) |
 | Customer / owner | Sruthi (V&V / Test Engineer) |
 | Builder | Claude (AI assistant), working autonomously against this Bible |
-| Bible version | 1.1 — 2026-12-15 |
+| Bible version | 1.2 — 2026-12-15 |
 | Status | Phase 6 in progress (see §10) |
 
 ---
@@ -140,17 +140,19 @@ Each phase: **Plan → Build → Self-verify (exit criteria) → Push → Report
 - `impact.yml` — branch `cr/<issue>-<topic>` or a PR touching requirements → impact analysis comment on the
   issue/PR and `status:suspect` label.
 - `scenario.yml` — "Run scenario" button (fault dropdown) → verdict against the requirement + waveform artifact.
-- `release.yml` — tag `v*` → verification run, V&V summary, release gate (`check --release`: no failures,
-  no suspect requirement) → GitHub release with the V&V summary as notes. Failed gate = no release.
+- **Release job (in `ci.yml`)** — a push to `main` whose `pump.__version__` has no release yet is a
+  *release candidate*: its run is recorded under that version, then the release gate runs
+  (`check --release`: no failures, no suspect requirement). Pass → CI creates the tag and the GitHub release
+  with the V&V summary as notes. Fail → no tag, "not releasable". Nobody pushes tags by hand.
 - `.devcontainer/` for Codespaces.
 - **Exit:** all workflows green on GitHub; portal live (after customer action M2).
 
 ### Phase 7 — Lifecycle demo: real history (CR-09, 10)
-1. Tag **v1.0.0** → released with V&V summary.
+1. Version 1.0.0 on `main` → CI releases **v1.0.0** with the V&V summary.
 2. Change request raised as issue via `ops/requests/CR-001.yml`: tighten SRS-101 occlusion alarm 5.0 s → 3.0 s.
 3. Branch `cr/<n>-occlusion-3s` changes SRS-101 → impact comment, linked tests **suspect**.
 4. Development + test update on the branch (detection debounce, test limit 3.0 s, `trace review SRS-101`),
-   version 1.1.0, merged to `main` and tagged **v1.1.0**. The refactor carries a seeded regression in the
+   version 1.1.0, merged to `main` (release candidate **v1.1.0**). The refactor carries a seeded regression in the
    pressure plausibility check → CI fails → **defect auto-raised**, release gate blocks v1.1.0 (not releasable).
    *Documented exception to rule §9.3: this one red build on `main` is deliberate, to demonstrate the gate.*
 5. Fix with `Fixes #<defect>` → **v1.1.1**: CI green, defect auto-closed, release published.
@@ -213,4 +215,5 @@ Writing all code/docs/tests · running and fixing tests until green · requireme
 | Version | Date | Change | Requested by |
 |---|---|---|---|
 | 1.0 | 2026-12-15 | Initial Bible: scope, CRs, phases, automation, rules | Sruthi |
+| 1.2 | 2026-12-15 | Releases cut by CI on version change instead of hand-pushed tags (Claude's Git access cannot push tags; also a stricter process) | Claude |
 | 1.1 | 2026-12-15 | Detailed Phase 6/7 design: issues-as-code, impact on `cr/*` branches, weekly trigger, release gate, deliberate red build in the demo | Claude (design detail within existing CRs) |
