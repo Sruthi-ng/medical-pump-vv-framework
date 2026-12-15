@@ -1,7 +1,7 @@
 id: CR-001
 title: "[CR] SRS-101: tighten occlusion alarm time from 5.0 s to 3.0 s"
 labels: [type:change-request, team:requirements, sev:critical]
-state: open
+state: closed
 body: |
   ### Affected requirement(s)
   SRS-101 — Downstream occlusion detection

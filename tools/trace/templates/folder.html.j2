@@ -24,7 +24,7 @@
 <td><span class="chip {{ rv.req.type }}">{{ rv.req.type }}</span></td><td class="{{ 'warn-text' if rv.suspect }}">{{ rv.review }}</td>
 <td><span class="chip {{ rv.verdict }}">{{ rv.verdict }}</span></td>
 <td>{% set sv = sysmap[rv.req.parent] %}{{ chip(sv.sys.id, sv.sys.id ~ '.html', sv.verdict) }}{% for h in rv.hazards %}{{ chip(h.id, h.id ~ '.html', m.hazard_verdict(h)) }}{% endfor %}</td>
-<td>{% for b in req_tcs[rv.req.id] %}{{ chip(b, b ~ '.html', tc_status(b)) }}{% else %}{% if rv.req.is_active %}<span class="chip failed">no test</span>{% else %}<span class="meta">retired</span>{% endif %}{% endfor %}</td></tr>{% endfor %}
+<td>{% for b in req_tcs[rv.req.id] %}{{ chip(b, b ~ '.html', 'suspect' if rv.suspect else tc_status(b)) }}{% else %}{% if rv.req.is_active %}<span class="chip failed">no test</span>{% else %}<span class="meta">retired</span>{% endif %}{% endfor %}</td></tr>{% endfor %}
 {% elif folder.kind == 'risk' %}
 <thead><tr><th>ID</th><th>Hazard</th><th>Initial</th><th>Residual</th><th>Verification</th><th>Child links (risk controls)</th></tr></thead><tbody>
 {% for h in folder.objects %}<tr data-text="{{ (h.id ~ ' ' ~ h.title ~ ' ' ~ h.hazardous_situation) | lower }}">

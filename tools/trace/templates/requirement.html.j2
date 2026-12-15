@@ -6,7 +6,7 @@
 <p class="meta"><a href="index.html">Module</a> / <a href="folder-srs.html">Software requirements</a> / <a href="folder-{{ rv.req.type }}.html">{{ rv.req.type | capitalize }}</a> / {{ rv.req.id }}</p>
 {% set up = [{'type': 'satisfies', 'id': sv.sys.id, 'title': sv.sys.title, 'href': sv.sys.id ~ '.html', 'status': sv.verdict}] %}
 {% for h in rv.hazards %}{% set _ = up.append({'type': 'mitigates', 'id': h.id, 'title': h.title, 'href': h.id ~ '.html', 'status': m.hazard_verdict(h)}) %}{% endfor %}
-{% set down = [] %}{% for b in req_tcs[rv.req.id] %}{% set _ = down.append({'type': 'verified by', 'id': b, 'title': tc_groups[b][0].title[:56] ~ ('…' if tc_groups[b][0].title | length > 56 else ''), 'href': b ~ '.html', 'status': tc_status(b)}) %}{% endfor %}
+{% set down = [] %}{% for b in req_tcs[rv.req.id] %}{% set _ = down.append({'type': 'verified by', 'id': b, 'title': tc_groups[b][0].title[:56] ~ ('…' if tc_groups[b][0].title | length > 56 else ''), 'href': b ~ '.html', 'status': 'suspect' if rv.suspect else tc_status(b)}) %}{% endfor %}
 {% call box('Software requirement · ' ~ rv.req.type, rv.req.id, rv.req.title, rv.verdict, up, down) %}
 {{ tablist([('requirement', 'Requirement'), ('links', 'Links (' ~ (up | length + down | length) ~ ')'), ('verification', 'Verification'), ('history', 'History and issues (' ~ rv.issues | length ~ ')')]) }}
 <section role="tabpanel" id="tab-requirement" aria-labelledby="t-requirement">

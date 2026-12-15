@@ -25,7 +25,7 @@ class PumpConfig:
     backoff_target_mmhg: float = 100.0
     backoff_rate_mlh: float = 100.0
     # SRS-103 — air-in-line
-    air_alarm_ul: float = 50.0
+    air_alarm_ul: float = 40.0  # SRS-103 (was 50.0, see work item #4)
     # SRS-104 — pressure plausibility
     stuck_window_s: float = 10.0
     stuck_min_variation_mmhg: float = 0.2
