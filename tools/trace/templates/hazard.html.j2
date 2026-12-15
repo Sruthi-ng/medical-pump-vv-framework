@@ -1,15 +1,18 @@
 {% extends "module.html.j2" %}
-{% from "objectbox.html.j2" import box %}
+{% from "objectbox.html.j2" import box, tablist, links_table %}
 {% block title %}{{ h.id }}{% endblock %}
 {% block content %}
 <p class="meta"><a href="index.html">Module</a> / <a href="folder-risk.html">Risk analysis</a> / {{ h.id }}</p>
-{% set down = [] %}{% for c in h.controls %}{% set rv = m.req(c) %}{% set _ = down.append({'id': c, 'title': rv.req.title, 'href': c ~ '.html', 'status': rv.verdict}) %}{% endfor %}
-{% call box('Hazard · risk analysis', h.id, h.title, m.hazard_verdict(h), [], down, 'Traces up to', 'Controlled by (safety requirements)') %}
+{% set down = [] %}{% for c in h.controls %}{% set rv = m.req(c) %}{% set _ = down.append({'type': 'mitigated by', 'id': c, 'title': rv.req.title, 'href': c ~ '.html', 'status': rv.verdict}) %}{% endfor %}
+{% call box('Hazard · risk analysis', h.id, h.title, m.hazard_verdict(h), [], down) %}
+{{ tablist([('overview', 'Hazard'), ('links', 'Links (' ~ down | length ~ ')')]) }}
+<section role="tabpanel" id="tab-overview" aria-labelledby="t-overview"><h2 class="panel-h">Hazard</h2>
 <p class="obox-text">{{ h.hazardous_situation }}. Harm: {{ h.harm }}.</p>
 <table class="attrs"><tbody>
 <tr><th>Initial risk</th><td><span class="chip {{ h.initial_risk }}-risk">{{ h.initial_risk | lower }}</span> S{{ h.initial.severity }} × P{{ h.initial.probability }}</td><th>Residual risk</th><td><span class="chip {{ h.residual_risk }}-risk">{{ h.residual_risk | lower }}</span> S{{ h.residual.severity }} × P{{ h.residual.probability }}</td></tr>
 <tr><th>Causes</th><td colspan="3">{{ h.causes | join('; ') }}</td></tr>
 {% if h.benefit_risk %}<tr><th>ALARP / benefit-risk</th><td colspan="3">{{ h.benefit_risk }}</td></tr>{% endif %}
-</tbody></table>
+</tbody></table></section>
+<section role="tabpanel" id="tab-links" aria-labelledby="t-links"><h2 class="panel-h">Links</h2>{{ links_table([], down) }}</section>
 {% endcall %}
 {% endblock %}

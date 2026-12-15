@@ -10,7 +10,7 @@
 | Repository | `Sruthi-ng/medical-pump-vv-framework` (public) |
 | Customer / owner | Sruthi (V&V / Test Engineer) |
 | Builder | Claude (AI assistant), working autonomously against this Bible |
-| Bible version | 1.5 — 2026-12-15 |
+| Bible version | 1.6 — 2026-12-15 |
 | Status | ✅ All phases complete — living project, weekly loop active (§8) |
 
 ---
@@ -49,6 +49,7 @@ These are the acceptance criteria for the whole project. Every phase traces to t
 | **CR-18** | DOORS-like requirements module: folder tree (system requirements, software requirements by type, risk analysis, test specification); object pages with attributes (status, review, verification, owner, last change), clickable parent links (system requirement, hazard) and child links (test cases), each coloured by verification status | Portal *Requirements* module |
 | **CR-19** | Test case specifications: preconditions, numbered steps with expected results, actual result (verdict + automatically recorded execution log + failure message), result history per version, link back to requirements | Portal test case pages |
 | **CR-20** | DOORS-style single object box: upstream links on top, object ID and title in the middle, downstream links below, then the object text, attributes and evidence, all in one card. Test cases written as realistic specifications: description, bench preconditions, test data, numbered steps with DBC signal names, values and tolerances | Portal object pages; test specs |
+| **CR-21** | Clearer DOORS-like navigation: expandable tree (+ / −) down to individual objects, links shown with direction and link type (satisfies, mitigates, verified by, implemented by) and a links table, object details split into tabs (essentials first; results, logs, history on demand) | Portal module pages |
 | **CR-17** | DOORS-like use without YAML: every requirement page has "Request a change" and "Report a defect" buttons opening pre-filled issue forms | Buttons open the right forms |
 
 ## 3. System overview
@@ -189,6 +190,14 @@ Each phase: **Plan → Build → Self-verify (exit criteria) → Push → Report
   Values only from what the bench really has (mL/h, mmHg, µL, s) — no invented signals.
 - **Exit:** every test spec has description, preconditions and steps with signal names; pages render; CI green.
 
+### Phase 12 — Expandable tree, typed links and tabbed object views (CR-21)
+- Tree: native expand/collapse (+ / −) per folder, objects listed with status dot; current object's path opened and highlighted;
+  expansion state remembered per browser.
+- Link rows labelled by direction and type; "Links" tab = link table (direction, type, object, title, status).
+- Tabs: SRS (Requirement · Links · Verification · History and issues), TC (Specification · Actual result · Links · History),
+  SYS / HAZ (Overview · Links). Without JavaScript all sections remain visible.
+- **Exit:** pages verified in a headless browser (tree toggles, tabs switch); CI green.
+
 ### Phase 8 — Visual README (CR-05, 12, 13)
 - Animated SVG banner, live badges, Mermaid architecture/state/traceability diagrams (colour-coded), risk heat map, auto-captured portal screenshots, test-run GIF, GitHub callouts, real-world mapping, quick start, interview-ready "How it works".
 - **Exit:** README renders correctly on GitHub; every claim honest (CR-13).
@@ -241,6 +250,7 @@ Writing all code/docs/tests · running and fixing tests until green · README vi
 | 6 CI/CD and automation | ✅ Done (Pages enabled by customer, M2) | 2026-12-15 |
 | 7 Lifecycle demo | ✅ Done: v1.0.0 → CR #2 → v1.1.0 blocked, defect #3 → v1.1.1 released, #3 auto-closed | 2026-12-15 |
 | 8 Visual README | ✅ Done | 2026-12-15 |
+| 12 Tree, typed links, tabs | ✅ Done (verified headless: tree path opens, tabs switch, expand/collapse all) | 2026-12-15 |
 | 11 Object box layout and realistic test specs | ✅ Done (42 specs with DBC signals) | 2026-12-15 |
 | 10 Requirements module and test specs | ✅ Done (6 SYS, 42 specified test cases, execution logs) | 2026-12-15 |
 | 9 Bench panel and requirement actions | ✅ Done (verified headless: power → infuse → occlusion → silence → ack) | 2026-12-15 |
@@ -250,6 +260,7 @@ Writing all code/docs/tests · running and fixing tests until green · README vi
 | Version | Date | Change | Requested by |
 |---|---|---|---|
 | 1.0 | 2026-12-15 | Initial Bible: scope, CRs, phases, automation, rules | Sruthi |
+| 1.6 | 2026-12-15 | CR-21 expandable tree, typed links, tabbed views, Phase 12 | Sruthi |
 | 1.5 | 2026-12-15 | CR-20 single object box, realistic test specifications, Phase 11 | Sruthi |
 | 1.4 | 2026-12-15 | CR-18 DOORS-like module with system requirement level, CR-19 test case specifications, Phase 10 | Sruthi |
 | 1.3 | 2026-12-15 | CR-16 interactive bench panel, CR-17 requirement action buttons, Phase 9 | Sruthi |

@@ -1,13 +1,14 @@
 {% extends "module.html.j2" %}
-{% from "objectbox.html.j2" import box %}
+{% from "objectbox.html.j2" import box, tablist, links_table %}
 {% block title %}{{ sv.sys.id }}{% endblock %}
 {% block content %}
 <p class="meta"><a href="index.html">Module</a> / <a href="folder-sys.html">System requirements</a> / {{ sv.sys.id }}</p>
-{% set down = [] %}{% for c in sv.children %}{% set _ = down.append({'id': c.req.id, 'title': c.req.title, 'href': c.req.id ~ '.html', 'status': c.verdict}) %}{% endfor %}
-{% call box('System requirement', sv.sys.id, sv.sys.title, sv.verdict, [], down, 'Traces up to', 'Refined by (software requirements)') %}
+{% set down = [] %}{% for c in sv.children %}{% set _ = down.append({'type': 'refined by', 'id': c.req.id, 'title': c.req.title, 'href': c.req.id ~ '.html', 'status': c.verdict}) %}{% endfor %}
+{% call box('System requirement', sv.sys.id, sv.sys.title, sv.verdict, [], down) %}
+{{ tablist([('overview', 'Requirement'), ('links', 'Links (' ~ down | length ~ ')')]) }}
+<section role="tabpanel" id="tab-overview" aria-labelledby="t-overview"><h2 class="panel-h">Requirement</h2>
 <p class="obox-text">{{ sv.sys.text }}</p>
-<table class="attrs"><tbody>
-<tr><th>Status</th><td>{{ sv.sys.status }}</td><th>Verification status</th><td><span class="chip {{ sv.verdict }}">{{ sv.verdict }}</span> rolled up from {{ sv.children | length }} software requirements</td></tr>
-</tbody></table>
+<table class="attrs"><tbody><tr><th>Status</th><td>{{ sv.sys.status }}</td><th>Verification status</th><td><span class="chip {{ sv.verdict }}">{{ sv.verdict }}</span> rolled up from {{ sv.children | length }} software requirements</td></tr></tbody></table></section>
+<section role="tabpanel" id="tab-links" aria-labelledby="t-links"><h2 class="panel-h">Links</h2>{{ links_table([], down) }}</section>
 {% endcall %}
 {% endblock %}

@@ -330,6 +330,37 @@ def render_module(env: Environment, model: Model, out: Path, ctx: dict[str, Any]
             statuses = [tc_status(b) for b in f["objects"]]
         f["status"], f["count"] = aggregate(statuses), len(f["objects"])
         f.setdefault("label", f["title"])
+
+    def objs(items: list[Any], kind: str) -> list[dict[str, str]]:
+        if kind == "sys":
+            return [{"id": o.sys.id, "title": o.sys.title, "status": o.verdict} for o in items]
+        if kind == "srs":
+            return [{"id": o.req.id, "title": o.req.title, "status": o.verdict} for o in items]
+        if kind == "risk":
+            return [{"id": o.id, "title": o.title, "status": model.hazard_verdict(o)} for o in items]
+        return [{"id": b, "title": groups[b][0].title, "status": tc_status(b)} for b in items]
+
+    def node(key: str, children: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+        f = folders[key]
+        return {
+            "key": key,
+            "label": f["label"],
+            "status": f["status"],
+            "count": f["count"],
+            "children": children or [],
+            "objects": [] if children else objs(f["objects"], f["kind"]),
+        }
+
+    tree = [
+        node("sys"),
+        node("srs", [node(k) for k in ("functional", "safety", "alarm")]),
+        node("risk"),
+        node("tests", [node(f"tests-{lv}") for lv in levels]),
+    ]
+    folders["sys"]["label"], folders["risk"]["label"] = "System requirements", "Risk analysis"
+    folders["tests"]["label"] = "Test specification"
+    for n in tree:
+        n["label"] = folders[n["key"]]["label"]
     checks = {
         "orphans": sum(not rv.req.parent for rv in model.requirements),
         "untested": sum(not req_tcs[rv.req.id] for rv in model.requirements),
@@ -350,6 +381,8 @@ def render_module(env: Environment, model: Model, out: Path, ctx: dict[str, Any]
         "tc_status": tc_status,
         "tc_reqs": tc_reqs,
         "sysmap": {sv.sys.id: sv for sv in model.systems},
+        "tree": tree,
+        "current_obj": "",
     }
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(
@@ -369,7 +402,8 @@ def render_module(env: Environment, model: Model, out: Path, ctx: dict[str, Any]
     ]
     for tpl, objects in pages:
         for name, current, extra in objects:
-            (out / f"{name}.html").write_text(tpl.render(current=current, **extra, **mctx), encoding="utf-8")
+            page_ctx = {**mctx, "current_obj": name}
+            (out / f"{name}.html").write_text(tpl.render(current=current, **extra, **page_ctx), encoding="utf-8")
     (out.parent / "requirements.html").write_text(
         '<!doctype html><meta http-equiv="refresh" content="0; url=req/index.html"><a href="req/index.html">Requirements</a>',
         encoding="utf-8",

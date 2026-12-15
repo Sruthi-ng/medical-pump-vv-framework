@@ -1,19 +1,42 @@
 {% extends "base.html.j2" %}
 {% macro chip(id, href, status, extra='') %}<a class="link-chip {{ status }}" href="{{ href }}" title="{{ id }}: {{ status }}">{{ id }}{{ extra }}</a>{% endmacro %}
-{% macro tree_item(key, label, href, status, count, depth=0) %}<a class="t-item{{ ' on' if current == key }}" style="padding-left:{{ 10 + depth * 16 }}px" href="{{ href }}"{% if current == key %} aria-current="page"{% endif %}><span class="sdot {{ status }}" aria-hidden="true"></span>{{ label }}<span class="t-count">{{ count }}</span></a>{% endmacro %}
+{% macro contains(n) %}{% if n.key == current or (n.objects | selectattr('id', 'equalto', current_obj) | list) %}1{% endif %}{% for c in n.children %}{{ contains(c) }}{% endfor %}{% endmacro %}
+{% macro tnode(n, depth) %}
+<details class="tnode" data-key="{{ n.key }}"{% if contains(n) %} open{% endif %}>
+  <summary style="padding-left:{{ 6 + depth * 14 }}px"><span class="tw" aria-hidden="true"></span><span class="sdot {{ n.status }}" aria-hidden="true"></span><a href="folder-{{ n.key }}.html" class="{{ 'on' if current == n.key }}">{{ n.label }}</a><span class="t-count">{{ n.count }}</span></summary>
+  {% for c in n.children %}{{ tnode(c, depth + 1) }}{% endfor %}
+  {% for o in n.objects %}<a class="tleaf{{ ' on' if current_obj == o.id }}" style="padding-left:{{ 34 + depth * 14 }}px" href="{{ o.id }}.html" title="{{ o.id }} {{ o.title }}: {{ o.status }}"{% if current_obj == o.id %} aria-current="page"{% endif %}><span class="sdot {{ o.status }}" aria-hidden="true"></span><span class="id">{{ o.id }}</span><span class="tl">{{ o.title }}</span></a>{% endfor %}
+</details>
+{% endmacro %}
 {% block body %}
 <div class="module">
   <nav class="tree" aria-label="Requirements module">
-    <div class="tree-head">Pump V&amp;V project</div>
-    {{ tree_item('all', 'Module overview', 'index.html', overall, '') }}
-    {{ tree_item('sys', 'System requirements', 'folder-sys.html', folders.sys.status, folders.sys.count) }}
-    {{ tree_item('srs', 'Software requirements', 'folder-srs.html', folders.srs.status, folders.srs.count) }}
-    {% for k in ['functional', 'safety', 'alarm'] %}{{ tree_item(k, folders[k].label, 'folder-' ~ k ~ '.html', folders[k].status, folders[k].count, 1) }}{% endfor %}
-    {{ tree_item('risk', 'Risk analysis (hazards)', 'folder-risk.html', folders.risk.status, folders.risk.count) }}
-    {{ tree_item('tests', 'Test specification', 'folder-tests.html', folders.tests.status, folders.tests.count) }}
-    {% for lv in levels %}{{ tree_item('tests-' ~ lv, lv | replace('_', ' ') | capitalize, 'folder-tests-' ~ lv ~ '.html', folders['tests-' ~ lv].status, folders['tests-' ~ lv].count, 1) }}{% endfor %}
+    <div class="tree-head"><a href="index.html">Pump V&amp;V project</a>
+      <span class="tree-tools"><button type="button" id="t-expand" title="Expand all" aria-label="Expand all">+</button><button type="button" id="t-collapse" title="Collapse all" aria-label="Collapse all">−</button></span></div>
+    {% for n in tree %}{{ tnode(n, 0) }}{% endfor %}
     <div class="tree-legend"><span class="sdot verified"></span>verified <span class="sdot failed"></span>failed <span class="sdot suspect"></span>review pending <span class="sdot untested"></span>untested</div>
   </nav>
   <div class="module-body">{% block content %}{% endblock %}</div>
 </div>
+{% endblock %}
+{% block script %}
+<script>
+(() => {
+  const nodes = [...document.querySelectorAll(".tnode")];
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem("vv-tree") || "{}"); } catch (e) {}
+  nodes.forEach(d => { if (!d.open && saved[d.dataset.key]) d.open = true;
+    d.addEventListener("toggle", () => { saved[d.dataset.key] = d.open; try { localStorage.setItem("vv-tree", JSON.stringify(saved)); } catch (e) {} }); });
+  document.getElementById("t-expand").onclick = () => nodes.forEach(d => d.open = true);
+  document.getElementById("t-collapse").onclick = () => nodes.forEach(d => d.open = false);
+  const on = document.querySelector(".tleaf.on"); if (on) on.scrollIntoView({ block: "nearest" });
+  document.querySelectorAll("[data-tabs]").forEach(box => {
+    const tabs = [...box.querySelectorAll('[role="tab"]')], panels = [...box.querySelectorAll('[role="tabpanel"]')];
+    box.classList.add("tabs-on");
+    const show = i => { tabs.forEach((t, j) => { t.setAttribute("aria-selected", i === j); t.tabIndex = i === j ? 0 : -1; }); panels.forEach((p, j) => p.hidden = i !== j); history.replaceState(null, "", "#" + tabs[i].dataset.tab); };
+    tabs.forEach((t, i) => { t.onclick = () => show(i); t.onkeydown = e => { if (e.key === "ArrowRight") { show((i + 1) % tabs.length); tabs[(i + 1) % tabs.length].focus(); } if (e.key === "ArrowLeft") { show((i - 1 + tabs.length) % tabs.length); tabs[(i - 1 + tabs.length) % tabs.length].focus(); } }; });
+    const start = tabs.findIndex(t => "#" + t.dataset.tab === location.hash); show(start >= 0 ? start : 0);
+  });
+})();
+</script>
+{% block pagescript %}{% endblock %}
 {% endblock %}

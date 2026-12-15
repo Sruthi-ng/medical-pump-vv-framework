@@ -1,9 +1,10 @@
-{# One DOORS-style object box: upstream links, object, downstream links, text, attributes, evidence. #}
-{% macro box(kind_label, oid, title, status, up, down, up_label='Traces up to', down_label='Traced down to') %}
+{# One DOORS-style object box: typed upstream links, object, typed downstream links, then tabbed detail. #}
+{% macro linkchip(l) %}<a class="link-chip {{ l.status }}" href="{{ l.href }}" title="{{ l.type }} {{ l.id }}: {{ l.status }}"><span class="ltype">{{ l.type }}</span><b>{{ l.id }}</b>&nbsp;{{ l.title }}</a>{% endmacro %}
+{% macro box(kind_label, oid, title, status, up, down) %}
 <article class="obox" aria-label="{{ oid }}">
   <div class="obox-row obox-up">
-    <span class="obox-label">{{ up_label }}</span>
-    <div class="obox-links">{% for l in up %}<a class="link-chip {{ l.status }}" href="{{ l.href }}" title="{{ l.id }}: {{ l.status }}"><b>{{ l.id }}</b>&nbsp;{{ l.title }}</a>{% else %}<span class="meta">Top of the chain</span>{% endfor %}</div>
+    <span class="obox-label"><span class="arrow" aria-hidden="true">▲</span> Upstream ({{ up | length }})</span>
+    <div class="obox-links">{% for l in up %}{{ linkchip(l) }}{% else %}<span class="meta">Top of the traceability chain</span>{% endfor %}</div>
   </div>
   <div class="obox-row obox-main">
     <div class="obox-kind">{{ kind_label }}</div>
@@ -11,9 +12,17 @@
     <h1 class="obox-title">{{ title }}</h1>
   </div>
   <div class="obox-row obox-down">
-    <span class="obox-label">{{ down_label }}</span>
-    <div class="obox-links">{% for l in down %}<a class="link-chip {{ l.status }}" href="{{ l.href }}" title="{{ l.id }}: {{ l.status }}"><b>{{ l.id }}</b>&nbsp;{{ l.title }}</a>{% else %}<span class="link-chip failed">no downstream link: verification gap</span>{% endfor %}</div>
+    <span class="obox-label"><span class="arrow" aria-hidden="true">▼</span> Downstream ({{ down | length }})</span>
+    <div class="obox-links">{% for l in down %}{{ linkchip(l) }}{% else %}<span class="link-chip failed">no downstream link: verification gap</span>{% endfor %}</div>
   </div>
-  <div class="obox-body">{{ caller() }}</div>
+  <div class="obox-body" data-tabs>{{ caller() }}</div>
 </article>
+{% endmacro %}
+{% macro tablist(tabs) %}<div class="tablist" role="tablist">{% for key, label in tabs %}<button type="button" role="tab" data-tab="{{ key }}" aria-controls="tab-{{ key }}" id="t-{{ key }}">{{ label }}</button>{% endfor %}</div>{% endmacro %}
+{% macro links_table(up, down) %}
+<table class="ltable"><thead><tr><th>Direction</th><th>Link type</th><th>Object</th><th>Title</th><th>Status</th></tr></thead><tbody>
+{% for l in up %}<tr><td>▲ upstream</td><td>{{ l.type }}</td><td><a class="id" href="{{ l.href }}">{{ l.id }}</a></td><td>{{ l.title }}</td><td><span class="chip {{ l.status }}">{{ l.status }}</span></td></tr>{% endfor %}
+{% for l in down %}<tr><td>▼ downstream</td><td>{{ l.type }}</td><td><a class="id" href="{{ l.href }}">{{ l.id }}</a></td><td>{{ l.title }}</td><td><span class="chip {{ l.status }}">{{ l.status }}</span></td></tr>{% endfor %}
+</tbody></table>
+<p class="meta">Link status is the verification status of the linked object. A red downstream link means a failed or missing verification.</p>
 {% endmacro %}

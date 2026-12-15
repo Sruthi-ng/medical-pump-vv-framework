@@ -38,4 +38,4 @@
 {% endif %}
 </tbody></table></section>
 {% endblock %}
-{% block script %}<script>const q=document.getElementById('q'),rows=[...document.querySelectorAll('#grid tbody tr')];q.addEventListener('input',()=>{const s=q.value.toLowerCase();rows.forEach(r=>r.hidden=s&&!r.dataset.text.includes(s));});</script>{% endblock %}
+{% block pagescript %}<script>const q=document.getElementById('q'),rows=[...document.querySelectorAll('#grid tbody tr')];q.addEventListener('input',()=>{const s=q.value.toLowerCase();rows.forEach(r=>r.hidden=s&&!r.dataset.text.includes(s));});</script>{% endblock %}

@@ -1,41 +1,45 @@
 {% extends "module.html.j2" %}
-{% from "objectbox.html.j2" import box %}
+{% from "objectbox.html.j2" import box, tablist, links_table %}
 {% block title %}{{ rv.req.id }}{% endblock %}
 {% block content %}
 {% set sv = sysmap[rv.req.parent] %}{% set repo = 'https://github.com/Sruthi-ng/medical-pump-vv-framework' %}
 <p class="meta"><a href="index.html">Module</a> / <a href="folder-srs.html">Software requirements</a> / <a href="folder-{{ rv.req.type }}.html">{{ rv.req.type | capitalize }}</a> / {{ rv.req.id }}</p>
-{% set up = [{'id': sv.sys.id, 'title': sv.sys.title, 'href': sv.sys.id ~ '.html', 'status': sv.verdict}] %}
-{% for h in rv.hazards %}{% set _ = up.append({'id': h.id, 'title': h.title, 'href': h.id ~ '.html', 'status': m.hazard_verdict(h)}) %}{% endfor %}
-{% set down = [] %}{% for b in req_tcs[rv.req.id] %}{% set _ = down.append({'id': b, 'title': tc_groups[b][0].title[:60] ~ ('…' if tc_groups[b][0].title | length > 60 else ''), 'href': b ~ '.html', 'status': tc_status(b)}) %}{% endfor %}
-{% call box('Software requirement · ' ~ rv.req.type, rv.req.id, rv.req.title, rv.verdict, up, down, 'Traces up to (system requirement, hazard)', 'Verified by (test cases)') %}
+{% set up = [{'type': 'satisfies', 'id': sv.sys.id, 'title': sv.sys.title, 'href': sv.sys.id ~ '.html', 'status': sv.verdict}] %}
+{% for h in rv.hazards %}{% set _ = up.append({'type': 'mitigates', 'id': h.id, 'title': h.title, 'href': h.id ~ '.html', 'status': m.hazard_verdict(h)}) %}{% endfor %}
+{% set down = [] %}{% for b in req_tcs[rv.req.id] %}{% set _ = down.append({'type': 'verified by', 'id': b, 'title': tc_groups[b][0].title[:56] ~ ('…' if tc_groups[b][0].title | length > 56 else ''), 'href': b ~ '.html', 'status': tc_status(b)}) %}{% endfor %}
+{% call box('Software requirement · ' ~ rv.req.type, rv.req.id, rv.req.title, rv.verdict, up, down) %}
+{{ tablist([('requirement', 'Requirement'), ('links', 'Links (' ~ (up | length + down | length) ~ ')'), ('verification', 'Verification'), ('history', 'History and issues (' ~ rv.issues | length ~ ')')]) }}
+<section role="tabpanel" id="tab-requirement" aria-labelledby="t-requirement">
+<h2 class="panel-h">Requirement</h2>
 <p class="obox-text">{{ rv.req.text }}</p>
-{% if rv.suspect %}<p class="callout warn">This requirement changed after its tests were last reviewed: the test team must re-review the linked test cases (<code>python -m tools.trace review {{ rv.req.id }}</code>).</p>{% endif %}
+{% if rv.suspect %}<p class="callout warn">Changed after its tests were last reviewed: the test team must re-review the linked test cases.</p>{% endif %}
 <table class="attrs"><tbody>
 <tr><th>Status</th><td>{{ rv.req.status }}</td><th>Review status</th><td class="{{ 'warn-text' if rv.suspect }}">{{ rv.review }}</td></tr>
 <tr><th>Verification status</th><td><span class="chip {{ rv.verdict }}">{{ rv.verdict }}</span></td><th>Verification method</th><td>{{ rv.req.verification }} (automated)</td></tr>
 <tr><th>Priority</th><td>{{ rv.req.priority }}</td><th>Owner</th><td>{{ rv.req.owner }} team</td></tr>
-<tr><th>Last change</th><td>{% if rv.changes %}{{ rv.changes[0].date | nice_date }} ({{ rv.changes[0].commit }}){% else %}—{% endif %}</td><th>Open issues</th><td>{{ rv.open_issues | length }} ({{ rv.issues | length }} total)</td></tr>
+<tr><th>Last change</th><td>{% if rv.changes %}{{ rv.changes[0].date | nice_date }}{% else %}—{% endif %}</td><th>Open issues</th><td>{{ rv.open_issues | length }}</td></tr>
 </tbody></table>
 <p class="actions">
   <a class="action" href="{{ repo }}/issues/new?template=change_request.yml&title={{ ('[CR] ' ~ rv.req.id ~ ': ') | urlencode }}&change={{ (rv.req.id ~ ': change ...\n\nCurrent text: ' ~ rv.req.text) | urlencode }}">Request a change</a>
   <a class="action" href="{{ repo }}/issues/new?template=defect.yml&title={{ ('[Defect] ' ~ rv.req.id ~ ': ') | urlencode }}&expected={{ rv.req.text | urlencode }}&version=v{{ version }}">Report a defect</a>
   <a class="action subtle" href="{{ repo }}/blob/main/requirements/srs.yaml">View source</a>
 </p>
-
-<h2 class="obox-h">Verification results per version</h2>
-{% if rv.tests %}
+</section>
+<section role="tabpanel" id="tab-links" aria-labelledby="t-links"><h2 class="panel-h">Links</h2>{{ links_table(up, down) }}</section>
+<section role="tabpanel" id="tab-verification" aria-labelledby="t-verification">
+<h2 class="panel-h">Verification</h2>
 <table><thead><tr><th>Test case</th><th>Level</th>{% for c in m.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
 {% for t in rv.tests if t.level != 'unit' %}<tr><td><a class="id" href="{{ t.base }}.html">{{ t.tc }}</a></td><td>{{ t.level | replace('_', ' ') }}</td>
 {% for c in m.columns %}{% set o = t.history.get(c, 'none') %}<td><span class="dot {{ 'suspect' if (rv.suspect and c == 'latest' and o == 'passed') else o }}" title="{{ c }}: {{ o }}"></span></td>{% endfor %}</tr>{% endfor %}
 </tbody></table>
-<p class="meta">Green passed · red failed · yellow suspect · empty circle not yet existing in that version.</p>
-{% endif %}
-
+<p class="meta">Each column is a software version. Green passed · red failed · yellow suspect · empty circle not yet existing.</p>
+</section>
+<section role="tabpanel" id="tab-history" aria-labelledby="t-history">
+<h2 class="panel-h">History and issues</h2>
 <div class="obox-split">
-<div><h2 class="obox-h">Linked issues</h2>
-{% for i in rv.issues %}<p><span class="chip {{ i.state }}">{{ i.state }}</span> <a href="{{ i.html_url }}">#{{ i.number }} {{ i.title }}</a></p>{% else %}<p class="meta">No issues reference this requirement.</p>{% endfor %}</div>
-<div><h2 class="obox-h">History</h2>
-<ul class="timeline">{% for ch in rv.changes %}<li class="{{ 'requirement' if ch.kind != 'baselined' else 'release' }}"><div class="when">{{ ch.date | nice_date }} · <span class="id">{{ ch.commit }}</span></div><div class="what">{{ ch.kind | capitalize }}: {{ ch.subject }}</div></li>{% else %}<li>No history available.</li>{% endfor %}</ul></div>
+<div><h3>Linked issues</h3>{% for i in rv.issues %}<p><span class="chip {{ i.state }}">{{ i.state }}</span> <a href="{{ i.html_url }}">#{{ i.number }} {{ i.title }}</a></p>{% else %}<p class="meta">No issues reference this requirement.</p>{% endfor %}</div>
+<div><h3>Change history</h3><ul class="timeline">{% for ch in rv.changes %}<li class="{{ 'requirement' if ch.kind != 'baselined' else 'release' }}"><div class="when">{{ ch.date | nice_date }} · <span class="id">{{ ch.commit }}</span></div><div class="what">{{ ch.kind | capitalize }}: {{ ch.subject }}</div></li>{% else %}<li>No history available.</li>{% endfor %}</ul></div>
 </div>
+</section>
 {% endcall %}
 {% endblock %}

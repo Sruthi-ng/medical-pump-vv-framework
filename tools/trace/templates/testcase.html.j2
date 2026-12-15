@@ -1,16 +1,18 @@
 {% extends "module.html.j2" %}
-{% from "objectbox.html.j2" import box %}
+{% from "objectbox.html.j2" import box, tablist, links_table %}
 {% block title %}{{ base }}{% endblock %}
 {% block content %}
 {% set t = group[0] %}{% set repo = 'https://github.com/Sruthi-ng/medical-pump-vv-framework' %}
 <p class="meta"><a href="index.html">Module</a> / <a href="folder-tests.html">Test specification</a> / <a href="folder-tests-{{ t.level }}.html">{{ t.level | replace('_', ' ') | capitalize }}</a> / {{ base }}</p>
 {% set up = [] %}{% set seen = [] %}
-{% for r in tc_reqs(base) %}{% set rv = m.req(r) %}{% set _ = up.append({'id': r, 'title': rv.req.title, 'href': r ~ '.html', 'status': rv.verdict}) %}{% endfor %}
-{% for r in tc_reqs(base) %}{% set rv = m.req(r) %}{% set sv = sysmap[rv.req.parent] %}{% if sv.sys.id not in seen %}{% set _ = seen.append(sv.sys.id) %}{% set _ = up.append({'id': sv.sys.id, 'title': sv.sys.title, 'href': sv.sys.id ~ '.html', 'status': sv.verdict}) %}{% endif %}{% for h in rv.hazards %}{% if h.id not in seen %}{% set _ = seen.append(h.id) %}{% set _ = up.append({'id': h.id, 'title': h.title, 'href': h.id ~ '.html', 'status': m.hazard_verdict(h)}) %}{% endif %}{% endfor %}{% endfor %}
+{% for r in tc_reqs(base) %}{% set rv = m.req(r) %}{% set _ = up.append({'type': 'verifies', 'id': r, 'title': rv.req.title, 'href': r ~ '.html', 'status': rv.verdict}) %}{% endfor %}
+{% for r in tc_reqs(base) %}{% set rv = m.req(r) %}{% set sv = sysmap[rv.req.parent] %}{% if sv.sys.id not in seen %}{% set _ = seen.append(sv.sys.id) %}{% set _ = up.append({'type': 'verifies (via ' ~ r ~ ')', 'id': sv.sys.id, 'title': sv.sys.title, 'href': sv.sys.id ~ '.html', 'status': sv.verdict}) %}{% endif %}{% for h in rv.hazards %}{% if h.id not in seen %}{% set _ = seen.append(h.id) %}{% set _ = up.append({'type': 'verifies control of', 'id': h.id, 'title': h.title, 'href': h.id ~ '.html', 'status': m.hazard_verdict(h)}) %}{% endif %}{% endfor %}{% endfor %}
 {% set script = t.source.split('#')[0] %}
-{% set down = [{'id': 'Automation', 'title': script ~ ' :: ' ~ t.nodeid.split('::')[-1].split('[')[0], 'href': repo ~ '/blob/main/' ~ t.source, 'status': tc_status(base)}] %}
-{% call box('Test case · ' ~ t.level | replace('_', ' '), base, t.spec.title or t.title, tc_status(base), up, down, 'Verifies (requirements, system requirement, hazard)', 'Implemented by (automation script)') %}
-{% if t.spec.description %}<h2 class="obox-h">Description</h2><p class="obox-text" style="font-size:1rem">{{ t.spec.description }}</p>{% endif %}
+{% set down = [{'type': 'implemented by', 'id': 'script', 'title': script ~ ' :: ' ~ t.nodeid.split('::')[-1].split('[')[0], 'href': repo ~ '/blob/main/' ~ t.source, 'status': tc_status(base)}] %}
+{% call box('Test case · ' ~ t.level | replace('_', ' '), base, t.spec.title or t.title, tc_status(base), up, down) %}
+{{ tablist([('spec', 'Specification'), ('actual', 'Actual result'), ('links', 'Links (' ~ (up | length + 1) ~ ')'), ('history', 'Result history')]) }}
+<section role="tabpanel" id="tab-spec" aria-labelledby="t-spec"><h2 class="panel-h">Specification</h2>
+{% if t.spec.description %}<p class="obox-text" style="font-size:1rem"><strong>Description.</strong> {{ t.spec.description }}</p>{% endif %}
 <table class="attrs"><tbody>
 <tr><th>Test level</th><td>{{ t.level | replace('_', ' ') }}</td><th>Execution</th><td>Automated, SIL bench via adapter (HIL-ready)</td></tr>
 <tr><th>Variants</th><td>{{ group | length }}{% if group | length > 1 %} ({{ group | map(attribute='param') | join(' / ') }}){% endif %}</td><th>Verdict (latest)</th><td><span class="chip {{ tc_status(base) }}">{{ tc_status(base) }}</span>{% if latest %} {{ latest.ref }} @ {{ latest.commit }}{% endif %}</td></tr>
@@ -25,7 +27,8 @@
 <td>{% if tc_status(base) == 'verified' %}<span class="chip verified">as expected</span>{% elif tc_status(base) == 'failed' %}<span class="chip failed">see log</span>{% else %}<span class="chip untested">not run</span>{% endif %}</td></tr>{% endfor %}
 </tbody></table>
 
-<h2 class="obox-h">Actual result (latest run)</h2>
+</section>
+<section role="tabpanel" id="tab-actual" aria-labelledby="t-actual"><h2 class="panel-h">Actual result (latest run)</h2>
 {% for v in group %}
 <div class="variant">
   <div class="req-head"><strong class="id">{{ v.tc }}</strong><span class="chip {{ v.status }}">{{ v.latest }}</span></div>
@@ -35,10 +38,13 @@
 </div>
 {% endfor %}
 
-<h2 class="obox-h">Result history per version</h2>
+</section>
+<section role="tabpanel" id="tab-links" aria-labelledby="t-links"><h2 class="panel-h">Links</h2>{{ links_table(up, down) }}</section>
+<section role="tabpanel" id="tab-history" aria-labelledby="t-history"><h2 class="panel-h">Result history per version</h2>
 <table><thead><tr><th>Variant</th>{% for c in m.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
 {% for v in group %}<tr><td class="id">{{ v.tc }}</td>{% for c in m.columns %}{% set o = v.history.get(c, 'none') %}<td><span class="dot {{ o }}" title="{{ c }}: {{ o }}"></span></td>{% endfor %}</tr>{% endfor %}
 </tbody></table>
-<p class="actions"><a class="action" href="{{ repo }}/issues/new?template=defect.yml&title={{ ('[Defect] ' ~ base ~ ': ') | urlencode }}&version=v{{ version }}">Report a defect</a></p>
+</section>
+<p class="actions" style="margin-top:16px"><a class="action" href="{{ repo }}/issues/new?template=defect.yml&title={{ ('[Defect] ' ~ base ~ ': ') | urlencode }}&version=v{{ version }}">Report a defect</a></p>
 {% endcall %}
 {% endblock %}

@@ -224,3 +224,34 @@ details summary { cursor: pointer; color: var(--link); }
 .variant { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
 @media (max-width: 1000px) { .obox-row { grid-template-columns: 1fr; } .obox-split { grid-template-columns: 1fr; } }
 .obox-body > .obox-h:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+
+/* expandable tree */
+.tree { max-height: calc(100vh - 32px); overflow-y: auto; }
+.tree-head { display: flex; justify-content: space-between; align-items: center; }
+.tree-head a { color: var(--ink); }
+.tree-tools button { font: 600 14px var(--mono); width: 24px; height: 24px; border: 1px solid var(--line); background: #f8fbfc; border-radius: 5px; cursor: pointer; margin-left: 3px; color: var(--ink-2); }
+.tnode > summary { list-style: none; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+.tnode > summary::-webkit-details-marker { display: none; }
+.tnode > summary:hover { background: #eef4f7; }
+.tw { width: 14px; height: 14px; border: 1px solid #9fb0bb; border-radius: 3px; font: 600 11px/12px var(--mono); text-align: center; color: var(--ink-2); flex: none; }
+.tw::before { content: "+"; }
+.tnode[open] > summary .tw::before { content: "−"; }
+.tnode > summary a { color: var(--ink); }
+.tnode > summary a.on { font-weight: 600; color: var(--link); }
+.tleaf { display: flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 6px; color: var(--ink); font-size: .84rem; white-space: nowrap; overflow: hidden; }
+.tleaf:hover { background: #eef4f7; text-decoration: none; }
+.tleaf.on { background: var(--panel); color: #fff; }
+.tleaf .id { font-size: .8rem; flex: none; }
+.tleaf .tl { overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); }
+.tleaf.on .tl { color: var(--panel-text); }
+/* typed links + tabs */
+.ltype { font: 400 .72rem var(--sans); opacity: .8; margin-right: 2px; }
+.obox-label .arrow { font-size: .7rem; }
+.tablist { display: none; gap: 4px; border-bottom: 1px solid var(--line); margin: -4px 0 16px; }
+.tabs-on .tablist { display: flex; flex-wrap: wrap; }
+.tablist [role="tab"] { font: inherit; font-size: .92rem; padding: 8px 14px; border: 0; border-bottom: 3px solid transparent; background: none; cursor: pointer; color: var(--ink-2); }
+.tablist [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--panel); font-weight: 600; }
+.panel-h { font-size: 1rem; margin: 18px 0 8px; }
+.tabs-on .panel-h { display: none; }
+.ltable td { vertical-align: top; }
+.obox-split h3 { font-size: .95rem; margin: 0 0 8px; }
