@@ -45,7 +45,7 @@ def test_flow_rate_accuracy(dut: BenchAdapter, rate: float) -> None:
     assert measured == pytest.approx(rate, rel=0.05)
 
 
-@pytest.mark.req("SRS-006")
+@pytest.mark.req("SRS-005")  # relinked from obsolete SRS-006 (CR #5)
 @pytest.mark.tc("TC-006-01")
 def test_volume_infused_tracking(dut: BenchAdapter) -> None:
     """Reported volume infused matches the volume measured at the patient end.

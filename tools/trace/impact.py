@@ -48,15 +48,30 @@ def impact_markdown(base: str, _results: Path | None = None) -> str:
     tests = scan_tests()
 
     changed = [rid for rid in new if rid in old and old[rid].content_hash != new[rid].content_hash]
+    obsoleted = [rid for rid in new if rid in old and old[rid].is_active and not new[rid].is_active]
     added = [rid for rid in new if rid not in old]
     removed = [rid for rid in old if rid not in new]
 
     md = [f"## 🔍 Impact analysis (vs `{base}`)", ""]
-    if not (changed or added or removed):
+    if not (changed or added or removed or obsoleted):
         md.append("No requirement content changed. ✅")
         return "\n".join(md)
 
-    md.append(f"**{len(changed)} changed · {len(added)} added · {len(removed)} removed**\n")
+    md.append(
+        f"**{len(changed)} changed · {len(added)} added · {len(obsoleted)} obsoleted · {len(removed)} removed**\n"
+    )
+    for rid in obsoleted:
+        r = new[rid]
+        md.append(f"### ⚫ Obsoleted: {rid} — {r.title} (change request {r.change_request})")
+        md.append("- Requires the change request to carry the label `approved` (CI blocks until then)")
+        linked = tests.get(rid, [])
+        md.append(
+            f"- 🧪 {len(linked)} test(s) still linked: retire or relink them"
+            if linked
+            else "- 🧪 No tests still linked ✅"
+        )
+        md += [f"  - `{tc}` — `{fn}`" for tc, fn in linked]
+        md.append("")
     for rid in changed + added:
         r = new[rid]
         md.append(f"### {'✏️ Changed' if rid in changed else '➕ Added'}: {rid} — {r.title}")

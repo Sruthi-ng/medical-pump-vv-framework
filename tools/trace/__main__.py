@@ -34,6 +34,7 @@ def matrix_markdown(model: Model) -> str:
         "failed": "🔴 failed",
         "suspect": "🟡 suspect",
         "untested": "⚪ untested",
+        "obsolete": "⚫ obsolete",
     }
     lines = [
         "| Requirement | Type | Hazards | Tests | Result | Verdict |",

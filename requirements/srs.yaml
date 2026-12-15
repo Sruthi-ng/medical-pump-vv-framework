@@ -63,8 +63,8 @@ requirements:
 
   - id: SRS-005
     parent: SYS-01
-    title: Flow rate accuracy
-    text: In steady state (from 10 s after start), the delivered flow rate shall be within ±5 % of the programmed rate.
+    title: Flow rate and volume accuracy
+    text: In steady state (from 10 s after start), the delivered flow rate shall be within ±5 % of the programmed rate, and the volume infused reported by the pump shall be within ±2 % (or ±0.1 mL, whichever is larger) of the volume actually delivered.
     type: functional
     priority: must
     verification: test
@@ -79,7 +79,8 @@ requirements:
     priority: must
     verification: test
     owner: requirements
-    status: approved
+    status: obsolete
+    change_request: "#5"
 
   - id: SRS-007
     parent: SYS-02

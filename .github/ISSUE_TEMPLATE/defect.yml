@@ -19,8 +19,7 @@ body:
     - SRS-002 — Programmable volume to be infused
     - SRS-003 — Rejection of out-of-range programming
     - SRS-004 — Soft limit confirmation
-    - SRS-005 — Flow rate accuracy
-    - SRS-006 — Volume infused tracking
+    - SRS-005 — Flow rate and volume accuracy
     - SRS-007 — Operating state machine
     - SRS-008 — Priming before first infusion
     - SRS-009 — Stop at volume to be infused
