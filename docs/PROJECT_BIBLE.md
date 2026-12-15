@@ -10,8 +10,8 @@
 | Repository | `Sruthi-ng/medical-pump-vv-framework` (public) |
 | Customer / owner | Sruthi (V&V / Test Engineer) |
 | Builder | Claude (AI assistant), working autonomously against this Bible |
-| Bible version | 1.7 — 2026-12-15 |
-| Status | ✅ All phases complete — next: realistic infusion requirement set (customer request) |
+| Bible version | 1.8 — 2026-12-15 |
+| Status | Phase 14 in progress (see §10) |
 
 ---
 
@@ -51,6 +51,7 @@ These are the acceptance criteria for the whole project. Every phase traces to t
 | **CR-20** | DOORS-style single object box: upstream links on top, object ID and title in the middle, downstream links below, then the object text, attributes and evidence, all in one card. Test cases written as realistic specifications: description, bench preconditions, test data, numbered steps with DBC signal names, values and tolerances | Portal object pages; test specs |
 | **CR-21** | Clearer DOORS-like navigation: expandable tree (+ / −) down to individual objects, links shown with direction and link type (satisfies, mitigates, verified by, implemented by) and a links table, object details split into tabs (essentials first; results, logs, history on demand) | Portal module pages |
 | **CR-22** | One consistent ALM-style portal: navigation grouped by tool role; test runs, work items (defects / change requests) and release baselines viewable as object pages inside the portal; hazards merged into the requirements module; automation script shown in the portal (no GitHub detour); GitHub only for actions, marked ↗ | Portal navigation and pages |
+| **CR-23** | Change control: (a) any requirement change, however made, raises a "Verification needed" work item for the test team and is highlighted until re-reviewed and passing, then auto-closes; (b) requirements are never deleted directly: they become *obsolete* with a reference to a change request approved by a person (label `approved`); CI blocks unapproved removal, orphan tests and hazards controlled by obsolete requirements | Live examples A (SRS-103) and B (SRS-006) |
 | **CR-17** | DOORS-like use without YAML: every requirement page has "Request a change" and "Report a defect" buttons opening pre-filled issue forms | Buttons open the right forms |
 
 ## 3. System overview
@@ -209,6 +210,18 @@ Each phase: **Plan → Build → Self-verify (exit criteria) → Push → Report
 - Hazards page merged into *Risk analysis* (heat maps there); Lifecycle renamed *Audit trail*, links internal.
 - **Exit:** no portal page links to GitHub except actions and CI evidence (↗); pages verified headless; CI green.
 
+### Phase 14 — Change control: verification-needed notification and approved deletion (CR-23)
+- `tools/suspects.py` (CI, main): one "Verification needed" issue per suspect requirement (impact analysis inside,
+  labels `type:verification`, `team:test`, `auto`); closed automatically once reviewed and all linked tests pass.
+- Requirement status `obsolete` + `change_request: "#n"`; validator: removal vs. last release baseline is an error,
+  obsolete needs a CR reference, hazards may not be controlled by obsolete requirements.
+- `tools/approvals.py` (CI): every obsolete requirement's CR must carry the label `approved` (set by a person = CCB).
+- Trace gate: tests linked to obsolete or unknown requirements fail ("orphan test").
+- Portal: obsolete shown struck through with its CR; dashboard banner for requirements needing verification.
+- Examples: A = SRS-103 changed directly on main (50 → 40 µL); B = unapproved deletion of SRS-006 blocked, then
+  CR "merge SRS-006 into SRS-005" approved by the customer (the one manual approval) and applied.
+- **Exit:** both examples visible end-to-end in issues and portal; CI green at the end.
+
 ### Phase 8 — Visual README (CR-05, 12, 13)
 - Animated SVG banner, live badges, Mermaid architecture/state/traceability diagrams (colour-coded), risk heat map, auto-captured portal screenshots, test-run GIF, GitHub callouts, real-world mapping, quick start, interview-ready "How it works".
 - **Exit:** README renders correctly on GitHub; every claim honest (CR-13).
@@ -261,6 +274,7 @@ Writing all code/docs/tests · running and fixing tests until green · README vi
 | 6 CI/CD and automation | ✅ Done (Pages enabled by customer, M2) | 2026-12-15 |
 | 7 Lifecycle demo | ✅ Done: v1.0.0 → CR #2 → v1.1.0 blocked, defect #3 → v1.1.1 released, #3 auto-closed | 2026-12-15 |
 | 8 Visual README | ✅ Done | 2026-12-15 |
+| 14 Change control (notify, approve) | ⏳ In progress | |
 | 13 Consistent ALM portal | ✅ Done (0 unmarked GitHub links; work items, runs, baselines in portal) | 2026-12-15 |
 | 12 Tree, typed links, tabs | ✅ Done (verified headless: tree path opens, tabs switch, expand/collapse all) | 2026-12-15 |
 | 11 Object box layout and realistic test specs | ✅ Done (42 specs with DBC signals) | 2026-12-15 |
@@ -272,6 +286,7 @@ Writing all code/docs/tests · running and fixing tests until green · README vi
 | Version | Date | Change | Requested by |
 |---|---|---|---|
 | 1.0 | 2026-12-15 | Initial Bible: scope, CRs, phases, automation, rules | Sruthi |
+| 1.8 | 2026-12-15 | CR-23 change control: verification-needed notification, approved deletion; Phase 14 | Sruthi |
 | 1.7 | 2026-12-15 | CR-22 consistent ALM portal, Phase 13 | Sruthi |
 | 1.6 | 2026-12-15 | CR-21 expandable tree, typed links, tabbed views, Phase 12 | Sruthi |
 | 1.5 | 2026-12-15 | CR-20 single object box, realistic test specifications, Phase 11 | Sruthi |

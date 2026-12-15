@@ -537,7 +537,7 @@ def render_portal(model: Model, out: Path) -> None:
     env.filters["nice_date"] = nice_date
     traces = {name: run_scenario(name) for name in SCENARIOS}
     events = lifecycle_events(model)
-    safety = [rv for rv in model.requirements if rv.req.is_safety]
+    safety = [rv for rv in model.requirements if rv.req.is_safety and rv.req.is_active]
     latest = model.latest_run
     latest_results = latest["results"] if latest else []
     open_defects = [
@@ -552,7 +552,7 @@ def render_portal(model: Model, out: Path) -> None:
         "latest": latest,
         "events": events,
         "kpi": {
-            "requirements": len(model.requirements),
+            "requirements": sum(rv.req.is_active for rv in model.requirements),
             "safety_verified": sum(rv.verdict == "verified" for rv in safety),
             "safety_total": len(safety),
             "tests": len(latest_results),
@@ -561,6 +561,12 @@ def render_portal(model: Model, out: Path) -> None:
             "coverage": model.coverage,
             "open_defects": len(open_defects),
             "suspect": sum(rv.suspect for rv in model.requirements),
+            "suspect_ids": [rv.req.id for rv in model.requirements if rv.suspect],
+            "verification_items": [
+                i
+                for i in model.issues
+                if i.get("state") == "open" and any(lb["name"] == "type:verification" for lb in i.get("labels", []))
+            ],
         },
         "traces": traces,
         "waveform": {k: waveform_svg(v) for k, v in traces.items()},

@@ -4,6 +4,9 @@
 <h1>Infusion pump verification status</h1>
 <p class="lede">A simulated volumetric infusion pump, verified like a regulated medical device: hazards drive requirements, every requirement is traced to automated tests, and every run is recorded per software version.</p>
 
+{% if kpi.suspect %}<div class="callout warn" role="alert" style="margin-bottom:18px"><strong>{{ kpi.suspect }} requirement{{ 's' if kpi.suspect > 1 }} changed and need{{ 's' if kpi.suspect == 1 }} re-verification:</strong>
+{% for r in kpi.suspect_ids %}<a href="req/{{ r }}.html">{{ r }}</a> {% endfor %}
+{% for i in kpi.verification_items %}· work item <a href="items/{{ i.number }}.html">#{{ i.number }}</a> {% endfor %}— the test team must re-review and re-run the linked test cases. No release is possible until then.</div>{% endif %}
 <section class="monitor" aria-labelledby="mon">
   <div class="monitor-head">
     <h2 id="mon">Occlusion test on the SIL bench</h2>

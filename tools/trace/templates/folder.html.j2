@@ -19,12 +19,12 @@
 <td>{% for c in sv.children %}{{ chip(c.req.id, c.req.id ~ '.html', c.verdict) }}{% endfor %}</td></tr>{% endfor %}
 {% elif folder.kind == 'srs' %}
 <thead><tr><th>ID</th><th>Object text</th><th>Type</th><th>Review</th><th>Verification</th><th>Parent links</th><th>Child links (test cases)</th></tr></thead><tbody>
-{% for rv in folder.objects %}<tr data-text="{{ (rv.req.id ~ ' ' ~ rv.req.title ~ ' ' ~ rv.req.text) | lower }}">
+{% for rv in folder.objects %}<tr class="{{ 'row-obsolete' if not rv.req.is_active }}" data-text="{{ (rv.req.id ~ ' ' ~ rv.req.title ~ ' ' ~ rv.req.text) | lower }}">
 <td><a class="id" href="{{ rv.req.id }}.html">{{ rv.req.id }}</a></td><td><strong>{{ rv.req.title }}</strong><br>{{ rv.req.text }}</td>
 <td><span class="chip {{ rv.req.type }}">{{ rv.req.type }}</span></td><td class="{{ 'warn-text' if rv.suspect }}">{{ rv.review }}</td>
 <td><span class="chip {{ rv.verdict }}">{{ rv.verdict }}</span></td>
 <td>{% set sv = sysmap[rv.req.parent] %}{{ chip(sv.sys.id, sv.sys.id ~ '.html', sv.verdict) }}{% for h in rv.hazards %}{{ chip(h.id, h.id ~ '.html', m.hazard_verdict(h)) }}{% endfor %}</td>
-<td>{% for b in req_tcs[rv.req.id] %}{{ chip(b, b ~ '.html', tc_status(b)) }}{% else %}<span class="chip failed">no test</span>{% endfor %}</td></tr>{% endfor %}
+<td>{% for b in req_tcs[rv.req.id] %}{{ chip(b, b ~ '.html', tc_status(b)) }}{% else %}{% if rv.req.is_active %}<span class="chip failed">no test</span>{% else %}<span class="meta">retired</span>{% endif %}{% endfor %}</td></tr>{% endfor %}
 {% elif folder.kind == 'risk' %}
 <thead><tr><th>ID</th><th>Hazard</th><th>Initial</th><th>Residual</th><th>Verification</th><th>Child links (risk controls)</th></tr></thead><tbody>
 {% for h in folder.objects %}<tr data-text="{{ (h.id ~ ' ' ~ h.title ~ ' ' ~ h.hazardous_situation) | lower }}">

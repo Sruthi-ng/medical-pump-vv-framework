@@ -12,3 +12,5 @@
 - { name: "team:qa",              color: "006b75", description: "QA team" }
 - { name: "status:suspect",       color: "fbca04", description: "Linked tests need re-review after requirement change" }
 - { name: "auto",                 color: "ededed", description: "Created by automation" }
+- { name: "type:verification",    color: "fbca04", description: "Requirement changed: tests must be re-reviewed and re-run" }
+- { name: "approved",             color: "0e8a16", description: "Approved by the change control board (set by a person)" }

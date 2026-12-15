@@ -38,6 +38,11 @@ class Requirement:
     status: str
     hazards: list[str] = field(default_factory=list)
     parent: str = ""
+    change_request: str = ""
+
+    @property
+    def is_active(self) -> bool:
+        return self.status != "obsolete"
 
     @property
     def is_safety(self) -> bool:

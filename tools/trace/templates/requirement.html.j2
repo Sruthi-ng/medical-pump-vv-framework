@@ -12,7 +12,8 @@
 <section role="tabpanel" id="tab-requirement" aria-labelledby="t-requirement">
 <h2 class="panel-h">Requirement</h2>
 <p class="obox-text">{{ rv.req.text }}</p>
-{% if rv.suspect %}<p class="callout warn">Changed after its tests were last reviewed: the test team must re-review the linked test cases.</p>{% endif %}
+{% if rv.suspect %}<p class="callout warn">Changed after its tests were last reviewed: the test team must re-review and re-run the linked test cases. A "Verification needed" work item has been raised.</p>{% endif %}
+{% if not rv.req.is_active %}<p class="callout">Obsolete: removed by approved change request <a href="{{ root }}items/{{ rv.req.change_request.lstrip('#') }}.html">{{ rv.req.change_request }}</a>. Kept for traceability; no longer verified or released.</p>{% endif %}
 <table class="attrs"><tbody>
 <tr><th>Status</th><td>{{ rv.req.status }}</td><th>Review status</th><td class="{{ 'warn-text' if rv.suspect }}">{{ rv.review }}</td></tr>
 <tr><th>Verification status</th><td><span class="chip {{ rv.verdict }}">{{ rv.verdict }}</span></td><th>Verification method</th><td>{{ rv.req.verification }} (automated)</td></tr>

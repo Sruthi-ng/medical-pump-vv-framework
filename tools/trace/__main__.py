@@ -51,7 +51,17 @@ def matrix_markdown(model: Model) -> str:
 def cmd_check(args: argparse.Namespace) -> int:
     model = build(results=Path(args.results))
     errors, warnings = [], []
+    active = {rv.req.id for rv in model.requirements if rv.req.is_active}
+    for t in model.tests:
+        if t.latest == "not run":
+            continue
+        for q in t.requirements:
+            if q not in active:
+                state = "obsolete" if any(rv.req.id == q for rv in model.requirements) else "unknown"
+                errors.append(f"orphan test {t.tc}: linked to {state} requirement {q} — retire or relink it")
     for rv in model.requirements:
+        if not rv.req.is_active:
+            continue
         if not rv.tests:
             errors.append(f"{rv.req.id} has no test")
         failed = [t.tc for t in rv.tests if t.latest == "failed"]
@@ -60,7 +70,7 @@ def cmd_check(args: argparse.Namespace) -> int:
         if rv.suspect:
             msg = f"{rv.req.id} is SUSPECT (requirement changed since its tests were last reviewed)"
             (errors if args.release else warnings).append(msg)
-    safety = [rv for rv in model.requirements if rv.req.is_safety]
+    safety = [rv for rv in model.requirements if rv.req.is_safety and rv.req.is_active]
     verified = sum(rv.verdict == "verified" for rv in safety)
     md = [
         "## 🔗 Traceability gate",

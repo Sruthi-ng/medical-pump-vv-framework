@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 } # tags: removal check against the last release baseline
       - uses: actions/setup-python@v5
         with: { python-version: "${{ env.PY }}" }
       - run: pip install pyyaml
@@ -53,7 +54,7 @@ jobs:
     outputs:
       candidate: ${{ steps.rc.outputs.candidate }}
       version: ${{ steps.rc.outputs.version }}
-      passed: ${{ steps.pytest.outcome == 'success' && steps.trace.outcome == 'success' }}
+      passed: ${{ steps.pytest.outcome == 'success' && steps.trace.outcome == 'success' && steps.approvals.outcome == 'success' }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -81,6 +82,19 @@ jobs:
         id: trace
         continue-on-error: true
         run: python -m tools.trace check
+      - name: Change control (obsolete requirements need an approved change request)
+        id: approvals
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m tools.approvals
+      - name: Notify test team of changed requirements (verification needed)
+        if: >
+          github.event_name == 'schedule' ||
+          (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m tools.suspects build/results.json
       - name: Raise / close defects for failing / recovered tests
         if: >
           github.event_name == 'schedule' ||
@@ -94,9 +108,9 @@ jobs:
           name: test-results
           path: build/
       - name: Quality gate verdict
-        if: steps.pytest.outcome == 'failure' || steps.trace.outcome == 'failure'
+        if: steps.pytest.outcome == 'failure' || steps.trace.outcome == 'failure' || steps.approvals.outcome == 'failure'
         run: |
-          echo "::error::Quality gate failed (tests: ${{ steps.pytest.outcome }}, traceability: ${{ steps.trace.outcome }})"
+          echo "::error::Quality gate failed (tests: ${{ steps.pytest.outcome }}, traceability: ${{ steps.trace.outcome }}, change control: ${{ steps.approvals.outcome }})"
           exit 1
 
   weekly-report:

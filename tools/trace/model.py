@@ -173,6 +173,8 @@ class RequirementView:
 
     @property
     def verdict(self) -> str:
+        if not self.req.is_active:
+            return "obsolete"
         if not self.tests:
             return "untested"
         if any(t.latest == "failed" for t in self.tests):
@@ -220,7 +222,7 @@ class SystemView:
 
     @property
     def verdict(self) -> str:
-        return aggregate([c.verdict for c in self.children])
+        return aggregate([c.verdict for c in self.children if c.req.is_active])
 
 
 @dataclass
@@ -304,7 +306,7 @@ def build(
                 tests=linked,
                 issues=linked_issues,
                 changes=list(reversed(changes.get(r.id, []))),
-                suspect=baseline.get(r.id) != r.content_hash,
+                suspect=r.is_active and baseline.get(r.id) != r.content_hash,
             )
         )
 

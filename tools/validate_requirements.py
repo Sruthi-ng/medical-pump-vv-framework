@@ -15,18 +15,39 @@ Exit code 1 on any error (used as a CI quality gate).
 
 from __future__ import annotations
 
+import re
+import subprocess
 import sys
 
-from tools.reqlib import load_hazards, load_requirements, load_system_requirements, risk_level
+import yaml
+
+from tools.reqlib import ROOT, load_hazards, load_requirements, load_system_requirements, risk_level
 
 ALLOWED = {
     "type": {"functional", "safety", "alarm"},
     "priority": {"must", "should"},
     "verification": {"test", "analysis", "inspection"},
     "owner": {"requirements"},
-    "status": {"draft", "approved"},
+    "status": {"draft", "approved", "obsolete"},
 }
 PREFIX = {"functional": "SRS-0", "safety": "SRS-1", "alarm": "SRS-2"}
+
+
+def removed_since_baseline(current_ids: set[str]) -> tuple[str, list[str]]:
+    """Requirement IDs present in the last release baseline but missing now (deletion without approval)."""
+    try:
+        tags = subprocess.run(
+            ["git", "tag", "--list", "v*", "--sort=-v:refname"], cwd=ROOT, capture_output=True, text=True, check=True
+        ).stdout.split()
+        if not tags:
+            return "", []
+        old = subprocess.run(
+            ["git", "show", f"{tags[0]}:requirements/srs.yaml"], cwd=ROOT, capture_output=True, text=True, check=True
+        ).stdout
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return "", []
+    old_ids = {r["id"] for r in yaml.safe_load(old)["requirements"]}
+    return tags[0], sorted(old_ids - current_ids)
 
 
 def validate() -> list[str]:
@@ -53,14 +74,27 @@ def validate() -> list[str]:
             errors.append(f"{r.id}: empty text")
         if r.parent not in sys_ids:
             errors.append(f"{r.id}: parent {r.parent or '(none)'} is not a system requirement")
+        if r.status == "obsolete":
+            if not re.fullmatch(r"#\d+", r.change_request):
+                errors.append(f"{r.id}: obsolete requirement must reference its approved change request ('#<issue>')")
+            if r.hazards:
+                errors.append(f"{r.id}: obsolete requirement cannot control hazards — move the risk control first")
+            continue
         if r.type == "safety" and not r.hazards:
             errors.append(f"{r.id}: safety requirement must control at least one hazard")
         for hz in r.hazards:
             if hz not in haz_ids:
                 errors.append(f"{r.id}: unknown hazard {hz}")
 
+    baseline, removed = removed_since_baseline(set(req_ids))
+    for rid in removed:
+        errors.append(
+            f"{rid}: removed since baseline {baseline} without approval — requirements are never deleted; "
+            "set status: obsolete and reference the approved change request"
+        )
+
     for sr in systems:
-        if not any(r.parent == sr.id for r in reqs):
+        if not any(r.parent == sr.id and r.is_active for r in reqs):
             errors.append(f"{sr.id}: system requirement has no software requirement")
 
     for h in hazards:
@@ -69,6 +103,8 @@ def validate() -> list[str]:
         for c in h.controls:
             if c not in req_ids:
                 errors.append(f"{h.id}: control {c} is not a requirement")
+            elif not next(r for r in reqs if r.id == c).is_active:
+                errors.append(f"{h.id}: control {c} is obsolete — choose an active risk control")
             else:
                 req = next(r for r in reqs if r.id == c)
                 if h.id not in req.hazards:
