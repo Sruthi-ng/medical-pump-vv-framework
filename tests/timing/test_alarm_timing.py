@@ -24,9 +24,7 @@ def test_occlusion_alarm_latency(dut: BenchAdapter, rate: float) -> None:
     dut.run(10)
     dut.inject("occlusion")
     assert dut.run_until(lambda: dut.measure_pressure() > OCCLUSION_PRESSURE_MMHG, 120) is not None
-    latency = dut.run_until(
-        lambda: AlarmId.OCCLUSION in dut.active_alarms() and dut.motor_output() <= 0.0, 10
-    )
+    latency = dut.run_until(lambda: AlarmId.OCCLUSION in dut.active_alarms() and dut.motor_output() <= 0.0, 10)
     assert latency is not None, "no occlusion alarm within 10 s"
     assert latency <= OCCLUSION_ALARM_LIMIT_S
 

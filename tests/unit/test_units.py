@@ -48,7 +48,7 @@ def test_alarm_retriggers_after_condition_returns() -> None:
 
 def test_driver_hard_limit_and_reset() -> None:
     faults: list[DriverFault] = []
-    drv = MotorDriver(500.0, 0.5, on_fault=faults.append)
+    drv = MotorDriver(500.0, 0.5, on_fault=lambda f, _t: faults.append(f))
     assert drv.command(-200.0)
     assert not drv.command(600.0)
     assert faults == [DriverFault.HARD_LIMIT]
@@ -76,3 +76,13 @@ def test_demo_cli_scenarios(scenario: str, capsys: pytest.CaptureFixture[str]) -
 
 def test_demo_cli_unknown_scenario() -> None:
     assert main(["nope"]) == 2
+
+
+def test_watchdog_fault_reports_driver_time() -> None:
+    """The watchdog timestamps its own trip (the hung controller's clock is stale)."""
+    seen: list[tuple[DriverFault, float]] = []
+    drv = MotorDriver(500.0, 0.5, on_fault=lambda f, t: seen.append((f, t)))
+    drv.kick(10.0)
+    drv.tick(10.49)
+    drv.tick(10.5)
+    assert seen == [(DriverFault.WATCHDOG, 10.5)]

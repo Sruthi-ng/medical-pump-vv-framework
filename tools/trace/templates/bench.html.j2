@@ -1,0 +1,19 @@
+{% extends "base.html.j2" %}
+{% block title %}SIL bench{% endblock %}
+{% block body %}
+<h1>SIL bench</h1>
+<p class="lede">The pump controller runs against a simulated plant (motor, line pressure, air sensor, reservoir) and talks over a virtual CAN bus described by a DBC file. Faults are injected the way a failure insertion unit would on a HIL rack. These traces are regenerated on every build.</p>
+{% for name, tr in traces.items() %}
+<section class="monitor" style="margin-bottom:22px">
+  <div class="monitor-head"><h2>{{ tr.title }}</h2><span>scenario <code>{{ name }}</code></span></div>
+  {{ waveform[name] | safe }}
+  <div class="legend"><span><i style="background:var(--wave)"></i>line pressure (mmHg)</span><span><i style="background:#2f7fbf"></i>motor forward</span><span><i style="background:#9b7bea"></i>motor reverse</span>
+  {% for t, kind, alarm, prio in tr.events if kind == 'raised' %}<span>{{ alarm }} raised {{ '%.2f' % (t - tr.fault_at) }} s after the fault ({{ prio | lower }} priority)</span>{% endfor %}</div>
+</section>
+{% endfor %}
+<h2>CAN trace excerpt (occlusion scenario)</h2>
+<p class="meta">Decoded with <code>pump.dbc</code>, the same way CANoe shows it. Alarm frames in red.</p>
+<div class="can">{% for f in traces['occlusion'].can %}<div class="{{ 'alarm' if f.name == 'PUMP_ALARM' }}">{{ '%8.2f' % f.t }}s  {{ '%-12s' % f.name }} {% for k, v in f.signals.items() %}{{ k }}={{ v | int if v == v | int else v | round(1) }}  {% endfor %}</div>{% endfor %}</div>
+<h2>Try it yourself</h2>
+<p>In a Codespace or locally: <code>python -m pump occlusion</code> (also <code>air</code>, <code>stuck_sensor</code>, <code>motor_drift</code>, <code>watchdog</code>, <code>hard_limit</code>).</p>
+{% endblock %}

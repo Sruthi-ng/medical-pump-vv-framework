@@ -32,9 +32,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
     """Process gate: every system-level test must trace to a requirement."""
     missing = [
-        i.nodeid
-        for i in items
-        if "/unit/" not in i.nodeid.replace("\\", "/") and i.get_closest_marker("req") is None
+        i.nodeid for i in items if "/unit/" not in i.nodeid.replace("\\", "/") and i.get_closest_marker("req") is None
     ]
     if missing:
         raise pytest.UsageError("tests without @pytest.mark.req: " + ", ".join(missing))
@@ -90,9 +88,7 @@ def dut(request: pytest.FixtureRequest) -> Iterator[BenchAdapter]:
     adapter.close()
 
 
-def start_infusion(
-    dut: BenchAdapter, rate: float = 100.0, vtbi: float = 500.0, confirm: bool = False
-) -> None:
+def start_infusion(dut: BenchAdapter, rate: float = 100.0, vtbi: float = 500.0, confirm: bool = False) -> None:
     """Common precondition: programmed, primed and infusing."""
     assert dut.program(rate, vtbi, confirm) == Error.NONE
     assert dut.command("prime") == Error.NONE

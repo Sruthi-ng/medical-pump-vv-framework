@@ -1,0 +1,29 @@
+# Verification baseline: content hash of each requirement when its tests were last reviewed.
+# If a requirement's text changes, its hash no longer matches -> linked tests become SUSPECT.
+# Update after re-reviewing tests:  python -m tools.trace review SRS-xxx
+reviewed:
+  SRS-001: 4222a8cbddd7
+  SRS-002: 0ac312a74cec
+  SRS-003: c2e73788efab
+  SRS-004: 5a224e5a98bf
+  SRS-005: 158dc8bb73b6
+  SRS-006: 66a02061a4f7
+  SRS-007: 23d2f8dc4b1d
+  SRS-008: 128d86428d5b
+  SRS-009: bb7fffb61390
+  SRS-010: 0f696f80b55f
+  SRS-011: ca502faf7200
+  SRS-101: f484551efcc3
+  SRS-102: 6ef9c027f269
+  SRS-103: 3657aa62a87a
+  SRS-104: 9bea9a2ddcd2
+  SRS-105: 38513694092d
+  SRS-106: 1a351f392ad9
+  SRS-107: f92a700507a9
+  SRS-108: 16a6388c057b
+  SRS-201: 0412b2e3964a
+  SRS-202: 21095089669b
+  SRS-203: 9c889a0e2fcd
+  SRS-204: 76f2e06fff55
+  SRS-205: 497147aedbae
+  SRS-206: 8380d0138ebe

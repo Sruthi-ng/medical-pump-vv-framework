@@ -1,0 +1,22 @@
+{% extends "base.html.j2" %}
+{% block title %}Defects and changes{% endblock %}
+{% block body %}
+<h1>Defects and change requests</h1>
+<p class="lede">Tracked as GitHub Issues. Failed tests raise a defect automatically with the version, requirement and log; it closes itself when the test passes again. Change requests trigger an impact analysis.</p>
+{% set groups = [('Defects and test failures', ['type:defect', 'type:test-failure']), ('Change requests', ['type:change-request']), ('Weekly reports', ['type:weekly-report'])] %}
+{% for title, labels in groups %}
+<h2>{{ title }}</h2>
+<section class="sheet">
+{% set ns = namespace(n=0) %}
+<table><thead><tr><th>Issue</th><th>Status</th><th>Requirements</th><th>Opened</th><th>Closed</th></tr></thead><tbody>
+{% for i in m.issues %}{% set names = i.labels | map(attribute='name') | list %}{% if names | select('in', labels) | list %}{% set ns.n = ns.n + 1 %}
+<tr><td><a href="{{ i.html_url }}">#{{ i.number }} {{ i.title }}</a>{% if 'auto' in names %} <span class="chip info">automated</span>{% endif %}</td>
+<td><span class="chip {{ i.state }}">{{ i.state }}</span></td>
+<td>{% for rv in m.requirements if i in rv.issues %}<a class="id" href="req/{{ rv.req.id }}.html">{{ rv.req.id }}</a> {% endfor %}</td>
+<td>{{ i.created_at | nice_date }}</td><td>{{ i.closed_at | nice_date if i.closed_at else '—' }}</td></tr>
+{% endif %}{% endfor %}
+</tbody></table>
+{% if ns.n == 0 %}<p class="meta">None recorded.</p>{% endif %}
+</section>
+{% endfor %}
+{% endblock %}

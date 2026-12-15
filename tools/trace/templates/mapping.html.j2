@@ -1,0 +1,27 @@
+{% extends "base.html.j2" %}
+{% block title %}Real-world mapping{% endblock %}
+{% block body %}
+<h1>From this bench to a real device project</h1>
+<p class="lede">Every part of this project stands in for a tool used on regulated device programmes. The structure is the same; only the adapters change.</p>
+<section class="sheet"><table><thead><tr><th>In this project</th><th>On a real programme</th><th>What changes</th></tr></thead><tbody>
+<tr><td>Requirements and hazards as YAML in Git, baselined by release tags</td><td>DOORS / Polarion modules and baselines</td><td>Export or sync through the tool's REST API; the validator and traceability engine stay</td></tr>
+<tr><td>Python plant model (software in the loop)</td><td>dSPACE HIL rig with a real-time plant model</td><td>Implement <code>HilAdapter</code> with ASAM XIL; test cases are unchanged</td></tr>
+<tr><td>python-can virtual bus and <code>pump.dbc</code></td><td>Vector CANoe / CANalyzer with VN interfaces</td><td><code>can.Bus(interface="vector")</code>; the DBC is reused as is</td></tr>
+<tr><td>Fault injector</td><td>Failure insertion unit: pinch valve, air injector, sensor simulator</td><td>Adapter calls the rig's instruments instead of the model</td></tr>
+<tr><td>Virtual clock</td><td>Real-time execution</td><td>Timing tests keep their limits; tolerances account for rig latency</td></tr>
+<tr><td>GitHub Issues with forms and labels</td><td>Jira / Polarion work items</td><td>Same fields: requirement, version, severity, evidence</td></tr>
+<tr><td>CODEOWNERS per folder</td><td>Requirements, development, test and QA teams with approval rights</td><td>GitHub teams or ALM roles with mandatory review</td></tr>
+<tr><td>GitHub Actions</td><td>Jenkins or GitLab CI driving a test rack</td><td>Runner on the rack PC; gates unchanged</td></tr>
+<tr><td>AWS SNS tested with moto</td><td>Hospital alarm integration / nurse call</td><td>Real topic and IAM role; no code change</td></tr>
+<tr><td>This portal</td><td>V&amp;V report, traceability matrix, release record</td><td>Generated from the same data at each release</td></tr>
+</tbody></table></section>
+<h2>Standards this project is modelled on</h2>
+<p class="callout warn">Modelled on, not compliant with: this is a demonstration without a quality management system or a real device.</p>
+<section class="sheet"><table><tbody>
+<tr><td><strong>ISO 14971</strong></td><td>Hazard analysis, risk matrix, risk controls traced to requirements, residual risk and ALARP</td></tr>
+<tr><td><strong>IEC 62304</strong></td><td>Software requirements, architecture, unit / integration / system verification, problem resolution, configuration management</td></tr>
+<tr><td><strong>IEC 60601-1-8 and 60601-2-24</strong></td><td>Alarm priorities and colours, silence and re-escalation, occlusion and air-in-line behaviour</td></tr>
+<tr><td><strong>ISO 13485</strong></td><td>Controlled, versioned documents and records</td></tr>
+<tr><td><strong>ISO 26262 / ASPICE</strong></td><td>Cross-domain analogy: requirements-based testing and bidirectional traceability (SWE.4 to SWE.6)</td></tr>
+</tbody></table></section>
+{% endblock %}

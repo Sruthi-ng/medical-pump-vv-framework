@@ -1,0 +1,23 @@
+{% extends "base.html.j2" %}
+{% block title %}Test runs{% endblock %}
+{% block body %}
+<h1>Test runs</h1>
+<p class="lede">Every test case against every software version. Columns are release baselines plus the latest build; all {{ m.tests | length }} test cases are automated and run on each push.</p>
+<section class="sheet" style="overflow-x:auto">
+<table><thead><tr><th>Test case</th><th>Requirements</th><th>Level</th>{% for c in m.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
+{% for t in m.tests %}
+<tr><td><span class="id">{{ t.tc }}</span><br><span class="meta">{{ t.title }}</span></td>
+<td>{% for rv in m.requirements if t in rv.tests %}<a class="id" href="req/{{ rv.req.id }}.html">{{ rv.req.id }}</a> {% endfor %}</td>
+<td>{{ t.level | replace('_', ' ') }}</td>
+{% for c in m.columns %}{% set o = t.history.get(c, 'none') %}<td><span class="dot {{ o }}" title="{{ c }}: {{ o }}"></span></td>{% endfor %}</tr>
+{% endfor %}
+</tbody></table>
+</section>
+<h2>Run log</h2>
+<section class="sheet"><table><thead><tr><th>When</th><th>Ref</th><th>Trigger</th><th>Commit</th><th class="num">Passed</th><th class="num">Failed</th></tr></thead><tbody>
+{% for r in m.runs | reverse %}{% set f = r.results | selectattr('outcome', 'equalto', 'failed') | list | length %}
+<tr><td>{{ r.timestamp | nice_date }}</td><td class="id">{{ r.ref or '—' }}</td><td>{{ r.trigger }}</td><td class="id">{% if r.run_url %}<a href="{{ r.run_url }}">{{ r.commit }}</a>{% else %}{{ r.commit }}{% endif %}</td>
+<td class="num">{{ r.results | length - f }}</td><td class="num">{% if f %}<span class="chip failed">{{ f }}</span>{% else %}0{% endif %}</td></tr>
+{% endfor %}
+</tbody></table></section>
+{% endblock %}

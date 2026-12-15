@@ -66,9 +66,7 @@ def sns_queue() -> Iterator[tuple[Any, str, str]]:
         sqs = boto3.client("sqs", region_name="eu-central-1")
         topic = sns.create_topic(Name="pump-alarms")["TopicArn"]
         queue_url = sqs.create_queue(QueueName="nurse-station")["QueueUrl"]
-        queue_arn = sqs.get_queue_attributes(QueueUrl=queue_url, AttributeNames=["QueueArn"])["Attributes"][
-            "QueueArn"
-        ]
+        queue_arn = sqs.get_queue_attributes(QueueUrl=queue_url, AttributeNames=["QueueArn"])["Attributes"]["QueueArn"]
         sns.subscribe(TopicArn=topic, Protocol="sqs", Endpoint=queue_arn)
         yield sns, topic, queue_url
 

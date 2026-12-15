@@ -272,10 +272,7 @@ class PumpController:
             self._pressure_window.popleft()
         span = self._pressure_window[-1][0] - self._pressure_window[0][0]
         values = [p for _, p in self._pressure_window]
-        if (
-            span >= self.cfg.stuck_window_s - 1e-9
-            and max(values) - min(values) < self.cfg.stuck_min_variation_mmhg
-        ):
+        if span >= self.cfg.stuck_window_s - 1e-9 and max(values) - min(values) < self.cfg.stuck_min_variation_mmhg:
             self.alarms.raise_alarm(self.now, AlarmId.PRESSURE_SENSOR_FAULT)
 
     def _monitor_motor(self, dt: float) -> None:
@@ -335,9 +332,9 @@ class PumpController:
             self.state = State.PAUSED
             self._paused_since = self.now
 
-    def _on_driver_fault(self, fault: DriverFault) -> None:
+    def _on_driver_fault(self, fault: DriverFault, at: float) -> None:
         alarm = AlarmId.WATCHDOG if fault == DriverFault.WATCHDOG else AlarmId.MOTOR_FAULT
-        self.alarms.raise_alarm(self.now, alarm)
+        self.alarms.raise_alarm(max(at, self.now), alarm)
 
     def _enter_infusing(self) -> None:
         assert self.rate_mlh is not None

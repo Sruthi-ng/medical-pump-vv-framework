@@ -21,7 +21,7 @@ class MotorDriver:
         self,
         hard_limit_mlh: float,
         watchdog_timeout_s: float,
-        on_fault: Callable[[DriverFault], None] | None = None,
+        on_fault: Callable[[DriverFault, float], None] | None = None,
     ) -> None:
         self.hard_limit_mlh = hard_limit_mlh
         self.watchdog_timeout_s = watchdog_timeout_s
@@ -36,7 +36,7 @@ class MotorDriver:
             self.output_mlh = 0.0
             return False
         if abs(rate_mlh) > self.hard_limit_mlh:
-            self._trip(DriverFault.HARD_LIMIT)
+            self._trip(DriverFault.HARD_LIMIT, self._last_kick)
             return False
         self.output_mlh = rate_mlh
         return True
@@ -49,15 +49,16 @@ class MotorDriver:
 
     def tick(self, now: float) -> None:
         if self.fault is None and now - self._last_kick >= self.watchdog_timeout_s:
-            self._trip(DriverFault.WATCHDOG)
+            self._trip(DriverFault.WATCHDOG, now)
 
     def reset(self, now: float) -> None:
         """Clear a latched fault (only after the alarm is acknowledged)."""
         self.fault = None
         self._last_kick = now
 
-    def _trip(self, fault: DriverFault) -> None:
+    def _trip(self, fault: DriverFault, now: float) -> None:
+        """Stop the motor and report the fault with the driver's own timestamp."""
         self.output_mlh = 0.0
         self.fault = fault
         if self.on_fault is not None:
-            self.on_fault(fault)
+            self.on_fault(fault, now)

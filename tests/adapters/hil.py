@@ -18,6 +18,4 @@ from tests.adapters.base import BenchAdapter
 
 class HilAdapter(BenchAdapter):  # pragma: no cover - requires hardware
     def __init__(self) -> None:
-        raise NotImplementedError(
-            "HIL target needs a rig: implement with ASAM XIL (dSPACE) and a Vector CAN interface"
-        )
+        raise NotImplementedError("HIL target needs a rig: implement with ASAM XIL (dSPACE) and a Vector CAN interface")

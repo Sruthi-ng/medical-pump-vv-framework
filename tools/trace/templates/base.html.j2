@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}V&amp;V portal{% endblock %} · Infusion pump SIL</title>
+<link rel="stylesheet" href="{{ root }}style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="brand"><span class="brand-dot" aria-hidden="true"></span><b>Pump V&amp;V portal</b></div>
+  <p class="brand-sub">Software-in-the-loop · v{{ version }}</p>
+  <nav aria-label="Portal">
+    {% macro link(p, href, label) %}<a href="{{ root }}{{ href }}" class="{{ 'on' if page == p }}"{% if page == p %} aria-current="page"{% endif %}>{{ label }}</a>{% endmacro %}
+    {{ link('index', 'index.html', 'Dashboard') }}
+    <div class="group">Engineering record</div>
+    {{ link('hazards', 'hazards.html', 'Hazards') }}
+    {{ link('requirements', 'requirements.html', 'Requirements') }}
+    {{ link('tests', 'tests.html', 'Test runs') }}
+    {{ link('defects', 'defects.html', 'Defects and changes') }}
+    {{ link('releases', 'releases.html', 'Releases') }}
+    {{ link('lifecycle', 'lifecycle.html', 'Lifecycle') }}
+    <div class="group">Bench</div>
+    {{ link('bench', 'bench.html', 'SIL bench') }}
+    {{ link('mapping', 'mapping.html', 'Real-world mapping') }}
+  </nav>
+  <div class="foot">Generated {{ generated }}<br>by CI from the repository.<br><a href="https://github.com/Sruthi-ng/medical-pump-vv-framework" style="color:var(--panel-text)">Source on GitHub</a></div>
+</aside>
+<main>
+{% block body %}{% endblock %}
+</main>
+</div>
+{% block script %}{% endblock %}
+</body>
+</html>

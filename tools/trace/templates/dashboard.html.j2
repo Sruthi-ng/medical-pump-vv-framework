@@ -1,0 +1,65 @@
+{% extends "base.html.j2" %}
+{% block title %}Dashboard{% endblock %}
+{% block body %}
+<h1>Infusion pump verification status</h1>
+<p class="lede">A simulated volumetric infusion pump, verified like a regulated medical device: hazards drive requirements, every requirement is traced to automated tests, and every run is recorded per software version.</p>
+
+<section class="monitor" aria-labelledby="mon">
+  <div class="monitor-head">
+    <h2 id="mon">Occlusion test on the SIL bench</h2>
+    <span>Line pressure (mmHg) during a real simulation run · <a href="bench.html" style="color:var(--wave)">open the bench</a></span>
+  </div>
+  {{ waveform['occlusion'] | safe }}
+  <div class="legend"><span><i style="background:var(--wave)"></i>line pressure</span><span><i style="background:#2f7fbf"></i>motor forward</span><span><i style="background:#9b7bea"></i>motor reverse (pressure relief)</span><span><i style="background:var(--hi)"></i>high-priority alarm</span></div>
+</section>
+
+<div class="readouts" role="list">
+  <div class="readout" role="listitem"><div class="v">{{ kpi.requirements }}</div><div class="k">requirements</div></div>
+  <div class="readout {{ 'good' if kpi.safety_verified == kpi.safety_total else 'bad' }}" role="listitem"><div class="v">{{ kpi.safety_verified }}/{{ kpi.safety_total }}</div><div class="k">safety requirements verified</div></div>
+  <div class="readout {{ 'bad' if kpi.failed else 'good' }}" role="listitem"><div class="v">{{ kpi.passed }}/{{ kpi.tests }}</div><div class="k">tests passed in latest run</div></div>
+  <div class="readout" role="listitem"><div class="v">{{ '%.0f' % kpi.coverage if kpi.coverage is not none else '—' }}{{ ' %' if kpi.coverage is not none }}</div><div class="k">code coverage</div></div>
+  <div class="readout {{ 'bad' if kpi.open_defects else 'good' }}" role="listitem"><div class="v">{{ kpi.open_defects }}</div><div class="k">open defects</div></div>
+  <div class="readout {{ 'warn' if kpi.suspect else 'good' }}" role="listitem"><div class="v">{{ kpi.suspect }}</div><div class="k">suspect requirements</div></div>
+</div>
+
+<div class="cols" style="margin-top:28px">
+  <section class="sheet">
+    <h2>Results per software version</h2>
+    {{ trend | safe }}
+    <p class="meta">Passed (green) and failed (red) test cases for each release baseline and the latest build.</p>
+  </section>
+  <section class="sheet">
+    <h2>Risk before and after controls</h2>
+    <div class="heat-pair">
+      <div><div class="meta">Initial risk</div>{{ heat_initial | safe }}</div>
+      <div><div class="meta">Residual risk</div>{{ heat_residual | safe }}</div>
+    </div>
+    <p class="meta">ISO 14971-style matrix: severity (S) against probability (P). <a href="hazards.html">Open the hazard analysis</a></p>
+  </section>
+</div>
+
+<section class="sheet" style="margin-top:28px">
+  <h2>Requirements needing attention</h2>
+  {% set attention = m.requirements | rejectattr('verdict', 'equalto', 'verified') | list %}
+  {% if attention %}
+  <table><thead><tr><th>Requirement</th><th>Verdict</th><th>Why</th></tr></thead><tbody>
+  {% for rv in attention %}
+    <tr><td><a class="id" href="req/{{ rv.req.id }}.html">{{ rv.req.id }}</a> {{ rv.req.title }}</td><td><span class="chip {{ rv.verdict }}">{{ rv.verdict }}</span></td>
+    <td class="meta">{% if rv.verdict == 'failed' %}{{ rv.tests | selectattr('latest', 'equalto', 'failed') | map(attribute='tc') | join(', ') }} failed{% elif rv.verdict == 'suspect' %}Requirement changed after its tests were reviewed{% else %}No passing test yet{% endif %}</td></tr>
+  {% endfor %}
+  </tbody></table>
+  {% else %}
+  <p>All {{ kpi.requirements }} requirements are verified in the latest run. Nothing needs attention.</p>
+  {% endif %}
+</section>
+
+<section class="sheet" style="margin-top:28px">
+  <h2>Latest activity</h2>
+  <ul class="timeline">
+  {% for e in events[:6] %}
+    <li class="{{ e.kind }}"><div class="when">{{ e.date | nice_date }}</div><div class="what">{% if e.url %}<a href="{{ e.url }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</div></li>
+  {% else %}<li>No activity recorded yet.</li>{% endfor %}
+  </ul>
+  <p><a href="lifecycle.html">See the full lifecycle</a></p>
+</section>
+{% endblock %}

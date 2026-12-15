@@ -1,0 +1,58 @@
+{% extends "base.html.j2" %}
+{% block title %}{{ rv.req.id }}{% endblock %}
+{% block body %}
+<p class="meta"><a href="../requirements.html">Requirements</a> / {{ rv.req.id }}</p>
+<div class="req-head">
+  <h1 class="id">{{ rv.req.id }}</h1>
+  <span class="chip {{ rv.req.type }}">{{ rv.req.type }}</span>
+  <span class="chip {{ rv.verdict }}">{{ rv.verdict }}</span>
+  {% if rv.suspect %}<span class="chip suspect">tests need re-review</span>{% endif %}
+</div>
+<h2 style="margin-top:4px">{{ rv.req.title }}</h2>
+<p class="req-text">{{ rv.req.text }}</p>
+<p class="meta">Owner: {{ rv.req.owner }} team · Priority: {{ rv.req.priority }} · Verification: {{ rv.req.verification }} · Status: {{ rv.req.status }}</p>
+
+{% if rv.suspect %}<p class="callout warn">This requirement changed after its tests were last reviewed. The linked tests are suspect until the test team re-reviews them (<code>python -m tools.trace review {{ rv.req.id }}</code>).</p>{% endif %}
+
+<div class="readouts">
+  <div class="readout"><div class="v">{{ rv.tests | length }}</div><div class="k">linked tests, all automated</div></div>
+  {% if rv.hazards %}{% set h = rv.hazards[0] %}
+  <div class="readout"><div class="v" style="font-size:1.15rem;padding-top:6px"><span class="chip {{ h.initial_risk }}-risk">{{ h.initial_risk | lower }}</span> to <span class="chip {{ h.residual_risk }}-risk">{{ h.residual_risk | lower }}</span></div><div class="k">risk of {{ h.id }}, before and after controls</div></div>
+  {% endif %}
+  <div class="readout {{ 'bad' if rv.open_issues else 'good' }}"><div class="v">{{ rv.open_issues | length }}</div><div class="k">open issues ({{ rv.issues | length - rv.open_issues | length }} closed)</div></div>
+  <div class="readout"><div class="v">{{ rv.changes | length }}</div><div class="k">recorded revisions</div></div>
+</div>
+
+{% if rv.hazards %}
+<h2>Why this requirement exists</h2>
+<section class="sheet"><table><thead><tr><th>Hazard</th><th>Hazardous situation</th><th>Initial</th><th>Residual</th></tr></thead><tbody>
+{% for h in rv.hazards %}<tr><td><a class="id" href="../hazards.html#{{ h.id }}">{{ h.id }}</a> {{ h.title }}</td><td>{{ h.hazardous_situation }}</td><td><span class="chip {{ h.initial_risk }}-risk">{{ h.initial_risk | lower }}</span></td><td><span class="chip {{ h.residual_risk }}-risk">{{ h.residual_risk | lower }}</span></td></tr>{% endfor %}
+</tbody></table></section>
+{% endif %}
+
+<h2>Tests and result history</h2>
+<section class="sheet">
+{% if rv.tests %}
+<table><thead><tr><th>Test case</th><th>Level</th><th>Automated</th>{% for c in m.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
+{% for t in rv.tests %}
+<tr><td><span class="id">{{ t.tc }}</span><br><span class="meta">{{ t.title }}</span>{% if t.message and t.latest == 'failed' %}<br><code style="color:var(--hi)">{{ t.message[:160] }}</code>{% endif %}</td>
+<td>{{ t.level | replace('_', ' ') }}</td><td>yes</td>
+{% for c in m.columns %}{% set o = t.history.get(c, 'none') %}<td><span class="dot {{ 'suspect' if (rv.suspect and c == 'latest' and o == 'passed') else o }}" title="{{ c }}: {{ o }}"></span></td>{% endfor %}</tr>
+{% endfor %}
+</tbody></table>
+<p class="meta">Green passed · red failed · yellow suspect · empty circle not yet existing in that version.</p>
+{% else %}<p>No test covers this requirement yet.</p>{% endif %}
+</section>
+
+<div class="cols" style="margin-top:6px">
+<section><h2>Linked issues</h2><div class="sheet">
+{% for i in rv.issues %}<p><span class="chip {{ i.state }}">{{ i.state }}</span> <a href="{{ i.html_url }}">#{{ i.number }} {{ i.title }}</a></p>
+{% else %}<p class="meta">No issues reference this requirement.</p>{% endfor %}
+</div></section>
+<section><h2>Change history</h2><div class="sheet">
+<ul class="timeline">
+{% for ch in rv.changes %}<li class="{{ 'requirement' if ch.kind != 'baselined' else 'release' }}"><div class="when">{{ ch.date | nice_date }} · <span class="id">{{ ch.commit }}</span></div><div class="what">{{ ch.kind | capitalize }}: {{ ch.subject }}</div></li>
+{% else %}<li>No history available.</li>{% endfor %}
+</ul></div></section>
+</div>
+{% endblock %}
