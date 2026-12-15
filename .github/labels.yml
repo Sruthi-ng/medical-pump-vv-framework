@@ -1,0 +1,14 @@
+# Label definitions — synced to GitHub automatically by the ops workflow.
+- { name: "type:defect",          color: "d73a4a", description: "Behaviour deviates from a requirement" }
+- { name: "type:change-request",  color: "1d76db", description: "Proposed change to requirements" }
+- { name: "type:test-failure",    color: "b60205", description: "Failed test run" }
+- { name: "type:weekly-report",   color: "0e8a16", description: "Weekly regression summary" }
+- { name: "sev:critical",         color: "b60205", description: "Safety impact" }
+- { name: "sev:major",            color: "e99695", description: "Functional impact" }
+- { name: "sev:minor",            color: "f9d0c4", description: "Cosmetic / low impact" }
+- { name: "team:requirements",    color: "5319e7", description: "Requirements team" }
+- { name: "team:development",     color: "0052cc", description: "Development team" }
+- { name: "team:test",            color: "fbca04", description: "Test team" }
+- { name: "team:qa",              color: "006b75", description: "QA team" }
+- { name: "status:suspect",       color: "fbca04", description: "Linked tests need re-review after requirement change" }
+- { name: "auto",                 color: "ededed", description: "Created by automation" }

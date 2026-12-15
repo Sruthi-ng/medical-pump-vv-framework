@@ -1,0 +1,99 @@
+# Hazard analysis — modelled on ISO 14971 (risk management for medical devices).
+# Severity (S): 1 negligible · 2 minor · 3 serious · 4 critical · 5 catastrophic
+# Probability (P): 1 improbable · 2 remote · 3 occasional · 4 probable · 5 frequent
+# Risk score = S x P  ->  1-4 LOW (acceptable) · 5-9 MEDIUM (ALARP) · 10-25 HIGH (unacceptable)
+# Each hazard lists the requirements (risk controls) that reduce it.
+# Owner: requirements team (see CODEOWNERS). Changes require review.
+
+meta:
+  document: HA-PUMP
+  title: Hazard analysis — simulated volumetric infusion pump
+  standard_reference: ISO 14971 (modelled on, not compliant with)
+
+hazards:
+  - id: HAZ-01
+    title: Over-infusion (overdose)
+    hazardous_situation: Patient receives fluid faster than prescribed
+    causes:
+      - Motor runs faster than commanded (motor or encoder drift)
+      - Controller software hangs with motor running
+      - Corrupted rate command bypasses input validation
+    harm: Drug overdose, fluid overload
+    initial: { severity: 5, probability: 3 }
+    controls: [SRS-009, SRS-105, SRS-106, SRS-108]
+    residual: { severity: 5, probability: 1 }
+    benefit_risk: Residual risk reduced as far as possible (ALARP) by three independent controls; therapy benefit outweighs remaining risk.
+
+  - id: HAZ-02
+    title: Under-infusion or interruption of therapy
+    hazardous_situation: Therapy stops without the clinician noticing
+    causes:
+      - Downstream occlusion (kinked or clamped line)
+      - Infusion left paused and forgotten
+    harm: Delayed or missed therapy
+    initial: { severity: 4, probability: 4 }
+    controls: [SRS-101, SRS-206]
+    residual: { severity: 4, probability: 1 }
+
+  - id: HAZ-03
+    title: Air embolism
+    hazardous_situation: Air bubble is pumped into the patient line
+    causes:
+      - Air in the reservoir or tubing after a bag change
+    harm: Air embolism
+    initial: { severity: 5, probability: 2 }
+    controls: [SRS-103]
+    residual: { severity: 5, probability: 1 }
+    benefit_risk: Severity cannot be reduced by design; detection reduces probability to improbable (ALARP). Benefit of IV therapy outweighs remaining risk.
+
+  - id: HAZ-04
+    title: Unintended bolus after occlusion release
+    hazardous_situation: Pressure stored in the line is released into the patient at once
+    causes:
+      - Occlusion cleared while line is still pressurised
+    harm: Unintended drug bolus
+    initial: { severity: 4, probability: 3 }
+    controls: [SRS-102]
+    residual: { severity: 4, probability: 1 }
+
+  - id: HAZ-05
+    title: Programming error
+    hazardous_situation: Implausible rate or volume entered and started
+    causes:
+      - Typing error (e.g. 50 entered as 500)
+      - Value outside the pump's specified range
+    harm: Overdose or underdose
+    initial: { severity: 4, probability: 4 }
+    controls: [SRS-003, SRS-004, SRS-106]
+    residual: { severity: 4, probability: 1 }
+
+  - id: HAZ-06
+    title: Undetected sensor failure
+    hazardous_situation: Pressure sensor fails silently, so an occlusion is never detected
+    causes:
+      - Pressure sensor output stuck at a constant value
+    harm: Missed therapy without alarm
+    initial: { severity: 4, probability: 3 }
+    controls: [SRS-104]
+    residual: { severity: 4, probability: 1 }
+
+  - id: HAZ-07
+    title: Infusion from an empty reservoir
+    hazardous_situation: Reservoir runs dry during therapy
+    causes:
+      - Reservoir volume not monitored
+    harm: Interrupted therapy, air in line
+    initial: { severity: 3, probability: 4 }
+    controls: [SRS-107]
+    residual: { severity: 3, probability: 1 }
+
+  - id: HAZ-08
+    title: Alarm not noticed or ignored
+    hazardous_situation: Alarm is silenced or missed and never followed up
+    causes:
+      - Alarm silenced and forgotten
+      - Clinician away from the bedside
+    harm: Any of the above harms remains unresolved
+    initial: { severity: 4, probability: 3 }
+    controls: [SRS-201, SRS-202, SRS-203, SRS-205]
+    residual: { severity: 4, probability: 1 }

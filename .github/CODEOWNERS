@@ -1,0 +1,17 @@
+# Team ownership (simulated: one GitHub account acts for every team).
+# In a real organisation each line would name a GitHub team, e.g. @org/requirements-team,
+# and branch protection would require that team's approval.
+
+# Requirements team — SRS, hazard analysis, verification baseline
+/requirements/           @Sruthi-ng
+
+# Development team — device software (pump controller, plant model, CAN)
+/src/                    @Sruthi-ng
+
+# Test team — test cases, test adapters, scenarios
+/tests/                  @Sruthi-ng
+
+# QA team — process, tools, CI pipeline, V&V documentation
+/tools/                  @Sruthi-ng
+/.github/                @Sruthi-ng
+/docs/                   @Sruthi-ng
