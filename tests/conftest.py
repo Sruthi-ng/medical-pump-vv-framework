@@ -67,10 +67,15 @@ def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]) ->
 def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
     path = Path(session.config.getoption("--vv-results"))
     path.parent.mkdir(parents=True, exist_ok=True)
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    server, repo = os.environ.get("GITHUB_SERVER_URL", ""), os.environ.get("GITHUB_REPOSITORY", "")
     payload = {
-        "version": os.environ.get("VV_VERSION", f"v{__version__}"),
+        "version": f"v{__version__}",
+        "ref": os.environ.get("GITHUB_REF_NAME", "local"),
         "commit": os.environ.get("GITHUB_SHA", "local")[:7],
-        "trigger": os.environ.get("VV_TRIGGER", "local"),
+        "trigger": os.environ.get("VV_TRIGGER", os.environ.get("GITHUB_EVENT_NAME", "local")),
+        "run_id": f"{run_id}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}" if run_id else "",
+        "run_url": f"{server}/{repo}/actions/runs/{run_id}" if run_id else "",
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "results": RESULTS,
     }

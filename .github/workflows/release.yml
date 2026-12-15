@@ -1,0 +1,37 @@
+name: Release
+
+# A version tag is released only if the V&V gate passes: all tests green, every safety
+# requirement verified and no suspect requirement. The V&V summary becomes the release notes.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ".[dev]"
+      - name: Verification run
+        id: pytest
+        continue-on-error: true
+        env: { VV_TRIGGER: release }
+        run: python -m pytest --cov --cov-fail-under=90
+      - name: V&V summary
+        run: |
+          python -m tools.trace summary --version "${GITHUB_REF_NAME}" --out build/vv-summary.md
+          cat build/vv-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Release gate (no failures, no suspect requirements)
+        run: |
+          test "${{ steps.pytest.outcome }}" = "success"
+          python -m tools.trace check --release
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${GITHUB_REF_NAME}" build/vv-summary.md --title "${GITHUB_REF_NAME}" --notes-file build/vv-summary.md

@@ -1,11 +1,21 @@
 name: CI
 
+# Every push: requirements gate, static analysis, SIL test suite, traceability gate.
+# main / release tags / weekly schedule additionally: defect sync, run history, V&V portal deploy.
 on:
   push:
+    branches: ["**"]
+    tags: ["v*"]
   pull_request:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC: weekly regression
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+env:
+  PY: "3.12"
 
 jobs:
   requirements:
@@ -14,8 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: { python-version: "${{ env.PY }}" }
       - run: pip install pyyaml
       - name: Validate requirements and hazard analysis
         run: python -m tools.validate_requirements
@@ -28,28 +37,136 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
+        with: { python-version: "${{ env.PY }}", cache: pip }
       - run: pip install -e ".[dev]"
       - run: ruff check src tools tests
       - run: ruff format --check src tools tests
       - run: mypy
 
   tests:
-    name: SIL test suite
+    name: SIL test suite and traceability gate
+    needs: requirements
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
+        with: { python-version: "${{ env.PY }}", cache: pip }
       - run: pip install -e ".[dev]"
       - name: Run requirement-based tests (coverage gate 90 %)
-        run: python -m pytest --cov --cov-report=term --cov-fail-under=90 --junitxml=build/junit.xml
+        id: pytest
+        continue-on-error: true
+        env:
+          VV_TRIGGER: ${{ github.event_name == 'schedule' && 'weekly' || github.event_name }}
+        run: >
+          python -m pytest --cov --cov-report=term --cov-report=json:build/coverage.json
+          --cov-fail-under=90 --junitxml=build/junit.xml
+      - name: Traceability gate
+        id: trace
+        continue-on-error: true
+        run: python -m tools.trace check
+      - name: Raise / close defects for failing / recovered tests
+        if: >
+          github.event_name == 'schedule' ||
+          (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')))
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m tools.defects build/results.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: test-results
           path: build/
+      - name: Quality gate verdict
+        if: steps.pytest.outcome == 'failure' || steps.trace.outcome == 'failure'
+        run: |
+          echo "::error::Quality gate failed (tests: ${{ steps.pytest.outcome }}, traceability: ${{ steps.trace.outcome }})"
+          exit 1
+
+  weekly-report:
+    name: Weekly V&V report
+    needs: tests
+    if: >
+      always() && needs.tests.result != 'cancelled' &&
+      (github.event_name == 'schedule' || contains(github.event.head_commit.message, '[weekly-report]'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PY }}", cache: pip }
+      - run: pip install -e ".[dev]"
+      - uses: actions/download-artifact@v4
+        with: { name: test-results, path: build }
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m tools.weekly build/results.json
+
+  publish:
+    name: Record history and build V&V portal
+    needs: tests
+    if: >
+      always() && needs.tests.result != 'cancelled' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))))
+    runs-on: ubuntu-latest
+    concurrency: { group: vv-history, cancel-in-progress: false }
+    permissions:
+      contents: write
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PY }}", cache: pip }
+      - run: pip install -e ".[dev]"
+      - uses: actions/download-artifact@v4
+        with: { name: test-results, path: build }
+      - name: Append this run to the vv-history branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir history && cd history
+          git init -q
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin vv-history; then git checkout -q -b vv-history FETCH_HEAD
+          else git checkout -q --orphan vv-history; fi
+          mkdir -p runs
+          cp ../build/results.json "runs/$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_RUN_ID}.json"
+          git add runs
+          git -c user.name="vv-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "record run ${GITHUB_RUN_ID} (${GITHUB_REF_NAME} @ ${GITHUB_SHA::7})"
+          for i in 1 2 3; do git push -q origin vv-history && break
+            git fetch -q --depth 1 origin vv-history && git rebase -q FETCH_HEAD; done
+      - name: Fetch issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -c "import json; from tools.gh import GitHub; json.dump(GitHub().issues(), open('build/issues.json','w'))"
+      - name: Build portal
+        run: >
+          python -m tools.trace portal --results build/results.json --history history/runs
+          --issues build/issues.json --coverage build/coverage.json --out site
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+
+  deploy:
+    name: Deploy portal to GitHub Pages
+    needs: publish
+    if: always() && needs.publish.result == 'success'
+    runs-on: ubuntu-latest
+    continue-on-error: true # until Pages is enabled (Settings → Pages → Source: GitHub Actions)
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

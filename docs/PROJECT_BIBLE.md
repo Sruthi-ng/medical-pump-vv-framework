@@ -10,8 +10,8 @@
 | Repository | `Sruthi-ng/medical-pump-vv-framework` (public) |
 | Customer / owner | Sruthi (V&V / Test Engineer) |
 | Builder | Claude (AI assistant), working autonomously against this Bible |
-| Bible version | 1.0 — 2026-12-15 |
-| Status | Phase 2 ready to start (see §10) |
+| Bible version | 1.1 — 2026-12-15 |
+| Status | Phase 6 in progress (see §10) |
 
 ---
 
@@ -131,14 +131,30 @@ Each phase: **Plan → Build → Self-verify (exit criteria) → Push → Report
 - **Exit:** portal builds locally; screenshots look correct.
 
 ### Phase 6 — CI/CD and automation (CR-04, 09, 10, 11)
-- Workflows: `ci.yml` (lint, types, tests, coverage, trace gate, portal deploy), `impact.yml` (PR comment with impacted hazards/tests, suspect flags), `defects.yml` (auto-raise/auto-close test-failure issues), `weekly.yml` (Monday scheduled regression + summary issue), `scenario.yml` (manual "Run scenario" with fault dropdown), `release.yml` (tag → V&V summary + GitHub release), `labels.yml` sync.
-- Quality gates fail the build on: failed test, untested safety requirement, coverage < 90 %, lint/type errors, invalid requirements.
+- `ci.yml` — every push: requirements gate, lint/types, SIL tests (coverage ≥ 90 %), traceability gate.
+  On `main`, release tags and the Monday schedule additionally: defect sync (`tools/defects.py`),
+  run recorded on the `vv-history` branch, portal built and deployed to GitHub Pages.
+  Weekly report (`tools/weekly.py`) on schedule, or on demand with `[weekly-report]` in a commit message.
+- `ops.yml` — **issues-as-code**: request files in `ops/requests/*.yml` become GitHub issues (idempotent);
+  labels synced from `.github/labels.yml`. Lets automation that can only push to Git raise change requests.
+- `impact.yml` — branch `cr/<issue>-<topic>` or a PR touching requirements → impact analysis comment on the
+  issue/PR and `status:suspect` label.
+- `scenario.yml` — "Run scenario" button (fault dropdown) → verdict against the requirement + waveform artifact.
+- `release.yml` — tag `v*` → verification run, V&V summary, release gate (`check --release`: no failures,
+  no suspect requirement) → GitHub release with the V&V summary as notes. Failed gate = no release.
 - `.devcontainer/` for Codespaces.
-- **Exit:** all workflows green on GitHub; portal live.
+- **Exit:** all workflows green on GitHub; portal live (after customer action M2).
 
 ### Phase 7 — Lifecycle demo: real history (CR-09, 10)
-- v1.0.0 release (all green) → Change Request issue tightens SRS-101 → suspect tests + impact comment → v1.1.0 fails a fault-injection test → defect auto-raised → fix PR "Fixes #n" → v1.1.1 green, defect auto-closed.
-- **Exit:** portal requirement and lifecycle pages show the full story.
+1. Tag **v1.0.0** → released with V&V summary.
+2. Change request raised as issue via `ops/requests/CR-001.yml`: tighten SRS-101 occlusion alarm 5.0 s → 3.0 s.
+3. Branch `cr/<n>-occlusion-3s` changes SRS-101 → impact comment, linked tests **suspect**.
+4. Development + test update on the branch (detection debounce, test limit 3.0 s, `trace review SRS-101`),
+   version 1.1.0, merged to `main` and tagged **v1.1.0**. The refactor carries a seeded regression in the
+   pressure plausibility check → CI fails → **defect auto-raised**, release gate blocks v1.1.0 (not releasable).
+   *Documented exception to rule §9.3: this one red build on `main` is deliberate, to demonstrate the gate.*
+5. Fix with `Fixes #<defect>` → **v1.1.1**: CI green, defect auto-closed, release published.
+- **Exit:** portal requirement, releases and lifecycle pages show the full story.
 
 ### Phase 8 — Visual README (CR-05, 12, 13)
 - Animated SVG banner, live badges, Mermaid architecture/state/traceability diagrams (colour-coded), risk heat map, auto-captured portal screenshots, test-run GIF, GitHub callouts, real-world mapping, quick start, interview-ready "How it works".
@@ -184,11 +200,11 @@ Writing all code/docs/tests · running and fixing tests until green · requireme
 | Phase | Status | Date |
 |---|---|---|
 | 1 Repository | ✅ Done | 2026-12-15 |
-| 2 Foundations | ⏳ Next | |
-| 3 Device under test | ⬜ | |
-| 4 Test suite | ⬜ | |
-| 5 Traceability and portal | ⬜ | |
-| 6 CI/CD and automation | ⬜ | |
+| 2 Foundations | ✅ Done | 2026-12-15 |
+| 3 Device under test | ✅ Done | 2026-12-15 |
+| 4 Test suite | ✅ Done (78→79 tests, 97 % coverage, 1 DUT bug found) | 2026-12-15 |
+| 5 Traceability and portal | ✅ Done (1 DUT bug found in review) | 2026-12-15 |
+| 6 CI/CD and automation | ⏳ In progress | |
 | 7 Lifecycle demo | ⬜ | |
 | 8 Visual README | ⬜ | |
 
@@ -197,3 +213,4 @@ Writing all code/docs/tests · running and fixing tests until green · requireme
 | Version | Date | Change | Requested by |
 |---|---|---|---|
 | 1.0 | 2026-12-15 | Initial Bible: scope, CRs, phases, automation, rules | Sruthi |
+| 1.1 | 2026-12-15 | Detailed Phase 6/7 design: issues-as-code, impact on `cr/*` branches, weekly trigger, release gate, deliberate red build in the demo | Claude (design detail within existing CRs) |

@@ -1,0 +1,23 @@
+name: Ops (labels and issues-as-code)
+
+on:
+  push:
+    branches: [main]
+    paths: ["ops/requests/**", ".github/labels.yml", "tools/ops_requests.py", ".github/workflows/ops.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m tools.ops_requests

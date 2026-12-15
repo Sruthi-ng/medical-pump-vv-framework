@@ -22,11 +22,16 @@ class Trace:
 SCENARIOS = {
     "occlusion": ("Downstream occlusion → alarm → pressure relief", {"fault": "occlusion"}),
     "air_bubble": ("Air bubble 100 µL → immediate stop", {"fault": "air_bubble", "volume_ul": 100.0}),
+    "stuck_sensor": ("Pressure sensor stuck → plausibility alarm", {"fault": "pressure_sensor_stuck"}),
+    "motor_drift": ("Motor 25 % fast → rate monitor alarm", {"fault": "motor_drift", "factor": 1.25}),
     "controller_hang": (
         "Controller hang → independent watchdog stop",
         {"fault": "controller_hang", "duration_s": 3.0},
     ),
-    "motor_drift": ("Motor 25 % fast → rate monitor alarm", {"fault": "motor_drift", "factor": 1.25}),
+    "hard_limit": (
+        "Corrupted 900 mL/h command → driver hard limit",
+        {"fault": "corrupt_rate_command", "rate_mlh": 900.0},
+    ),
 }
 
 

@@ -1,0 +1,42 @@
+name: Impact analysis
+
+# A branch named cr/<issue-number>-<topic> (or a pull request) that changes requirements gets an
+# impact analysis: affected hazards and tests, which become suspect until re-reviewed.
+on:
+  push:
+    branches: ["cr/**"]
+  pull_request:
+    paths: ["requirements/**"]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  impact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - run: python -m tools.trace impact --base origin/main --out impact.md
+      - name: Comment on the change request
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import os, re
+          from pathlib import Path
+          from tools.gh import GitHub
+          gh, md = GitHub(), Path("impact.md").read_text()
+          number = os.environ.get("PR_NUMBER") or (re.match(r"cr/(\d+)", os.environ["BRANCH"]) or [None, None])[1]
+          if number and "No requirement content changed" not in md:
+              gh.comment(int(number), md + f"\n\n_Commit `{os.environ['GITHUB_SHA'][:7]}` on `{os.environ['BRANCH']}`_")
+              gh.add_labels(int(number), ["status:suspect"])
+              print(f"impact posted to #{number}")
+          PY

@@ -109,6 +109,15 @@ def cmd_impact(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_summary(args: argparse.Namespace) -> int:
+    from tools.trace.summary import summary_markdown
+
+    md = summary_markdown(Path(args.results), args.version)
+    Path(args.out).write_text(md, encoding="utf-8")
+    print(md)
+    return 0
+
+
 def cmd_portal(args: argparse.Namespace) -> int:
     from tools.trace.portal import render_portal
 
@@ -137,6 +146,10 @@ def main(argv: list[str]) -> int:
     i.add_argument("--base", default="origin/main")
     i.add_argument("--results")
     i.add_argument("--out")
+    sm = sub.add_parser("summary")
+    sm.add_argument("--results", default="build/results.json")
+    sm.add_argument("--version", required=True)
+    sm.add_argument("--out", default="build/vv-summary.md")
     po = sub.add_parser("portal")
     po.add_argument("--results", default="build/results.json")
     po.add_argument("--history")
@@ -144,7 +157,14 @@ def main(argv: list[str]) -> int:
     po.add_argument("--coverage")
     po.add_argument("--out", default="site")
     args = p.parse_args(argv)
-    return {"check": cmd_check, "review": cmd_review, "impact": cmd_impact, "portal": cmd_portal}[args.cmd](args)
+    commands = {
+        "check": cmd_check,
+        "review": cmd_review,
+        "impact": cmd_impact,
+        "summary": cmd_summary,
+        "portal": cmd_portal,
+    }
+    return commands[args.cmd](args)
 
 
 if __name__ == "__main__":

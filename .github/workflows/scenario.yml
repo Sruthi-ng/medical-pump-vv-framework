@@ -1,0 +1,36 @@
+name: Run scenario
+
+# Hands-on practice: Actions → Run scenario → Run workflow → pick a fault.
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: Fault to inject on the SIL bench
+        type: choice
+        default: occlusion
+        options: [occlusion, air_bubble, stuck_sensor, motor_drift, controller_hang, hard_limit]
+  push:
+    branches: [main]
+    paths: ["tools/scenario.py", ".github/workflows/scenario.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  scenario:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ".[dev]"
+      - name: Inject fault and judge against its requirement
+        run: python -m tools.scenario "${{ inputs.scenario || 'occlusion' }}"
+      - name: Narrated timeline
+        if: always()
+        run: python -m pump "$(echo '${{ inputs.scenario || 'occlusion' }}' | sed 's/air_bubble/air/; s/controller_hang/watchdog/')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scenario
+          path: build/scenario/
