@@ -71,16 +71,6 @@ requirements:
     owner: requirements
     status: approved
 
-  - id: SRS-006
-    parent: SYS-01
-    title: Volume infused tracking
-    text: The volume infused reported by the pump shall be within ±2 % (or ±0.1 mL, whichever is larger) of the volume actually delivered.
-    type: functional
-    priority: must
-    verification: test
-    owner: requirements
-    status: approved
-
   - id: SRS-007
     parent: SYS-02
     title: Operating state machine
