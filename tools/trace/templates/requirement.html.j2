@@ -20,9 +20,9 @@
 <tr><th>Last change</th><td>{% if rv.changes %}{{ rv.changes[0].date | nice_date }}{% else %}—{% endif %}</td><th>Open issues</th><td>{{ rv.open_issues | length }}</td></tr>
 </tbody></table>
 <p class="actions">
-  <a class="action" href="{{ repo }}/issues/new?template=change_request.yml&title={{ ('[CR] ' ~ rv.req.id ~ ': ') | urlencode }}&change={{ (rv.req.id ~ ': change ...\n\nCurrent text: ' ~ rv.req.text) | urlencode }}">Request a change</a>
-  <a class="action" href="{{ repo }}/issues/new?template=defect.yml&title={{ ('[Defect] ' ~ rv.req.id ~ ': ') | urlencode }}&expected={{ rv.req.text | urlencode }}&version=v{{ version }}">Report a defect</a>
-  <a class="action subtle" href="{{ repo }}/blob/main/requirements/srs.yaml">View source</a>
+  <a class="action" href="{{ repo }}/issues/new?template=change_request.yml&title={{ ('[CR] ' ~ rv.req.id ~ ': ') | urlencode }}&change={{ (rv.req.id ~ ': change ...\n\nCurrent text: ' ~ rv.req.text) | urlencode }}">Request a change ↗</a>
+  <a class="action" href="{{ repo }}/issues/new?template=defect.yml&title={{ ('[Defect] ' ~ rv.req.id ~ ': ') | urlencode }}&expected={{ rv.req.text | urlencode }}&version=v{{ version }}">Report a defect ↗</a>
+  <a class="action subtle" href="{{ repo }}/blob/main/requirements/srs.yaml">View source ↗</a>
 </p>
 </section>
 <section role="tabpanel" id="tab-links" aria-labelledby="t-links"><h2 class="panel-h">Links</h2>{{ links_table(up, down) }}</section>
@@ -37,7 +37,7 @@
 <section role="tabpanel" id="tab-history" aria-labelledby="t-history">
 <h2 class="panel-h">History and issues</h2>
 <div class="obox-split">
-<div><h3>Linked issues</h3>{% for i in rv.issues %}<p><span class="chip {{ i.state }}">{{ i.state }}</span> <a href="{{ i.html_url }}">#{{ i.number }} {{ i.title }}</a></p>{% else %}<p class="meta">No issues reference this requirement.</p>{% endfor %}</div>
+<div><h3>Linked issues</h3>{% for i in rv.issues %}<p><span class="chip {{ i.state }}">{{ i.state }}</span> <a href="{{ root }}items/{{ i.number }}.html">#{{ i.number }} {{ i.title }}</a></p>{% else %}<p class="meta">No issues reference this requirement.</p>{% endfor %}</div>
 <div><h3>Change history</h3><ul class="timeline">{% for ch in rv.changes %}<li class="{{ 'requirement' if ch.kind != 'baselined' else 'release' }}"><div class="when">{{ ch.date | nice_date }} · <span class="id">{{ ch.commit }}</span></div><div class="what">{{ ch.kind | capitalize }}: {{ ch.subject }}</div></li>{% else %}<li>No history available.</li>{% endfor %}</ul></div>
 </div>
 </section>

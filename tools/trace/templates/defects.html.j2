@@ -1,22 +1,23 @@
 {% extends "base.html.j2" %}
-{% block title %}Defects and changes{% endblock %}
+{% block title %}Defects and change requests{% endblock %}
 {% block body %}
 <h1>Defects and change requests</h1>
-<p class="lede">Tracked as GitHub Issues. Failed tests raise a defect automatically with the version, requirement and log; it closes itself when the test passes again. Change requests trigger an impact analysis.</p>
-{% set groups = [('Defects and test failures', ['type:defect', 'type:test-failure']), ('Change requests', ['type:change-request']), ('Weekly reports', ['type:weekly-report'])] %}
-{% for title, labels in groups %}
-<h2>{{ title }}</h2>
-<section class="sheet">
-{% set ns = namespace(n=0) %}
-<table><thead><tr><th>Issue</th><th>Status</th><th>Requirements</th><th>Opened</th><th>Closed</th></tr></thead><tbody>
-{% for i in m.issues %}{% set names = i.labels | map(attribute='name') | list %}{% if names | select('in', labels) | list %}{% set ns.n = ns.n + 1 %}
-<tr><td><a href="{{ i.html_url }}">#{{ i.number }} {{ i.title }}</a>{% if 'auto' in names %} <span class="chip info">automated</span>{% endif %}</td>
-<td><span class="chip {{ i.state }}">{{ i.state }}</span></td>
+<p class="lede">Work items, like Jira or Polarion: defects raised by people or automatically by failing tests, and change requests to requirements. Open one to see its description, the affected requirements and its activity.</p>
+<div class="filters"><input id="q" type="search" placeholder="Filter work items" aria-label="Filter work items">
+{% for k in ['All', 'Defects', 'Change requests', 'Reports', 'Open'] %}<button type="button" data-f="{{ k }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ k }}</button>{% endfor %}
+<a class="action" style="margin-left:auto" href="https://github.com/Sruthi-ng/medical-pump-vv-framework/issues/new/choose">New work item ↗</a></div>
+<section class="sheet"><table id="grid"><thead><tr><th>ID</th><th>Title</th><th>Type</th><th>Affects</th><th>Status</th><th>Opened</th></tr></thead><tbody>
+{% for i in m.issues %}{% set k = issue_kind(i) %}
+<tr data-text="{{ (i.number ~ ' ' ~ i.title) | lower }}" data-kind="{{ 'Defects' if 'Defect' in k else ('Change requests' if 'Change' in k else 'Reports') }}" data-state="{{ i.state }}">
+<td><a class="id" href="items/{{ i.number }}.html">#{{ i.number }}</a></td><td><a href="items/{{ i.number }}.html">{{ i.title }}</a></td><td>{{ k }}</td>
 <td>{% for rv in m.requirements if i in rv.issues %}<a class="id" href="req/{{ rv.req.id }}.html">{{ rv.req.id }}</a> {% endfor %}</td>
-<td>{{ i.created_at | nice_date }}</td><td>{{ i.closed_at | nice_date if i.closed_at else '—' }}</td></tr>
-{% endif %}{% endfor %}
-</tbody></table>
-{% if ns.n == 0 %}<p class="meta">None recorded.</p>{% endif %}
-</section>
-{% endfor %}
+<td><span class="chip {{ i.state }}">{{ i.state }}</span></td><td>{{ i.created_at | nice_date }}</td></tr>
+{% else %}<tr><td colspan="6">No work items yet.</td></tr>{% endfor %}
+</tbody></table></section>
 {% endblock %}
+{% block script %}<script>
+const q=document.getElementById('q'),rows=[...document.querySelectorAll('#grid tbody tr')];let f='All';
+const apply=()=>{const s=q.value.toLowerCase();rows.forEach(r=>{const okF=f==='All'||(f==='Open'?r.dataset.state==='open':r.dataset.kind===f);r.hidden=!(okF&&(!s||r.dataset.text.includes(s)));});};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));apply();});
+q.addEventListener('input',apply);
+</script>{% endblock %}

@@ -1,12 +1,15 @@
 {% extends "base.html.j2" %}
-{% block title %}Releases{% endblock %}
+{% block title %}Releases and baselines{% endblock %}
 {% block body %}
-<h1>Releases</h1>
-<p class="lede">Each release tag is a baseline of requirements, code and tests. A release is only allowed when every safety requirement is verified and no requirement is suspect.</p>
-<section class="sheet"><table><thead><tr><th>Version</th><th>Verdict</th><th class="num">Tests passed</th><th>Failed test cases</th></tr></thead><tbody>
-{% for r in release_stats %}
-<tr><td class="id">{{ r.column }}</td><td><span class="chip {{ 'failed' if r.failed else 'verified' }}">{{ 'not releasable' if r.failed else 'verified' }}</span></td>
-<td class="num">{{ r.passed }}/{{ r.passed + r.failed | length }}</td><td class="id">{{ r.failed | join(', ') or '—' }}</td></tr>
-{% else %}<tr><td colspan="4">No releases yet.</td></tr>{% endfor %}
+<h1>Releases and baselines</h1>
+<p class="lede">Each version is a baseline of requirements, code and tests, like a DOORS or Polarion baseline. A version is released only if every test passes and no requirement is suspect; otherwise the release gate blocks it.</p>
+<section class="sheet"><table><thead><tr><th>Version</th><th>Decision</th><th class="num">Tests passed</th><th>Requirement changes</th><th>Date</th></tr></thead><tbody>
+{% for r in release_records %}
+<tr><td><a class="id" href="releases/{{ r.column }}.html">{{ r.column }}</a></td>
+<td><span class="chip {{ 'verified' if r.released else 'failed' }}">{{ 'released' if r.released else 'blocked' }}</span></td>
+<td class="num">{{ r.passed }}/{{ r.passed + r.failed | length }}</td>
+<td>{% for ch in r.changes %}<a class="id" href="req/{{ ch.req }}.html">{{ ch.req }}</a> {% else %}<span class="meta">—</span>{% endfor %}</td>
+<td>{{ r.date | nice_date }}</td></tr>
+{% else %}<tr><td colspan="5">No releases yet.</td></tr>{% endfor %}
 </tbody></table></section>
 {% endblock %}

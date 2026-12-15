@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import ast
 import html
 import json
+import re
 import shutil
 from datetime import UTC, datetime
 from pathlib import Path
@@ -14,7 +16,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from pump import __version__
 from tools.reqlib import risk_level
 from tools.trace.bench_data import SCENARIOS, Trace, run_scenario
-from tools.trace.model import Model, aggregate
+from tools.trace.model import REQ_RE, Model, aggregate, column_of
+from tools.trace.render_md import render_md
 
 TEMPLATES = Path(__file__).parent / "templates"
 STATE_NAMES = ["IDLE", "PRIMING", "INFUSING", "PAUSED", "ALARM", "COMPLETE"]
@@ -163,7 +166,7 @@ def lifecycle_events(model: Model) -> list[dict[str, Any]]:
                 f"{len(res) - failed} passed, {failed} failed",
                 "reqs": sorted({q for r in res if r["outcome"] == "failed" for q in r["requirements"]}),
                 "ref": run.get("commit", ""),
-                "url": run.get("run_url", ""),
+                "url": f"runs/{run_slug(run)}.html",
             }
         )
     for issue in model.issues:
@@ -178,7 +181,7 @@ def lifecycle_events(model: Model) -> list[dict[str, Any]]:
                 "title": f"#{issue['number']} opened: {issue['title']}",
                 "reqs": [],
                 "ref": "",
-                "url": issue.get("html_url", ""),
+                "url": f"items/{issue['number']}.html",
             }
         )
         if issue.get("closed_at"):
@@ -189,7 +192,7 @@ def lifecycle_events(model: Model) -> list[dict[str, Any]]:
                     "title": f"#{issue['number']} closed: {issue['title']}",
                     "reqs": [],
                     "ref": "",
-                    "url": issue.get("html_url", ""),
+                    "url": f"items/{issue['number']}.html",
                 }
             )
     for tag in model.tags:
@@ -200,6 +203,7 @@ def lifecycle_events(model: Model) -> list[dict[str, Any]]:
                 "title": f"Release {tag['name']} baselined",
                 "reqs": [],
                 "ref": tag["name"],
+                "url": f"releases/{tag['name']}.html",
             }
         )
     epoch = datetime.min.replace(tzinfo=UTC)
@@ -217,6 +221,113 @@ def to_utc(value: str) -> datetime | None:
 def nice_date(value: str) -> str:
     dt = to_utc(value)
     return dt.strftime("%d %b %Y, %H:%M UTC") if dt else (value or "—")
+
+
+def run_slug(run: dict[str, Any]) -> str:
+    return re.sub(r"[^A-Za-z0-9_-]", "_", str(run.get("run_id") or "local"))
+
+
+def test_function_source(source: str, nodeid: str) -> str:
+    """The automation script of a test case: its function, decorators included."""
+    path = Path(__file__).resolve().parents[2] / source.split("#")[0]
+    name = nodeid.split("::")[-1].split("[")[0]
+    try:
+        text = path.read_text(encoding="utf-8")
+        for node in ast.walk(ast.parse(text)):
+            if isinstance(node, ast.FunctionDef) and node.name == name:
+                start = min([node.lineno] + [d.lineno for d in node.decorator_list])
+                return "\n".join(text.splitlines()[start - 1 : node.end_lineno])
+    except (OSError, SyntaxError):
+        pass
+    return "# source not available"
+
+
+def issue_kind(issue: dict[str, Any]) -> str:
+    names = [lb["name"] for lb in issue.get("labels", [])]
+    if "type:change-request" in names:
+        return "Change request"
+    if "type:test-failure" in names:
+        return "Defect (automated test failure)"
+    if "type:defect" in names:
+        return "Defect"
+    if "type:weekly-report" in names:
+        return "Weekly V&V report"
+    return "Issue"
+
+
+def release_records(model: Model) -> list[dict[str, Any]]:
+    """One record per version: verdict, results and requirement changes since the previous baseline."""
+    tags = {t["name"]: t["date"] for t in model.tags}
+    last_run: dict[str, dict[str, Any]] = {}
+    for run in model.runs:
+        if column_of(run) != "latest":
+            last_run[column_of(run)] = run
+    records: list[dict[str, Any]] = []
+    prev_date: datetime | None = None
+    for col in [c for c in model.columns if c != "latest"]:
+        run = last_run.get(col, {})
+        date = tags.get(col) or run.get("timestamp", "")
+        end = to_utc(date)
+        changes = []
+        for rv in model.requirements:
+            for ch in rv.changes:
+                d = to_utc(ch["date"])
+                if ch["kind"] != "baselined" and d and end and d <= end and (prev_date is None or d > prev_date):
+                    changes.append({"req": rv.req.id, "title": rv.req.title, **ch})
+        records.append(
+            {
+                "column": col,
+                "released": col in tags,
+                "date": date,
+                "run": run,
+                "failed": [t for t in model.tests if t.history.get(col) == "failed"],
+                "passed": sum(t.history.get(col) == "passed" for t in model.tests),
+                "changes": changes,
+            }
+        )
+        prev_date = end or prev_date
+    return list(reversed(records))
+
+
+def render_records(env: Environment, model: Model, out: Path, ctx: dict[str, Any]) -> None:
+    """Test runs, work items and release baselines as object pages inside the portal."""
+    rctx = {**ctx, "root": "../"}
+    (out / "runs").mkdir(exist_ok=True)
+    tpl = env.get_template("run.html.j2")
+    for run in model.runs:
+        (out / "runs" / f"{run_slug(run)}.html").write_text(tpl.render(page="tests", run=run, **rctx), encoding="utf-8")
+    (out / "items").mkdir(exist_ok=True)
+    tpl = env.get_template("item.html.j2")
+    for issue in model.issues:
+        known = {rv.req.id for rv in model.requirements}
+        reqs = sorted(set(REQ_RE.findall(f"{issue.get('title', '')}\n{issue.get('body') or ''}")) & known)
+        comments = [
+            {
+                "user": c.get("user", {}).get("login", ""),
+                "date": c.get("created_at", ""),
+                "html": render_md(c.get("body", ""), "../"),
+            }
+            for c in issue.get("comments_data", [])
+        ]
+        html_body = render_md(issue.get("body") or "", "../")
+        (out / "items" / f"{issue['number']}.html").write_text(
+            tpl.render(
+                page="defects",
+                issue=issue,
+                kind=issue_kind(issue),
+                reqs=reqs,
+                body=html_body,
+                comments=comments,
+                **rctx,
+            ),
+            encoding="utf-8",
+        )
+    (out / "releases").mkdir(exist_ok=True)
+    tpl = env.get_template("release.html.j2")
+    for rel in ctx["release_records"]:
+        (out / "releases" / f"{rel['column']}.html").write_text(
+            tpl.render(page="releases", rel=rel, **rctx), encoding="utf-8"
+        )
 
 
 # ----------------------------------------------------------------------------- badges
@@ -397,7 +508,14 @@ def render_module(env: Environment, model: Model, out: Path, ctx: dict[str, Any]
         (env.get_template("hazard.html.j2"), [(h.id, "risk", {"h": h}) for h in model.hazards]),
         (
             env.get_template("testcase.html.j2"),
-            [(b, f"tests-{g[0].level}", {"base": b, "group": g}) for b, g in groups.items()],
+            [
+                (
+                    b,
+                    f"tests-{g[0].level}",
+                    {"base": b, "group": g, "code": test_function_source(g[0].source, g[0].nodeid)},
+                )
+                for b, g in groups.items()
+            ],
         ),
     ]
     for tpl, objects in pages:
@@ -449,6 +567,9 @@ def render_portal(model: Model, out: Path) -> None:
         "heat_initial": heatmap_svg(model, "initial"),
         "heat_residual": heatmap_svg(model, "residual"),
         "trend": trend_svg(model),
+        "release_records": release_records(model),
+        "run_slug": run_slug,
+        "issue_kind": issue_kind,
         "release_stats": [
             {
                 "column": c,
@@ -463,7 +584,6 @@ def render_portal(model: Model, out: Path) -> None:
     }
     pages = {
         "index.html": "dashboard.html.j2",
-        "hazards.html": "hazards.html.j2",
         "tests.html": "tests.html.j2",
         "defects.html": "defects.html.j2",
         "releases.html": "releases.html.j2",
@@ -476,6 +596,12 @@ def render_portal(model: Model, out: Path) -> None:
         page = filename.removesuffix(".html")
         (out / filename).write_text(env.get_template(template).render(page=page, root="", **ctx), encoding="utf-8")
     render_module(env, model, out / "req", ctx)
+    render_records(env, model, out, ctx)
+    (out / "hazards.html").write_text(
+        '<!doctype html><meta http-equiv="refresh" content="0; url=req/folder-risk.html">'
+        '<a href="req/folder-risk.html">Risk analysis</a>',
+        encoding="utf-8",
+    )
     write_badges(ctx["kpi"], out / "badges")
     copy_pump_sources(out / "py")
     shutil.copy(TEMPLATES / "style.css", out / "style.css")

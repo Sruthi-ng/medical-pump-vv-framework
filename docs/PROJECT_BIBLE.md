@@ -10,8 +10,8 @@
 | Repository | `Sruthi-ng/medical-pump-vv-framework` (public) |
 | Customer / owner | Sruthi (V&V / Test Engineer) |
 | Builder | Claude (AI assistant), working autonomously against this Bible |
-| Bible version | 1.6 — 2026-12-15 |
-| Status | ✅ All phases complete — living project, weekly loop active (§8) |
+| Bible version | 1.7 — 2026-12-15 |
+| Status | ✅ All phases complete — next: realistic infusion requirement set (customer request) |
 
 ---
 
@@ -50,6 +50,7 @@ These are the acceptance criteria for the whole project. Every phase traces to t
 | **CR-19** | Test case specifications: preconditions, numbered steps with expected results, actual result (verdict + automatically recorded execution log + failure message), result history per version, link back to requirements | Portal test case pages |
 | **CR-20** | DOORS-style single object box: upstream links on top, object ID and title in the middle, downstream links below, then the object text, attributes and evidence, all in one card. Test cases written as realistic specifications: description, bench preconditions, test data, numbered steps with DBC signal names, values and tolerances | Portal object pages; test specs |
 | **CR-21** | Clearer DOORS-like navigation: expandable tree (+ / −) down to individual objects, links shown with direction and link type (satisfies, mitigates, verified by, implemented by) and a links table, object details split into tabs (essentials first; results, logs, history on demand) | Portal module pages |
+| **CR-22** | One consistent ALM-style portal: navigation grouped by tool role; test runs, work items (defects / change requests) and release baselines viewable as object pages inside the portal; hazards merged into the requirements module; automation script shown in the portal (no GitHub detour); GitHub only for actions, marked ↗ | Portal navigation and pages |
 | **CR-17** | DOORS-like use without YAML: every requirement page has "Request a change" and "Report a defect" buttons opening pre-filled issue forms | Buttons open the right forms |
 
 ## 3. System overview
@@ -198,6 +199,16 @@ Each phase: **Plan → Build → Self-verify (exit criteria) → Push → Report
   SYS / HAZ (Overview · Links). Without JavaScript all sections remain visible.
 - **Exit:** pages verified in a headless browser (tree toggles, tabs switch); CI green.
 
+### Phase 13 — Consistent ALM portal (CR-22)
+- Sidebar groups: Overview · Requirements (DOORS-style) · Test management (Polarion-style: test runs, release baselines) ·
+  Work items (Jira-style: defects, change requests) · Audit trail · Bench.
+- Test case page: **Automation** tab with the test function source; "implemented by" links to it.
+- Test runs: run list → run page with every test case result (linked to TC pages).
+- Work items: issue pages rendered in the portal (body + automation comments, sanitised), linked requirements as chips.
+- Releases: baseline page per release with verdict, results and requirement changes since the previous baseline.
+- Hazards page merged into *Risk analysis* (heat maps there); Lifecycle renamed *Audit trail*, links internal.
+- **Exit:** no portal page links to GitHub except actions and CI evidence (↗); pages verified headless; CI green.
+
 ### Phase 8 — Visual README (CR-05, 12, 13)
 - Animated SVG banner, live badges, Mermaid architecture/state/traceability diagrams (colour-coded), risk heat map, auto-captured portal screenshots, test-run GIF, GitHub callouts, real-world mapping, quick start, interview-ready "How it works".
 - **Exit:** README renders correctly on GitHub; every claim honest (CR-13).
@@ -250,6 +261,7 @@ Writing all code/docs/tests · running and fixing tests until green · README vi
 | 6 CI/CD and automation | ✅ Done (Pages enabled by customer, M2) | 2026-12-15 |
 | 7 Lifecycle demo | ✅ Done: v1.0.0 → CR #2 → v1.1.0 blocked, defect #3 → v1.1.1 released, #3 auto-closed | 2026-12-15 |
 | 8 Visual README | ✅ Done | 2026-12-15 |
+| 13 Consistent ALM portal | ✅ Done (0 unmarked GitHub links; work items, runs, baselines in portal) | 2026-12-15 |
 | 12 Tree, typed links, tabs | ✅ Done (verified headless: tree path opens, tabs switch, expand/collapse all) | 2026-12-15 |
 | 11 Object box layout and realistic test specs | ✅ Done (42 specs with DBC signals) | 2026-12-15 |
 | 10 Requirements module and test specs | ✅ Done (6 SYS, 42 specified test cases, execution logs) | 2026-12-15 |
@@ -260,6 +272,7 @@ Writing all code/docs/tests · running and fixing tests until green · README vi
 | Version | Date | Change | Requested by |
 |---|---|---|---|
 | 1.0 | 2026-12-15 | Initial Bible: scope, CRs, phases, automation, rules | Sruthi |
+| 1.7 | 2026-12-15 | CR-22 consistent ALM portal, Phase 13 | Sruthi |
 | 1.6 | 2026-12-15 | CR-21 expandable tree, typed links, tabbed views, Phase 12 | Sruthi |
 | 1.5 | 2026-12-15 | CR-20 single object box, realistic test specifications, Phase 11 | Sruthi |
 | 1.4 | 2026-12-15 | CR-18 DOORS-like module with system requirement level, CR-19 test case specifications, Phase 10 | Sruthi |

@@ -1,13 +1,13 @@
 {% extends "base.html.j2" %}
-{% block title %}Lifecycle{% endblock %}
+{% block title %}Audit trail{% endblock %}
 {% block body %}
-<h1>Lifecycle</h1>
+<h1>Audit trail</h1>
 <p class="lede">Everything that happened to this device, newest first: requirement changes, test runs, defects raised and closed, and releases. Each entry links to its evidence.</p>
 <div class="legend" style="color:var(--ink-2);margin-bottom:16px"><span>Purple: requirement change</span><span>Green: passing run or closed issue</span><span>Red: failing run or defect</span><span>Dark: release</span></div>
 <section class="sheet"><ul class="timeline">
 {% for e in events %}
 <li class="{{ e.kind }}"><div class="when">{{ e.date | nice_date }}{% if e.ref %} · <span class="id">{{ e.ref }}</span>{% endif %}</div>
-<div class="what">{% if e.url %}<a href="{{ e.url }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</div>
+<div class="what">{% if e.url %}<a href="{{ root }}{{ e.url }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</div>
 {% if e.reqs %}<div class="meta">{% for r in e.reqs %}<a class="id" href="req/{{ r }}.html">{{ r }}</a> {% endfor %}</div>{% endif %}</li>
 {% else %}<li>No activity recorded yet.</li>{% endfor %}
 </ul></section>

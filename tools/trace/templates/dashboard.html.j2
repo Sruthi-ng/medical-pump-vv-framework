@@ -34,7 +34,7 @@
       <div><div class="meta">Initial risk</div>{{ heat_initial | safe }}</div>
       <div><div class="meta">Residual risk</div>{{ heat_residual | safe }}</div>
     </div>
-    <p class="meta">ISO 14971-style matrix: severity (S) against probability (P). <a href="hazards.html">Open the hazard analysis</a></p>
+    <p class="meta">ISO 14971-style matrix: severity (S) against probability (P). <a href="req/folder-risk.html">Open the risk analysis</a></p>
   </section>
 </div>
 
@@ -57,9 +57,9 @@
   <h2>Latest activity</h2>
   <ul class="timeline">
   {% for e in events[:6] %}
-    <li class="{{ e.kind }}"><div class="when">{{ e.date | nice_date }}</div><div class="what">{% if e.url %}<a href="{{ e.url }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</div></li>
+    <li class="{{ e.kind }}"><div class="when">{{ e.date | nice_date }}</div><div class="what">{% if e.url %}<a href="{{ root }}{{ e.url }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</div></li>
   {% else %}<li>No activity recorded yet.</li>{% endfor %}
   </ul>
-  <p><a href="lifecycle.html">See the full lifecycle</a></p>
+  <p><a href="lifecycle.html">Open the audit trail</a></p>
 </section>
 {% endblock %}

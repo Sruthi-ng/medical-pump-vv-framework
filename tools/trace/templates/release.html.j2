@@ -1,0 +1,25 @@
+{% extends "base.html.j2" %}
+{% block title %}Baseline {{ rel.column }}{% endblock %}
+{% block body %}
+<p class="meta"><a href="../releases.html">Releases and baselines</a> / {{ rel.column }}</p>
+{% set ok = not rel.failed %}
+<article class="obox">
+  <div class="obox-row obox-up"><span class="obox-label">Changed in this baseline ({{ rel.changes | length }})</span>
+    <div class="obox-links">{% for ch in rel.changes %}<a class="link-chip suspect" href="../req/{{ ch.req }}.html"><span class="ltype">{{ ch.kind }}</span><b>{{ ch.req }}</b>&nbsp;{{ ch.title }}</a>{% else %}<span class="meta">No requirement changes since the previous baseline</span>{% endfor %}</div></div>
+  <div class="obox-row obox-main"><div class="obox-kind">Release baseline</div>
+    <div class="obox-id"><span class="id">{{ rel.column }}</span><span class="chip {{ 'verified' if rel.released else 'failed' }}">{{ 'released' if rel.released else 'blocked by release gate' }}</span></div>
+    <h1 class="obox-title">{{ rel.passed }} of {{ rel.passed + rel.failed | length }} test cases passed</h1></div>
+  <div class="obox-row obox-down"><span class="obox-label">Verification evidence</span>
+    <div class="obox-links">{% if rel.run %}<a class="link-chip {{ 'verified' if ok else 'failed' }}" href="../runs/{{ run_slug(rel.run) }}.html"><span class="ltype">test run</span><b>{{ rel.run.commit }}</b>&nbsp;{{ rel.run.timestamp | nice_date }}</a>{% endif %}</div></div>
+  <div class="obox-body">
+    <table class="attrs"><tbody>
+      <tr><th>Release decision</th><td>{% if rel.released %}Released: all tests passed, no suspect requirement{% else %}Not releasable: verification failed{% endif %}</td><th>Date</th><td>{{ rel.date | nice_date }}</td></tr>
+    </tbody></table>
+    {% if rel.failed %}<h2 class="obox-h">Failed test cases</h2>
+    <table><tbody>{% for t in rel.failed %}<tr><td><a class="id" href="../req/{{ t.base }}.html">{{ t.tc }}</a></td><td>{{ t.title }}</td><td>{% for q in t.requirements %}<a class="id" href="../req/{{ q }}.html">{{ q }}</a> {% endfor %}</td></tr>{% endfor %}</tbody></table>{% endif %}
+    {% if rel.changes %}<h2 class="obox-h">Requirement changes since the previous baseline</h2>
+    <table><thead><tr><th>Requirement</th><th>Change</th><th>When</th></tr></thead><tbody>{% for ch in rel.changes %}<tr><td><a class="id" href="../req/{{ ch.req }}.html">{{ ch.req }}</a> {{ ch.title }}</td><td>{{ ch.subject }}</td><td>{{ ch.date | nice_date }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+    {% if rel.released %}<p class="actions" style="margin-top:14px"><a class="action subtle" href="https://github.com/Sruthi-ng/medical-pump-vv-framework/releases/tag/{{ rel.column }}">V&amp;V summary on GitHub release ↗</a></p>{% endif %}
+  </div>
+</article>
+{% endblock %}

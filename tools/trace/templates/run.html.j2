@@ -1,0 +1,33 @@
+{% extends "base.html.j2" %}
+{% block title %}Test run {{ run.ref }} {{ run.commit }}{% endblock %}
+{% block body %}
+{% set res = run.results %}{% set failed = res | selectattr('outcome', 'equalto', 'failed') | list %}
+<p class="meta"><a href="../tests.html">Test runs</a> / {{ run.ref }} @ {{ run.commit }}</p>
+<article class="obox">
+  <div class="obox-row obox-up"><span class="obox-label">Software under test</span>
+    <div class="obox-links"><span class="link-chip {{ 'failed' if failed else 'verified' }}"><span class="ltype">version</span><b>{{ run.version }}</b>&nbsp;ref {{ run.ref }} @ {{ run.commit }}</span>{% if run.ref and run.ref.startswith('v') %}<a class="link-chip untested" href="../releases/{{ run.ref }}.html"><span class="ltype">baseline</span><b>{{ run.ref }}</b></a>{% endif %}</div></div>
+  <div class="obox-row obox-main"><div class="obox-kind">Test run · {{ run.trigger }}</div>
+    <div class="obox-id"><span class="id">{{ run.timestamp | nice_date }}</span><span class="chip {{ 'failed' if failed else 'verified' }}">{{ 'failed' if failed else 'passed' }}</span></div>
+    <h1 class="obox-title">{{ res | length - failed | length }} of {{ res | length }} test cases passed</h1></div>
+  <div class="obox-body">
+    <table class="attrs"><tbody>
+      <tr><th>Trigger</th><td>{{ run.trigger }}</td><th>Executed on</th><td>SIL bench in CI (GitHub Actions)</td></tr>
+      <tr><th>Failed</th><td>{{ failed | length }}</td><th>CI evidence</th><td>{% if run.run_url %}<a href="{{ run.run_url }}">CI log ↗</a>{% else %}local run{% endif %}</td></tr>
+    </tbody></table>
+    <div class="filters"><input id="q" type="search" placeholder="Filter test cases" aria-label="Filter test cases">
+      <button type="button" id="only-failed" aria-pressed="false">Only failed</button></div>
+    <table id="grid"><thead><tr><th>Test case</th><th>Verifies</th><th>Level</th><th class="num">Duration</th><th>Result</th></tr></thead><tbody>
+    {% for r in res | sort(attribute='tc') %}<tr data-text="{{ (r.tc ~ ' ' ~ r.title ~ ' ' ~ r.requirements | join(' ')) | lower }}" data-outcome="{{ r.outcome }}">
+      <td>{% if r.level != 'unit' %}<a class="id" href="../req/{{ r.tc.split('[')[0] }}.html">{{ r.tc }}</a>{% else %}<span class="id">{{ r.tc }}</span>{% endif %}<br><span class="meta">{{ r.title }}</span>{% if r.message %}<br><code style="color:var(--hi)">{{ r.message[:180] }}</code>{% endif %}</td>
+      <td>{% for q in r.requirements %}<a class="id" href="../req/{{ q }}.html">{{ q }}</a> {% endfor %}</td>
+      <td>{{ r.level | replace('_', ' ') }}</td><td class="num">{{ '%.2f' % r.duration_s }} s</td>
+      <td><span class="chip {{ 'verified' if r.outcome == 'passed' else 'failed' }}">{{ r.outcome }}</span></td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+</article>
+{% endblock %}
+{% block script %}<script>
+const q=document.getElementById('q'),rows=[...document.querySelectorAll('#grid tbody tr')],b=document.getElementById('only-failed');let only=false;
+const apply=()=>{const s=q.value.toLowerCase();rows.forEach(r=>r.hidden=(s&&!r.dataset.text.includes(s))||(only&&r.dataset.outcome!=='failed'));};
+q.addEventListener('input',apply);b.onclick=()=>{only=!only;b.setAttribute('aria-pressed',only);apply();};
+</script>{% endblock %}

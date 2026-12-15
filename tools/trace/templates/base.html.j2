@@ -14,19 +14,21 @@
   <nav aria-label="Portal">
     {% macro link(p, href, label) %}<a href="{{ root }}{{ href }}" class="{{ 'on' if page == p }}"{% if page == p %} aria-current="page"{% endif %}>{{ label }}</a>{% endmacro %}
     {{ link('index', 'index.html', 'Dashboard') }}
-    <div class="group">Engineering record</div>
-    {{ link('hazards', 'hazards.html', 'Hazards') }}
+    <div class="group">Requirements (DOORS-style)</div>
     {{ link('requirements', 'req/index.html', 'Requirements module') }}
+    <div class="group">Test management (Polarion-style)</div>
     {{ link('tests', 'tests.html', 'Test runs') }}
-    {{ link('defects', 'defects.html', 'Defects and changes') }}
-    {{ link('releases', 'releases.html', 'Releases') }}
-    {{ link('lifecycle', 'lifecycle.html', 'Lifecycle') }}
-    <div class="group">Bench</div>
+    {{ link('releases', 'releases.html', 'Releases and baselines') }}
+    <div class="group">Work items (Jira-style)</div>
+    {{ link('defects', 'defects.html', 'Defects and change requests') }}
+    <div class="group">Audit</div>
+    {{ link('lifecycle', 'lifecycle.html', 'Audit trail') }}
+    <div class="group">Bench (dSPACE / CANoe-style)</div>
     {{ link('panel', 'panel.html', 'Bench panel (manual test)') }}
     {{ link('bench', 'bench.html', 'SIL bench traces') }}
     {{ link('mapping', 'mapping.html', 'Real-world mapping') }}
   </nav>
-  <div class="foot">Generated {{ generated }}<br>by CI from the repository.<br><a href="https://github.com/Sruthi-ng/medical-pump-vv-framework" style="color:var(--panel-text)">Source on GitHub</a></div>
+  <div class="foot">Generated {{ generated }}<br>by CI from the repository.<br><a href="https://github.com/Sruthi-ng/medical-pump-vv-framework" style="color:var(--panel-text)">Source on GitHub ↗</a></div>
 </aside>
 <main>
 {% block body %}{% endblock %}

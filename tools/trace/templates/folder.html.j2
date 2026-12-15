@@ -4,6 +4,10 @@
 <p class="meta"><a href="index.html">Module</a> / {{ folder.title }}</p>
 <h1>{{ folder.title }}</h1>
 <p class="lede">{{ folder.lede }}</p>
+{% if folder.kind == 'risk' %}<section class="sheet" style="margin-bottom:16px"><div class="heat-pair">
+<div><div class="meta">Initial risk (severity × probability)</div>{{ heat_initial | safe }}</div>
+<div><div class="meta">Residual risk after controls</div>{{ heat_residual | safe }}</div>
+<p class="meta" style="max-width:40ch">Up to 4 is low (green), 5 to 9 medium (yellow, needs an ALARP justification), 10 and above high (red). Modelled on ISO 14971.</p></div></section>{% endif %}
 <div class="filters" role="search"><input id="q" type="search" placeholder="Filter by ID or text" aria-label="Filter objects"></div>
 <section class="sheet grid-wrap">
 <table class="grid" id="grid">

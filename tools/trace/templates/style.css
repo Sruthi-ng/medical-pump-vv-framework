@@ -255,3 +255,10 @@ details summary { cursor: pointer; color: var(--link); }
 .tabs-on .panel-h { display: none; }
 .ltable td { vertical-align: top; }
 .obox-split h3 { font-size: .95rem; margin: 0 0 8px; }
+
+/* records: code, markdown, comments */
+pre.code { background: var(--panel); color: #d9e7ef; font: 12.5px/1.6 var(--mono); padding: 14px 16px; border-radius: 10px; overflow-x: auto; }
+.md table { margin: 8px 0; } .md p { margin: 6px 0; max-width: 80ch; } .md code { background: #eef2f5; padding: 1px 4px; border-radius: 4px; }
+.comment { border-left: 3px solid var(--line); padding: 4px 0 4px 12px; margin: 10px 0; }
+.filters button[aria-pressed] { font: inherit; font-size: .88rem; }
+details.sheet summary { cursor: pointer; }

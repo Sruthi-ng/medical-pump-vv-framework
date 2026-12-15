@@ -190,7 +190,16 @@ jobs:
       - name: Fetch issues
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python -c "import json; from tools.gh import GitHub; json.dump(GitHub().issues(), open('build/issues.json','w'))"
+        run: |
+          python - <<'PY'
+          import json
+          from tools.gh import GitHub
+          gh = GitHub()
+          issues = gh.issues()
+          for i in issues:
+              i["comments_data"] = gh.comments(i["number"]) if i.get("comments") else []
+          json.dump(issues, open("build/issues.json", "w"))
+          PY
       - name: Build portal
         run: >
           git fetch -q --tags origin &&

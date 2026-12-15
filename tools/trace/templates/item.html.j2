@@ -1,0 +1,26 @@
+{% extends "base.html.j2" %}
+{% block title %}#{{ issue.number }} {{ issue.title }}{% endblock %}
+{% block body %}
+<p class="meta"><a href="../defects.html">Defects and change requests</a> / #{{ issue.number }}</p>
+{% set labels = issue.labels | map(attribute='name') | list %}
+<article class="obox">
+  <div class="obox-row obox-up"><span class="obox-label"><span class="arrow">▲</span> Affects ({{ reqs | length }})</span>
+    <div class="obox-links">{% for r in reqs %}<a class="link-chip {{ m.req(r).verdict }}" href="../req/{{ r }}.html"><span class="ltype">affects</span><b>{{ r }}</b>&nbsp;{{ m.req(r).req.title }}</a>{% else %}<span class="meta">No requirement referenced</span>{% endfor %}</div></div>
+  <div class="obox-row obox-main"><div class="obox-kind">Work item · {{ kind }}</div>
+    <div class="obox-id"><span class="id">#{{ issue.number }}</span><span class="chip {{ issue.state }}">{{ issue.state }}</span>{% if 'auto' in labels %}<span class="chip info">raised by automation</span>{% endif %}</div>
+    <h1 class="obox-title">{{ issue.title }}</h1></div>
+  <div class="obox-body">
+    <table class="attrs"><tbody>
+      <tr><th>Type</th><td>{{ kind }}</td><th>Status</th><td>{{ issue.state }}</td></tr>
+      <tr><th>Opened</th><td>{{ issue.created_at | nice_date }}</td><th>Closed</th><td>{{ issue.closed_at | nice_date if issue.closed_at else '—' }}</td></tr>
+      <tr><th>Labels</th><td colspan="3">{% for l in labels %}<span class="chip untested" style="margin-right:4px">{{ l }}</span>{% endfor %}</td></tr>
+    </tbody></table>
+    <h2 class="obox-h">Description</h2>
+    <div class="md">{{ body | safe }}</div>
+    <h2 class="obox-h">Activity ({{ comments | length }})</h2>
+    {% for c in comments %}<div class="comment"><div class="meta">{{ c.user }} · {{ c.date | nice_date }}</div><div class="md">{{ c.html | safe }}</div></div>
+    {% else %}<p class="meta">No comments.</p>{% endfor %}
+    <p class="actions" style="margin-top:14px"><a class="action subtle" href="{{ issue.html_url }}">Comment or edit on GitHub ↗</a></p>
+  </div>
+</article>
+{% endblock %}

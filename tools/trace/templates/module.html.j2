@@ -34,7 +34,9 @@
     box.classList.add("tabs-on");
     const show = i => { tabs.forEach((t, j) => { t.setAttribute("aria-selected", i === j); t.tabIndex = i === j ? 0 : -1; }); panels.forEach((p, j) => p.hidden = i !== j); history.replaceState(null, "", "#" + tabs[i].dataset.tab); };
     tabs.forEach((t, i) => { t.onclick = () => show(i); t.onkeydown = e => { if (e.key === "ArrowRight") { show((i + 1) % tabs.length); tabs[(i + 1) % tabs.length].focus(); } if (e.key === "ArrowLeft") { show((i - 1 + tabs.length) % tabs.length); tabs[(i - 1 + tabs.length) % tabs.length].focus(); } }; });
-    const start = tabs.findIndex(t => "#" + t.dataset.tab === location.hash); show(start >= 0 ? start : 0);
+    const fromHash = () => { const i = tabs.findIndex(t => "#" + t.dataset.tab === location.hash); return i >= 0 ? i : 0; };
+    show(fromHash());
+    window.addEventListener("hashchange", () => { show(fromHash()); box.scrollIntoView({ block: "start" }); });
   });
 })();
 </script>
