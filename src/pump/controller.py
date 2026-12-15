@@ -225,6 +225,7 @@ class PumpController:
     def _monitor_pressure(self, pressure: float) -> None:
         """SRS-101 / SRS-104: all pressure-based monitoring in one place (CR-001 refactor)."""
         self._monitor_occlusion()
+        self._monitor_pressure_plausibility(pressure)  # restored: lost in the CR-001 refactor (#3)
 
     def _monitor_occlusion(self) -> None:
         """SRS-101: filtered pressure above limit for the debounce time -> alarm."""
