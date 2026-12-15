@@ -11,7 +11,7 @@
 | Customer / owner | Sruthi (V&V / Test Engineer) |
 | Builder | Claude (AI assistant), working autonomously against this Bible |
 | Bible version | 1.2 — 2026-12-15 |
-| Status | Phase 6 in progress (see §10) |
+| Status | Phase 8 in progress (see §10) |
 
 ---
 
@@ -168,7 +168,7 @@ Each phase: **Plan → Build → Self-verify (exit criteria) → Push → Report
 | # | Action | When | Status |
 |---|---|---|---|
 | M1 | Create empty repo | Phase 1 | ✅ done |
-| M2 | Settings → Pages → Source: **GitHub Actions** (1 click) | Phase 6 | pending |
+| M2 | Settings → Pages → Source: **GitHub Actions** (1 click) | Phase 6 | ✅ done |
 | M3 | Optional: Codespaces / reviewing results / raising issues by choice | Ongoing | optional |
 
 Claude's GitHub API access from its workspace is limited to git push. Labels, issues and Pages content are therefore created **by workflows** (GITHUB_TOKEN), not by hand.
@@ -206,9 +206,9 @@ Writing all code/docs/tests · running and fixing tests until green · requireme
 | 3 Device under test | ✅ Done | 2026-12-15 |
 | 4 Test suite | ✅ Done (78→79 tests, 97 % coverage, 1 DUT bug found) | 2026-12-15 |
 | 5 Traceability and portal | ✅ Done (1 DUT bug found in review) | 2026-12-15 |
-| 6 CI/CD and automation | ⏳ In progress | |
-| 7 Lifecycle demo | ⬜ | |
-| 8 Visual README | ⬜ | |
+| 6 CI/CD and automation | ✅ Done (Pages enabled by customer, M2) | 2026-12-15 |
+| 7 Lifecycle demo | ✅ Done: v1.0.0 → CR #2 → v1.1.0 blocked, defect #3 → v1.1.1 released, #3 auto-closed | 2026-12-15 |
+| 8 Visual README | ⏳ In progress | |
 
 ## 11. Change log
 

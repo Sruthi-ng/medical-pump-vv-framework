@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import html
 import shutil
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -201,14 +201,21 @@ def lifecycle_events(model: Model) -> list[dict[str, Any]]:
                 "ref": tag["name"],
             }
         )
-    return sorted(events, key=lambda e: str(e["date"]), reverse=True)
+    epoch = datetime.min.replace(tzinfo=UTC)
+    return sorted(events, key=lambda e: to_utc(e["date"]) or epoch, reverse=True)
+
+
+def to_utc(value: str) -> datetime | None:
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return (dt if dt.tzinfo else dt.replace(tzinfo=UTC)).astimezone(UTC)
 
 
 def nice_date(value: str) -> str:
-    try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00")).strftime("%d %b %Y, %H:%M")
-    except (ValueError, AttributeError):
-        return value or "—"
+    dt = to_utc(value)
+    return dt.strftime("%d %b %Y, %H:%M UTC") if dt else (value or "—")
 
 
 # ----------------------------------------------------------------------------- render
@@ -260,7 +267,7 @@ def render_portal(model: Model, out: Path) -> None:
         ],
         "state_names": STATE_NAMES,
         "prio_class": PRIO_CLASS,
-        "generated": datetime.utcnow().strftime("%d %b %Y, %H:%M UTC"),
+        "generated": datetime.now(UTC).strftime("%d %b %Y, %H:%M UTC"),
     }
     pages = {
         "index.html": "dashboard.html.j2",
