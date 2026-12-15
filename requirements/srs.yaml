@@ -158,7 +158,7 @@ requirements:
   - id: SRS-103
     parent: SYS-03
     title: Air-in-line detection
-    text: The pump shall raise a high-priority AIR_IN_LINE alarm and stop the motor within 1.0 s of detecting an air bubble of 50 µL or larger. Bubbles below 50 µL shall not raise an alarm.
+    text: The pump shall raise a high-priority AIR_IN_LINE alarm and stop the motor within 1.0 s of detecting an air bubble of 40 µL or larger. Bubbles below 40 µL shall not raise an alarm.
     type: safety
     hazards: [HAZ-03]
     priority: must
