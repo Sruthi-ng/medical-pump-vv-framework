@@ -70,7 +70,8 @@ def test_stuck_pressure_sensor_detected(infusing: BenchAdapter) -> None:
     """HAZ-06: a pressure sensor stuck at a constant value raises PRESSURE_SENSOR_FAULT."""
     infusing.inject("pressure_sensor_stuck")
     elapsed = infusing.run_until(lambda: AlarmId.PRESSURE_SENSOR_FAULT in infusing.active_alarms(), 15)
-    assert elapsed is not None and elapsed <= 10.5
+    assert elapsed is not None, "no PRESSURE_SENSOR_FAULT within 15 s of a stuck pressure sensor"
+    assert elapsed <= 10.5, f"PRESSURE_SENSOR_FAULT after {elapsed:.2f} s (limit 10.5 s)"
     assert infusing.motor_output() == 0.0
 
 
@@ -80,7 +81,8 @@ def test_motor_drift_detected(infusing: BenchAdapter) -> None:
     """HAZ-01: a motor running 25 % fast raises MOTOR_FAULT after 5 s of deviation."""
     infusing.inject("motor_drift", factor=1.25)
     elapsed = infusing.run_until(lambda: AlarmId.MOTOR_FAULT in infusing.active_alarms(), 10)
-    assert elapsed is not None and 5.0 < elapsed <= 5.6
+    assert elapsed is not None, "no MOTOR_FAULT within 10 s of a 25 % motor drift"
+    assert 5.0 < elapsed <= 5.6, f"MOTOR_FAULT after {elapsed:.2f} s (expected 5.0-5.6 s)"
     assert infusing.motor_output() == 0.0
 
 
