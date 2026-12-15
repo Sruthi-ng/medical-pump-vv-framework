@@ -16,13 +16,26 @@ from tests.conftest import start_infusion
 def test_flow_rate_accuracy(dut: BenchAdapter, rate: float) -> None:
     """Delivered flow is within ±5 % of the programmed rate in steady state.
 
+    Description:
+    Verify that the delivered flow matches the programmed rate within ±5 % in steady state, measured gravimetrically at the patient end.
+
     Preconditions:
-    - Bench powered; pump in IDLE, not programmed
-    - Parameter: programmed rate 10 / 100 / 300 mL/h
+    - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
+    - Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)
+    - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
+
+    Test data:
+    - Rate = 10.0 / 100.0 / 300.0 mL/h
+    - VTBI = 1000 mL
+    - Run once per value in the test data (parametrised)
+
     Steps:
-    1. Program the rate under test and VTBI 1000 mL, prime, start | Pump in INFUSING
-    2. Wait 10 s for steady state; read the scale | Reference volume recorded
-    3. Infuse for 60 s; read the scale again | Delivered volume × 60 within ±5 % of the programmed rate (mL/h)
+    1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1
+    2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = <rate> mL/h, Vtbi = 1000 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)
+    3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
+    4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to <rate> mL/h
+    5. Wait 10 s, then record SC1 scale reading V0 | V0 recorded; PUMP_STATUS.State = 2 (INFUSING)
+    6. Continue infusing 60 s, then record SC1 reading V1 | Delivered flow (V1 − V0) × 60 = <rate> mL/h ±5 %
     """
     start_infusion(dut, rate=rate, vtbi=1000.0)
     dut.run(10)
@@ -37,12 +50,26 @@ def test_flow_rate_accuracy(dut: BenchAdapter, rate: float) -> None:
 def test_volume_infused_tracking(dut: BenchAdapter) -> None:
     """Reported volume infused matches the volume measured at the patient end.
 
+    Description:
+    Verify that the volume reported by the pump (PUMP_STATUS.VolumeInfused) matches the volume measured by the reference scale.
+
     Preconditions:
-    - Bench powered; pump in IDLE, not programmed
+    - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
+    - Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)
+    - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
+
+    Test data:
+    - Rate = 250.0 mL/h
+    - VTBI = 500 mL
+    - Duration = 120 s
+
     Steps:
-    1. Program 250 mL/h, prime, start | Pump in INFUSING
-    2. Record scale volume and the VolumeInfused signal | Start values recorded
-    3. Infuse for 120 s; read both again | Reported volume within ±2 % (min ±0.1 mL) of the scale volume
+    1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1
+    2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 250.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)
+    3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
+    4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 250.0 mL/h
+    5. Record SC1 reading V0 and PUMP_STATUS.VolumeInfused R0 | Both start values recorded
+    6. Infuse 120 s; record SC1 reading V1 and PUMP_STATUS.VolumeInfused R1 | (R1 − R0) = (V1 − V0) ±2 % (at least ±0.1 mL); expected ≈ 8.3 mL
     """
     start_infusion(dut, rate=250.0)
     v0 = dut.measure_delivered_ml()
@@ -58,15 +85,26 @@ def test_volume_infused_tracking(dut: BenchAdapter) -> None:
 def test_nominal_state_machine(dut: BenchAdapter) -> None:
     """IDLE → PRIMING → IDLE → INFUSING → PAUSED → INFUSING → IDLE, all via CAN commands.
 
+    Description:
+    Verify the nominal operating sequence of the state machine, driven only through PUMP_CMD frames.
+
     Preconditions:
-    - Bench powered; pump in IDLE, not programmed
+    - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
+    - Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)
+    - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
+
+    Test data:
+    - Rate = 100.0 mL/h
+    - VTBI = 100 mL
+
     Steps:
-    1. Send PROGRAM 100 mL/h, 100 mL | Accepted (LastError NONE), state IDLE
-    2. Send PRIME | State PRIMING, then IDLE when priming ends
-    3. Send START | State INFUSING
-    4. Send PAUSE | State PAUSED, motor output 0
-    5. Send RESUME | State INFUSING
-    6. Send STOP | State IDLE
+    1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1
+    2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 100 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)
+    3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
+    4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h
+    5. Send PUMP_CMD.Command = 4 (PAUSE) | PUMP_STATUS.State = 3 (PAUSED); MD1 motor output = 0 mL/h
+    6. Send PUMP_CMD.Command = 5 (RESUME) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output = 100 mL/h
+    7. Send PUMP_CMD.Command = 6 (STOP) | PUMP_STATUS.State = 0 (IDLE); MD1 motor output = 0 mL/h
     """
     assert dut.state == State.IDLE
     assert dut.program(100.0, 100.0) == Error.NONE
@@ -89,13 +127,26 @@ def test_nominal_state_machine(dut: BenchAdapter) -> None:
 def test_stop_at_vtbi(dut: BenchAdapter) -> None:
     """At VTBI the motor stops, state is COMPLETE and INFUSION_COMPLETE (low) is raised.
 
+    Description:
+    Verify that the pump stops by itself when the volume to be infused (VTBI) has been delivered.
+
     Preconditions:
-    - Bench powered; pump in IDLE, not programmed
+    - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
+    - Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)
+    - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
+
+    Test data:
+    - Rate = 300.0 mL/h
+    - VTBI = 2 mL
+
     Steps:
-    1. Program 300 mL/h, VTBI 2 mL; prime; start | Pump in INFUSING
-    2. Wait until state COMPLETE (max 60 s) | State COMPLETE reached
-    3. Read motor output and alarms | Motor 0; INFUSION_COMPLETE (low) active
-    4. Read the scale | Delivered volume 2.0 mL ±0.1 mL
+    1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1
+    2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 300.0 mL/h, Vtbi = 2 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)
+    3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
+    4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 300.0 mL/h
+    5. Monitor PUMP_STATUS.State for up to 60 s | State = 5 (COMPLETE) after ≈ 24 s
+    6. Read MD1 motor output and PUMP_ALARM frames | Motor output = 0 mL/h; PUMP_ALARM: AlarmId = 20 (INFUSION_COMPLETE), Priority = 1 (LOW), Active = 1
+    7. Read SC1 delivered volume since START | 2.0 mL ±0.1 mL
     """
     start_infusion(dut, rate=300.0, vtbi=2.0)
     v0 = dut.measure_delivered_ml()
@@ -111,11 +162,25 @@ def test_stop_at_vtbi(dut: BenchAdapter) -> None:
 def test_reprogram_after_complete(dut: BenchAdapter) -> None:
     """After COMPLETE, a new program returns the pump to IDLE and clears the completion alarm.
 
+    Description:
+    Verify that a completed infusion can be re-programmed and that the completion alarm is then cleared.
+
     Preconditions:
-    - Bench powered; pump in IDLE, not programmed
+    - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
+    - Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)
+    - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
+
+    Test data:
+    - First program: 300.0 mL/h, 1 mL
+    - Second program: 50.0 mL/h, 10 mL
+
     Steps:
-    1. Program 300 mL/h, VTBI 1 mL; prime; start; wait for COMPLETE | State COMPLETE
-    2. Send PROGRAM 50 mL/h, 10 mL | Accepted; state IDLE; INFUSION_COMPLETE cleared
+    1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1
+    2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 300.0 mL/h, Vtbi = 1 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)
+    3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
+    4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 300.0 mL/h
+    5. Wait for PUMP_STATUS.State = 5 (COMPLETE) | State = 5 (COMPLETE); INFUSION_COMPLETE (LOW) active
+    6. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 50.0 mL/h, Vtbi = 10 mL | LastError = 0 (NONE); State = 0 (IDLE); PUMP_ALARM AlarmId = 20 with Active = 0
     """
     start_infusion(dut, rate=300.0, vtbi=1.0)
     assert dut.run_until(lambda: dut.state == State.COMPLETE, 60) is not None
@@ -129,13 +194,27 @@ def test_reprogram_after_complete(dut: BenchAdapter) -> None:
 def test_reservoir_low_then_empty(dut: BenchAdapter) -> None:
     """RESERVOIR_LOW (medium) below 10 mL; RESERVOIR_EMPTY (high) + motor stop below 1 mL.
 
+    Description:
+    Verify the two-stage reservoir monitoring: medium-priority warning below 10 mL, high-priority alarm and motor stop below 1 mL.
+
     Preconditions:
-    - Bench powered; pump in IDLE, not programmed
+    - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
+    - Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)
+    - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
+
+    Test data:
+    - Rate = 500.0 mL/h (confirmed)
+    - Start reservoir = 11 mL
+    - Thresholds: LOW < 10 mL, EMPTY < 1 mL
+
     Steps:
-    1. Program 500 mL/h with confirmation; prime; start | Pump in INFUSING
-    2. Set reservoir to 11 mL | —
-    3. Wait for RESERVOIR_LOW | RESERVOIR_LOW (medium) raised; pump keeps INFUSING
-    4. Wait for RESERVOIR_EMPTY | RESERVOIR_EMPTY (high) raised; state ALARM; motor 0
+    1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1
+    2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 500.0 mL/h, Vtbi = 1000 mL, Confirm = 1 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)
+    3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
+    4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 500.0 mL/h
+    5. Set reservoir level to 11 mL (bench) | No reservoir alarm yet
+    6. Monitor PUMP_ALARM for up to 30 s | AlarmId = 10 (RESERVOIR_LOW), Priority = 2 (MEDIUM), Active = 1 after ≈ 7 s; State stays 2 (INFUSING)
+    7. Monitor PUMP_ALARM for up to 120 s | AlarmId = 5 (RESERVOIR_EMPTY), Priority = 3 (HIGH), Active = 1; State = 4 (ALARM); MD1 = 0 mL/h
     """
     start_infusion(dut, rate=500.0, vtbi=1000.0, confirm=True)
     dut.set_reservoir(11.0)
@@ -152,12 +231,25 @@ def test_reservoir_low_then_empty(dut: BenchAdapter) -> None:
 def test_highest_priority_indicated(dut: BenchAdapter) -> None:
     """With a medium and a high alarm active, the high-priority alarm is indicated.
 
+    Description:
+    Verify that the display always shows the highest-priority active alarm when alarms of different priority are active together.
+
     Preconditions:
-    - Bench powered; pump in IDLE, not programmed
+    - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
+    - Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)
+    - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
+
+    Test data:
+    - Reservoir = 9 mL
+    - Air bubble = 100 µL
+
     Steps:
-    1. Program 500 mL/h with confirmation; prime; start | Pump in INFUSING
-    2. Set reservoir to 9 mL | Display shows RESERVOIR_LOW (medium)
-    3. Inject a 100 µL air bubble | Display shows AIR_IN_LINE (high) as the top alarm
+    1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1
+    2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 500.0 mL/h, Vtbi = 1000 mL, Confirm = 1 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)
+    3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
+    4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 500.0 mL/h
+    5. Set reservoir level to 9 mL | RESERVOIR_LOW (MEDIUM) active; display shows RESERVOIR_LOW
+    6. FIU: inject 100 µL air bubble at the air-in-line sensor | AIR_IN_LINE (HIGH) active; display shows AIR_IN_LINE (highest priority) on top
     """
     start_infusion(dut, rate=500.0, vtbi=1000.0, confirm=True)
     dut.set_reservoir(9.0)
@@ -173,12 +265,26 @@ def test_highest_priority_indicated(dut: BenchAdapter) -> None:
 def test_high_alarm_latches_until_acknowledged(dut: BenchAdapter) -> None:
     """A high-priority alarm stays active after its condition clears, until acknowledged.
 
+    Description:
+    Verify that a high-priority alarm stays active after its cause has gone, until the user acknowledges it, and that the infusion can then be resumed.
+
     Preconditions:
-    - Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)
+    - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
+    - Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)
+    - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
+
+    Test data:
+    - Air bubble = 100 µL
+
     Steps:
-    1. Inject a 100 µL air bubble; wait 2 s | AIR_IN_LINE active; state ALARM (latched after the bubble passed)
-    2. Send ACKNOWLEDGE | Alarm cleared; state PAUSED
-    3. Send RESUME | State INFUSING
+    1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1
+    2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)
+    3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
+    4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h
+    5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h ±5 %; PUMP_STATUS.Pressure ≈ 30 mmHg; no PUMP_ALARM
+    6. FIU: inject 100 µL air bubble; wait 2 s (bubble has passed the sensor) | PUMP_ALARM AlarmId = 2 (AIR_IN_LINE) Active = 1 stays latched; State = 4 (ALARM); MD1 = 0 mL/h
+    7. Send PUMP_CMD.Command = 7 (ACKNOWLEDGE) | PUMP_ALARM AlarmId = 2 Active = 0; State = 3 (PAUSED)
+    8. Send PUMP_CMD.Command = 5 (RESUME) | State = 2 (INFUSING); MD1 = 100 mL/h
     """
     start_infusion(dut)
     dut.inject("air_bubble", volume_ul=100.0)

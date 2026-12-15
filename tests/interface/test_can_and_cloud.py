@@ -22,13 +22,27 @@ from tests.conftest import start_infusion
 def test_status_frame_period(infusing: BenchAdapter) -> None:
     """PUMP_STATUS is broadcast every 100 ms ±10 ms with all signals present.
 
+    Description:
+    SRS-010: verify the cycle time and content of the PUMP_STATUS frame (ID 0x200).
+
     Preconditions:
-    - Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)
-    - CAN tester node recording PUMP_STATUS
+    - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
+    - Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)
+    - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
+
+    Test data:
+    - Frame = PUMP_STATUS (0x200), DLC 8
+    - Cycle time = 100 ms
+
     Steps:
-    1. Record PUMP_STATUS frames for 5 s | At least 49 frames
-    2. Check the time between frames | Every gap 100 ms ±10 ms
-    3. Check the signals of the latest frame | State, Rate, VolumeInfused, Pressure, Counter present; Rate 100 mL/h ±2 %
+    1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1
+    2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)
+    3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
+    4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h
+    5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h ±5 %; PUMP_STATUS.Pressure ≈ 30 mmHg; no PUMP_ALARM
+    6. Record all PUMP_STATUS frames for 5 s on the tester node | ≥ 49 frames received
+    7. Calculate the time between consecutive frames | Every gap = 100 ms ±10 ms
+    8. Decode the latest frame with pump.dbc | Signals State, LastError, Rate, VolumeInfused, Pressure, Counter present; Rate = 100.0 mL/h ±2 %
     """
     t0 = infusing.now
     infusing.run(5)
@@ -46,11 +60,24 @@ def test_status_frame_period(infusing: BenchAdapter) -> None:
 def test_status_counter_increments(infusing: BenchAdapter) -> None:
     """The rolling counter increments by one per frame (detects lost frames).
 
+    Description:
+    SRS-010: verify the rolling counter of PUMP_STATUS, used to detect lost frames.
+
     Preconditions:
-    - Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)
-    - CAN tester node recording PUMP_STATUS
+    - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
+    - Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)
+    - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
+
+    Test data:
+    - Signal = PUMP_STATUS.Counter (8 bit)
+
     Steps:
-    1. Read the Counter signal of the last 30 frames | Increments by exactly 1 per frame (mod 256): no lost frames
+    1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1
+    2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)
+    3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
+    4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h
+    5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h ±5 %; PUMP_STATUS.Pressure ≈ 30 mmHg; no PUMP_ALARM
+    6. Decode PUMP_STATUS.Counter of the last 30 frames | Each value = previous + 1 (mod 256); no gaps, no repeats
     """
     counters = [int(f.signals["Counter"]) for f in infusing.frames("PUMP_STATUS")][-30:]
     assert all((b - a) % 256 == 1 for a, b in zip(counters, counters[1:], strict=False))
@@ -61,12 +88,28 @@ def test_status_counter_increments(infusing: BenchAdapter) -> None:
 def test_alarm_frame_on_raise_and_clear(infusing: BenchAdapter) -> None:
     """PUMP_ALARM is sent within 100 ms of an alarm being raised and of it being cleared.
 
+    Description:
+    SRS-204: verify that PUMP_ALARM (ID 0x300) is sent within 100 ms when an alarm is raised and when it is cleared.
+
     Preconditions:
-    - Pump programmed 100 mL/h, VTBI 500 mL, primed and infusing for 10 s (steady state)
-    - CAN tester node recording PUMP_ALARM
+    - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
+    - Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)
+    - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
+
+    Test data:
+    - Frame = PUMP_ALARM (0x300)
+    - Latency limit = 100 ms
+
     Steps:
-    1. Inject a 100 µL air bubble | PUMP_ALARM Active=1, AlarmId=AIR_IN_LINE, Priority=HIGH within 100 ms
-    2. Send ACKNOWLEDGE | PUMP_ALARM Active=0 within 100 ms
+    1. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1
+    2. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)
+    3. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
+    4. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h
+    5. Let the pump run 10 s to reach steady state | PUMP_STATUS.Rate = 100.0 mL/h ±5 %; PUMP_STATUS.Pressure ≈ 30 mmHg; no PUMP_ALARM
+    6. FIU: inject a 100 µL air bubble; start timer | —
+    7. Wait for PUMP_ALARM with Active = 1 | Received ≤ 100 ms; AlarmId = 2 (AIR_IN_LINE), Priority = 3 (HIGH), Active = 1
+    8. Send PUMP_CMD.Command = 7 (ACKNOWLEDGE); start timer | —
+    9. Wait for PUMP_ALARM with Active = 0 | Received ≤ 100 ms; AlarmId = 2, Active = 0
     """
     t_inject = infusing.now
     infusing.inject("air_bubble", volume_ul=100.0)
@@ -106,12 +149,27 @@ def _received(queue_url: str) -> list[dict[str, Any]]:
 def test_high_alarm_published_to_sns(sns_queue: tuple[Any, str, str]) -> None:
     """A high-priority alarm reaches the nurse-station queue via SNS with all fields.
 
+    Description:
+    SRS-205: verify that a high-priority alarm is forwarded to the remote notification service (AWS SNS) and reaches a subscribed nurse-station queue.
+
     Preconditions:
-    - Bench powered; pump in IDLE, not programmed
-    - SNS topic subscribed by an SQS queue in the moto AWS emulator
+    - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
+    - Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)
+    - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
+    - Remote notification: AWS SNS emulated with moto (no account, no cost)
+
+    Test data:
+    - Region = eu-central-1 (emulated, no real AWS)
+    - Device ID = PUMP-SIM-001
+
     Steps:
-    1. Program, prime, start; inject a 100 µL air bubble | AIR_IN_LINE (high) raised
-    2. Read the nurse-station queue | Exactly one message: alarm AIR_IN_LINE, priority HIGH, device ID, timestamp
+    1. Create SNS topic 'pump-alarms' and SQS queue 'nurse-station' in the moto AWS emulator; subscribe the queue | Subscription confirmed
+    2. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1
+    3. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)
+    4. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
+    5. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h
+    6. FIU: inject a 100 µL air bubble | AIR_IN_LINE (HIGH) raised
+    7. Read messages from the 'nurse-station' queue | Exactly 1 message: alarm = AIR_IN_LINE, priority = HIGH, device_id = PUMP-SIM-001, timestamp_s present
     """
     sns, topic, queue_url = sns_queue
     dut = SilAdapter(notifier=SnsNotifier(sns, topic, device_id="PUMP-SIM-001"))
@@ -134,12 +192,26 @@ def test_high_alarm_published_to_sns(sns_queue: tuple[Any, str, str]) -> None:
 def test_medium_alarm_not_published(sns_queue: tuple[Any, str, str]) -> None:
     """Medium-priority alarms are not sent to the remote service.
 
+    Description:
+    SRS-205: verify that medium-priority alarms are not forwarded to the remote service.
+
     Preconditions:
-    - Bench powered; pump in IDLE, not programmed
-    - SNS topic subscribed by an SQS queue in the moto AWS emulator
+    - SIL bench: pump controller software under test, plant model, CAN tester node using pump.dbc
+    - Instruments: PT1 reference line-pressure transducer, SC1 gravimetric scale at the patient end, MD1 motor drive monitor (mL/h, negative = reverse)
+    - Reservoir filled with 250 mL; downstream line open; no fault inserted; bench power OFF
+    - Remote notification: AWS SNS emulated with moto (no account, no cost)
+
+    Test data:
+    - Reminder time = 120 s
+
     Steps:
-    1. Program, prime, start; send PAUSE; wait 125 s | PAUSE_REMINDER (medium) raised
-    2. Read the nurse-station queue | Empty: medium alarms are not forwarded
+    1. Create SNS topic and SQS queue in the moto AWS emulator; subscribe the queue | Subscription confirmed
+    2. Switch bench power ON (KL30) and start the CAN trace on the tester node | PUMP_STATUS received every 100 ms; PUMP_STATUS.State = 0 (IDLE); no PUMP_ALARM with Active = 1
+    3. Send PUMP_CMD: Command = 1 (PROGRAM), Rate = 100.0 mL/h, Vtbi = 500 mL, Confirm = 0 | Next PUMP_STATUS: LastError = 0 (NONE); State = 0 (IDLE)
+    4. Send PUMP_CMD.Command = 2 (PRIME) and wait 3.0 s | PUMP_STATUS.State = 1 (PRIMING), back to State = 0 (IDLE) after 3.0 s ±0.1 s
+    5. Send PUMP_CMD.Command = 3 (START) | PUMP_STATUS.State = 2 (INFUSING); MD1 motor output rises to 100.0 mL/h
+    6. Send PUMP_CMD.Command = 4 (PAUSE); wait 125 s | PAUSE_REMINDER (MEDIUM) Active = 1
+    7. Read messages from the 'nurse-station' queue | Queue empty
     """
     sns, topic, queue_url = sns_queue
     dut = SilAdapter(notifier=SnsNotifier(sns, topic))

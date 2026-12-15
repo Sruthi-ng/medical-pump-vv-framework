@@ -106,22 +106,29 @@ def release_tags() -> list[dict[str, str]]:
 
 # --------------------------------------------------------------------------- model
 def parse_spec(doc: str) -> dict[str, Any]:
-    """Docstring test specification -> title, preconditions, steps [(action, expected)]."""
-    title, pre, steps, section = "", [], [], ""
+    """Docstring test specification -> title, description, preconditions, test data, steps [(action, expected)]."""
+    spec: dict[str, Any] = {"title": "", "description": "", "preconditions": [], "data": [], "steps": []}
+    sections = {
+        "Description:": "description",
+        "Preconditions:": "preconditions",
+        "Test data:": "data",
+        "Steps:": "steps",
+    }
+    section = ""
     for raw in doc.splitlines():
         line = raw.strip()
-        if not title and line:
-            title = line
-        elif line == "Preconditions:":
-            section = "pre"
-        elif line == "Steps:":
-            section = "steps"
-        elif section == "pre" and line.startswith("- "):
-            pre.append(line[2:])
+        if not spec["title"] and line:
+            spec["title"] = line
+        elif line in sections:
+            section = sections[line]
+        elif section == "description" and line:
+            spec["description"] = (spec["description"] + " " + line).strip()
+        elif section in ("preconditions", "data") and line.startswith("- "):
+            spec[section].append(line[2:])
         elif section == "steps" and line[:1].isdigit() and ". " in line:
             action, _, expected = line.split(". ", 1)[1].partition(" | ")
-            steps.append((action.strip(), expected.strip()))
-    return {"title": title, "preconditions": pre, "steps": steps}
+            spec["steps"].append((action.strip(), expected.strip()))
+    return spec
 
 
 @dataclass

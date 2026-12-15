@@ -42,11 +42,15 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
             i.nodeid.split("[")[0]
             for i in items
             if "/unit/" not in i.nodeid.replace("\\", "/")
-            and not all(k in (getattr(i, "obj", None).__doc__ or "") for k in ("Preconditions:", "Steps:"))
+            and not all(
+                k in (getattr(i, "obj", None).__doc__ or "") for k in ("Description:", "Preconditions:", "Steps:")
+            )
         }
     )
     if unspecified:
-        raise pytest.UsageError("tests without a specification (Preconditions/Steps): " + ", ".join(unspecified))
+        raise pytest.UsageError(
+            "tests without a specification (Description/Preconditions/Steps): " + ", ".join(unspecified)
+        )
 
 
 def source_ref(item: pytest.Item) -> str:

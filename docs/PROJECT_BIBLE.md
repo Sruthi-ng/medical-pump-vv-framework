@@ -10,7 +10,7 @@
 | Repository | `Sruthi-ng/medical-pump-vv-framework` (public) |
 | Customer / owner | Sruthi (V&V / Test Engineer) |
 | Builder | Claude (AI assistant), working autonomously against this Bible |
-| Bible version | 1.4 — 2026-12-15 |
+| Bible version | 1.5 — 2026-12-15 |
 | Status | ✅ All phases complete — living project, weekly loop active (§8) |
 
 ---
@@ -48,6 +48,7 @@ These are the acceptance criteria for the whole project. Every phase traces to t
 | **CR-16** | Interactive bench panel (CANoe-panel style) for manual testing: power, program, commands, fault injection, live display, live signals, decoded CAN trace; runs the real pump code in the browser; session log export as manual test evidence | Portal *Bench panel* page works in a browser |
 | **CR-18** | DOORS-like requirements module: folder tree (system requirements, software requirements by type, risk analysis, test specification); object pages with attributes (status, review, verification, owner, last change), clickable parent links (system requirement, hazard) and child links (test cases), each coloured by verification status | Portal *Requirements* module |
 | **CR-19** | Test case specifications: preconditions, numbered steps with expected results, actual result (verdict + automatically recorded execution log + failure message), result history per version, link back to requirements | Portal test case pages |
+| **CR-20** | DOORS-style single object box: upstream links on top, object ID and title in the middle, downstream links below, then the object text, attributes and evidence, all in one card. Test cases written as realistic specifications: description, bench preconditions, test data, numbered steps with DBC signal names, values and tolerances | Portal object pages; test specs |
 | **CR-17** | DOORS-like use without YAML: every requirement page has "Request a change" and "Report a defect" buttons opening pre-filled issue forms | Buttons open the right forms |
 
 ## 3. System overview
@@ -180,6 +181,14 @@ Each phase: **Plan → Build → Self-verify (exit criteria) → Push → Report
   suspect links (changed requirement → "review pending").
 - **Exit:** every system-level test has a structured spec; all object pages render; all CI gates green.
 
+### Phase 11 — Object box layout and realistic test specifications (CR-20)
+- Object pages (SYS, SRS, HAZ, TC) rebuilt as one object box: parents → ID/title → children → text → attributes → evidence.
+  Test cases list all upstream documents (SRS, SYS, HAZ); the automation script is the downstream link.
+- All 42 system-level test specifications rewritten: Description, Preconditions (bench, instruments), Test data, Steps with
+  `PUMP_CMD` / `PUMP_STATUS` / `PUMP_ALARM` signal values and tolerances, fault-insertion actions, instrument readings.
+  Values only from what the bench really has (mL/h, mmHg, µL, s) — no invented signals.
+- **Exit:** every test spec has description, preconditions and steps with signal names; pages render; CI green.
+
 ### Phase 8 — Visual README (CR-05, 12, 13)
 - Animated SVG banner, live badges, Mermaid architecture/state/traceability diagrams (colour-coded), risk heat map, auto-captured portal screenshots, test-run GIF, GitHub callouts, real-world mapping, quick start, interview-ready "How it works".
 - **Exit:** README renders correctly on GitHub; every claim honest (CR-13).
@@ -232,6 +241,7 @@ Writing all code/docs/tests · running and fixing tests until green · README vi
 | 6 CI/CD and automation | ✅ Done (Pages enabled by customer, M2) | 2026-12-15 |
 | 7 Lifecycle demo | ✅ Done: v1.0.0 → CR #2 → v1.1.0 blocked, defect #3 → v1.1.1 released, #3 auto-closed | 2026-12-15 |
 | 8 Visual README | ✅ Done | 2026-12-15 |
+| 11 Object box layout and realistic test specs | ✅ Done (42 specs with DBC signals) | 2026-12-15 |
 | 10 Requirements module and test specs | ✅ Done (6 SYS, 42 specified test cases, execution logs) | 2026-12-15 |
 | 9 Bench panel and requirement actions | ✅ Done (verified headless: power → infuse → occlusion → silence → ack) | 2026-12-15 |
 
@@ -240,6 +250,7 @@ Writing all code/docs/tests · running and fixing tests until green · README vi
 | Version | Date | Change | Requested by |
 |---|---|---|---|
 | 1.0 | 2026-12-15 | Initial Bible: scope, CRs, phases, automation, rules | Sruthi |
+| 1.5 | 2026-12-15 | CR-20 single object box, realistic test specifications, Phase 11 | Sruthi |
 | 1.4 | 2026-12-15 | CR-18 DOORS-like module with system requirement level, CR-19 test case specifications, Phase 10 | Sruthi |
 | 1.3 | 2026-12-15 | CR-16 interactive bench panel, CR-17 requirement action buttons, Phase 9 | Sruthi |
 | 1.2 | 2026-12-15 | Releases cut by CI on version change instead of hand-pushed tags (Claude's Git access cannot push tags; also a stricter process) | Claude |

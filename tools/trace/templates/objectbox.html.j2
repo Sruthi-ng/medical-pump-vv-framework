@@ -1,0 +1,19 @@
+{# One DOORS-style object box: upstream links, object, downstream links, text, attributes, evidence. #}
+{% macro box(kind_label, oid, title, status, up, down, up_label='Traces up to', down_label='Traced down to') %}
+<article class="obox" aria-label="{{ oid }}">
+  <div class="obox-row obox-up">
+    <span class="obox-label">{{ up_label }}</span>
+    <div class="obox-links">{% for l in up %}<a class="link-chip {{ l.status }}" href="{{ l.href }}" title="{{ l.id }}: {{ l.status }}"><b>{{ l.id }}</b>&nbsp;{{ l.title }}</a>{% else %}<span class="meta">Top of the chain</span>{% endfor %}</div>
+  </div>
+  <div class="obox-row obox-main">
+    <div class="obox-kind">{{ kind_label }}</div>
+    <div class="obox-id"><span class="id">{{ oid }}</span><span class="chip {{ status }}">{{ status }}</span></div>
+    <h1 class="obox-title">{{ title }}</h1>
+  </div>
+  <div class="obox-row obox-down">
+    <span class="obox-label">{{ down_label }}</span>
+    <div class="obox-links">{% for l in down %}<a class="link-chip {{ l.status }}" href="{{ l.href }}" title="{{ l.id }}: {{ l.status }}"><b>{{ l.id }}</b>&nbsp;{{ l.title }}</a>{% else %}<span class="link-chip failed">no downstream link: verification gap</span>{% endfor %}</div>
+  </div>
+  <div class="obox-body">{{ caller() }}</div>
+</article>
+{% endmacro %}
